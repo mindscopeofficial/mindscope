@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What If Machine | MindScope</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#100914;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 15% 20%,#a24a1f88,transparent 40%),radial-gradient(ellipse at 85% 60%,#6934a899,transparent 42%),radial-gradient(ellipse at 50% 100%,#9a275d66,transparent 45%),#100914;animation:drift 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:70px 70px;animation:stars 35s linear infinite;opacity:.4}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.1)}}
+@keyframes stars{to{background-position:140px 210px}}
+header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff25}
+a{color:#ffd1ae;text-decoration:none}
+main{max-width:850px;margin:auto;padding:55px 6% 90px}
+.tag{color:#ffb783;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(43px,8vw,76px);margin:18px 0}
+p{color:#e3d4e4;line-height:1.8}
+.panel{margin-top:28px;padding:25px;border:1px solid #ffffff30;border-radius:18px;background:#281628bb;backdrop-filter:blur(12px)}
+h2{font-size:23px;margin-bottom:14px}
+.progress{height:7px;background:#51304b;border-radius:20px;margin:18px 0}
+#bar{height:100%;width:0;background:#ffb783;border-radius:20px;transition:.3s}
+#scene{font-size:45px;margin:20px 0}
+#choices{display:grid;gap:12px;margin-top:22px}
+.choice{padding:17px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff0b;color:white;text-align:left;font-size:16px;cursor:pointer;transition:.2s}
+.choice:hover{background:#ffffff20;transform:translateX(4px)}
+#feedback{margin-top:18px;min-height:55px;color:#ffd0ad;line-height:1.7}
+.action{padding:13px 22px;margin-top:18px;border:0;border-radius:25px;background:#ffb783;color:#24130c;font-weight:bold;cursor:pointer}
+#next,#ending{display:none}
+@media(max-width:550px){main{padding-top:40px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header><strong>MINDSCOPE</strong><a href="playground.html">← Back to Playground</a></header>
+<main>
+<div class="tag">PLAYGROUND / EXPERIENCE 004</div>
+<h1>What If Machine<span style="color:#ffb783">.</span></h1>
+<p>One question can change everything. Enter unusual worlds, make choices and discover how a different decision creates a different future.</p>
+
+<section class="panel">
+<h2>Your mission</h2>
+<p>Explore three strange situations. Choose carefully. Your decisions will shape your journey and its ending.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="progress">SCENARIO 1 OF 3</p>
+</section>
+
+<section class="panel" id="game">
+<div id="scene">🌍</div>
+<h2 id="title"></h2>
+<p id="story"></p>
+<div id="choices"></div>
+<div id="feedback" aria-live="polite">Choose what you would do.</div>
+<button class="action" id="next">Continue →</button>
+</section>
+
+<section class="panel" id="ending">
+<h2>Your journey ends here ✦</h2>
+<p id="endingText"></p>
+<p id="path" style="margin-top:18px;color:#ffca9f"></p>
+<button class="action" onclick="location.reload()">Try a new path</button>
+<button class="action" onclick="location.href='playground.html'">Back to Playground</button>
+</section>
+</main>
+
+<script>
+const scenarios=[
+{
+title:"The Missing Sun",
+scene:"☀️",
+story:"Imagine waking up one day and finding that the Sun has disappeared. The world is getting darker. You discover an old machine that can send one signal into space. What should your first signal do?",
+choices:[
+{label:"Ask other planets if they know what happened.",result:"You receive a reply from a distant planet. It has seen a strange light moving away from your solar system.",score:1},
+{label:"Send a message asking the Sun to return.",result:"Your message travels into space. A weak signal comes back, but you cannot understand it yet.",score:0},
+{label:"Ask every scientist to study the machine first.",result:"The scientists discover that the machine can receive signals from far away. You now have a new way to investigate.",score:2}
+]
+},
+{
+title:"The Memory Market",
+scene:"🧠",
+story:"You discover a market where people can exchange memories. You can trade one old memory for a memory of a skill you never learned. But you do not know what you will lose. What do you do?",
+choices:[
+{label:"Trade a memory you rarely think about.",result:"You gain a new skill, but the forgotten memory turns out to be connected to an important clue.",score:1},
+{label:"Ask the seller to explain the rules first.",result:"You learn that every memory has a hidden connection. Asking questions reveals more than rushing into a trade.",score:2},
+{label:"Walk away and explore the market.",result:"You find a wall full of old memories. Some of them may reveal how the market works.",score:0}
+]
+},
+{
+title:"The Last 60 Seconds",
+scene:"⌛",
+story:"A strange device gives you one minute in which time stops for everyone except you. You can use it only once. You notice a locked room, a mysterious letter and a person waiting outside. What do you investigate?",
+choices:[
+{label:"Open the mysterious letter.",result:"The letter contains a message about the device and why time stopped.",score:2},
+{label:"Investigate the locked room.",result:"Inside, you discover notes left by someone who used the device before.",score:1},
+{label:"Talk to the person waiting outside.",result:"You discover that the person knows something about the strange device.",score:0}
+]
+}
+];
+let current=0,total=0,history=[];
+const title=document.getElementById("title");
+const story=document.getElementById("story");
+const choices=document.getElementById("choices");
+const feedback=document.getElementById("feedback");
+const next=document.getElementById("next");
+function load(){
+ const s=scenarios[current];
+ document.getElementById("scene").textContent=s.scene;
+ title.textContent=s.title;
+ story.textContent=s.story;
+ document.getElementById("progress").textContent=`SCENARIO ${current+1} OF 3`;
+ document.getElementById("bar").style.width=(current/3*100)+"%";
+ choices.innerHTML="";
+ feedback.textContent="Choose what you would do.";
+ next.style.display="none";
+ s.choices.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.textContent=String.fromCharCode(65+i)+". "+c.label;
+  b.addEventListener("click",()=>{
+   if(b.disabled)return;
+   [...choices.children].forEach(x=>x.disabled=true);
+   total+=c.score;
+   history.push(c.label);
+   feedback.textContent=c.result;
+   b.style.borderColor="#ffb783";
+   next.style.display="inline-block";
+  });
+  choices.appendChild(b);
+ });
+}
+next.addEventListener("click",()=>{
+ current++;
+ if(current<scenarios.length)load();
+ else{
+  document.getElementById("game").style.display="none";
+  document.getElementById("ending").style.display="block";
+  document.getElementById("bar").style.width="100%";
+  let ending;
+  if(total>=5)ending="THE WORLD EXPLORER: Your choices helped you collect clues and understand strange situations. You like to investigate before deciding.";
+  else if(total>=3)ending="THE CURIOUS THINKER: Your choices opened different paths. You explored the unknown and learned from each decision.";
+  else ending="THE FREE SPIRIT: Your choices took you through unexpected paths. Sometimes the most interesting discoveries begin with a surprising decision.";
+  document.getElementById("endingText").textContent=ending;
+  document.getElementById("path").textContent="Your choices: "+history.join(" → ");
+ }
+});
+load();
+</script>
+</body>
+</html>
