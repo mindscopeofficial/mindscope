@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perception Shift | MindScope</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#100719;color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 15% 25%,#79316e88,transparent 40%),radial-gradient(ellipse at 85% 60%,#263b9b99,transparent 42%),radial-gradient(ellipse at 50% 100%,#8c286c66,transparent 45%),#100719;animation:drift 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:70px 70px;animation:stars 35s linear infinite;opacity:.4}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.1)}}
+@keyframes stars{to{background-position:140px 210px}}
+header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff25}
+a{color:#e5baff;text-decoration:none}
+main{max-width:850px;margin:auto;padding:55px 6% 90px}
+.tag{color:#f3a8e5;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(43px,8vw,76px);margin:18px 0}
+p{color:#e0d4e8;line-height:1.8}
+.panel{margin-top:28px;padding:25px;border:1px solid #ffffff30;border-radius:18px;background:#20142dbb;backdrop-filter:blur(12px)}
+h2{font-size:23px;margin-bottom:13px}
+.progress{height:7px;background:#45304c;border-radius:20px;margin:17px 0}
+#bar{height:100%;width:0;background:#f2a1df;border-radius:20px;transition:.3s}
+#level{color:#f3a8e5;font-size:13px;letter-spacing:2px}
+.visual{margin:22px 0;padding:25px;border-radius:15px;background:#110d20;text-align:center;min-height:175px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.choice{padding:17px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff0b;color:white;font-size:16px;cursor:pointer;min-height:65px}
+.choice:hover{background:#ffffff22}
+.choice:disabled{cursor:default;opacity:.75}
+#feedback{margin-top:17px;min-height:45px;color:#f5b9e8;line-height:1.6}
+.action{padding:13px 22px;margin-top:15px;border:0;border-radius:25px;background:#f2a1df;color:#241023;font-weight:bold;cursor:pointer}
+#next,#finish{display:none}
+.circle-row{display:flex;justify-content:center;gap:15px;flex-wrap:wrap}
+.circle{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.stripe{width:min(100%,360px);height:75px;margin:7px auto;border-radius:8px}
+@media(max-width:550px){main{padding-top:40px}.panel{padding:18px}.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>MINDSCOPE</strong><a href="playground.html">← Back to Playground</a></header>
+<main>
+<div class="tag">PLAYGROUND / EXPERIENCE 003</div>
+<h1>Perception Shift<span style="color:#f2a1df">.</span></h1>
+<p>Your eyes collect information, but your brain decides what it means. Sometimes, that decision can fool you. Look closely and test your observation skills.</p>
+
+<section class="panel">
+<h2>Your challenge</h2>
+<p>Three rounds. Each round tests a different way of seeing the world. Read carefully before answering.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="level">ROUND 1 OF 3</p>
+</section>
+
+<section class="panel" id="game">
+<h2 id="title">The missing shape</h2>
+<p id="instructions">Look at the shapes. Which one is different?</p>
+<div class="visual" id="visual"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" aria-live="polite">Choose your answer.</div>
+<button class="action" id="next">Next round →</button>
+</section>
+
+<section class="panel" id="finish" style="display:none">
+<h2>Perception complete ✦</h2>
+<p>You finished all three rounds. Remember: seeing something and understanding it are not always the same thing.</p>
+<p id="score" style="font-size:22px;color:#f5b9e8;margin-top:18px"></p>
+<button class="action" onclick="location.reload()">Play again</button>
+<button class="action" onclick="location.href='playground.html'">Back to Playground</button>
+</section>
+</main>
+<script>
+const rounds=[
+{
+title:"The missing shape",
+instructions:"Three circles contain the same symbol. One is different. Find it.",
+visual:`<div class="circle-row">
+<div class="circle" style="background:#9c4edb">✦</div>
+<div class="circle" style="background:#9c4edb">✦</div>
+<div class="circle" style="background:#9c4edb">★</div>
+<div class="circle" style="background:#9c4edb">✦</div>
+</div>`,
+choices:["First circle","Second circle","Third circle","Fourth circle"],
+correct:2,
+why:"Correct! The third circle contains a star, while the others contain the same four-point symbol."
+},
+{
+title:"The colour illusion",
+instructions:"The two middle bars may look different. Check their actual colour values before deciding.",
+visual:`<div class="stripe" style="background:#a64a9b"></div>
+<div class="stripe" style="background:#a64a9b"></div>
+<p style="font-size:13px;margin-top:10px">Both bars use exactly the same colour.</p>`,
+choices:["Top bar is brighter","Bottom bar is brighter","They are the same colour","The colours are changing"],
+correct:2,
+why:"Exactly! Both bars use the same colour code. The surrounding light and background can change how a colour feels to your eyes."
+},
+{
+title:"The pattern trap",
+instructions:"Study this number sequence. What number should come next?",
+visual:`<div style="font-size:clamp(24px,6vw,38px);letter-spacing:5px;color:#f5b9e8">2 · 6 · 12 · 20 · 30 · ?</div>
+<p style="font-size:13px;margin-top:12px">Look at how the gaps change.</p>`,
+choices:["36","40","42","44"],
+correct:2,
+why:"You got it! The gaps are +4, +6, +8, +10, so the next gap is +12. That gives 42."
+}
+];
+let current=0,score=0,answered=false;
+const visual=document.getElementById("visual");
+const answers=document.getElementById("answers");
+const feedback=document.getElementById("feedback");
+const next=document.getElementById("next");
+function load(){
+ const r=rounds[current];
+ document.getElementById("title").textContent=r.title;
+ document.getElementById("instructions").textContent=r.instructions;
+ document.getElementById("level").textContent=`ROUND ${current+1} OF 3`;
+ document.getElementById("bar").style.width=(current/3*100)+"%";
+ visual.innerHTML=r.visual;
+ answers.innerHTML="";
+ feedback.textContent="Choose your answer.";
+ next.style.display="none";
+ answered=false;
+ r.choices.forEach((choice,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.textContent=choice;
+  b.addEventListener("click",()=>{
+   if(answered)return;
+   if(i===r.correct){
+    answered=true;score++;
+    feedback.textContent=r.why;
+    b.style.borderColor="#77e7b8";
+    [...answers.children].forEach(x=>x.disabled=true);
+    next.style.display="inline-block";
+   }else{
+    feedback.textContent="Not quite. Look carefully and try again.";
+    b.style.borderColor="#f28b9b";
+    b.disabled=true;
+   }
+  });
+  answers.appendChild(b);
+ });
+}
+next.addEventListener("click",()=>{
+ current++;
+ if(current<rounds.length)load();
+ else{
+  document.getElementById("game").style.display="none";
+  document.getElementById("finish").style.display="block";
+  document.getElementById("bar").style.width="100%";
+  document.getElementById("score").textContent=`Your score: ${score} / 3`;
+ }
+});
+load();
+</script>
+</body>
+</html>
