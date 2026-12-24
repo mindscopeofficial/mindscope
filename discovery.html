@@ -6,295 +6,302 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Discovery Lab | MindScope</title>
 <link rel="stylesheet" href="style.css">
-
 <style>
-*{box-sizing:border-box}
-body{background:#080d19;color:#f2f5ff}
-.lab{max-width:1150px;margin:auto;padding:25px 22px 80px}
-.top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-a{color:#8be9fd;text-decoration:none}
-.hero{text-align:center;padding:65px 10px}
-.eyebrow{letter-spacing:4px;color:#67e8f9;font-size:12px}
-.hero h1{font-size:clamp(42px,8vw,78px);background:linear-gradient(90deg,#67e8f9,#818cf8,#c084fc);background-clip:text;color:transparent;margin:15px 0}
-.hero p,.muted{color:#aebbd2;line-height:1.8}
-.orbit{width:190px;height:190px;border:1px solid #67e8f9;border-radius:50%;margin:30px auto;display:grid;place-items:center;box-shadow:0 0 45px #0e7490;position:relative;font-size:65px}
-.orbit:before{content:"";position:absolute;width:240px;height:85px;border:2px solid #a78bfa;border-radius:50%;transform:rotate(-30deg)}
-.section{margin:65px 0}
-.section h2{font-size:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
-.panel{background:linear-gradient(145deg,#142039,#101323);border:1px solid #ffffff20;border-radius:22px;padding:23px}
-.panel p{color:#aebbd2;line-height:1.7}
-button{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(100deg,#0891b2,#6366f1);color:white;cursor:pointer;margin:6px 4px 6px 0}
-button:hover{filter:brightness(1.2)}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #526b91;background:#0c1425;color:white;margin:9px 0}
-.result{background:#ffffff09;border:1px solid #ffffff18;padding:14px;border-radius:12px;margin-top:12px;min-height:45px;line-height:1.7}
-.planet{font-size:45px}
-.planet-display{text-align:center;padding:20px}
-.big{font-size:40px;color:#67e8f9;font-weight:bold}
-.slider{width:100%}
-.meter{height:12px;border-radius:20px;background:#28334c;overflow:hidden;margin:15px 0}
-.meter div{height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa);width:50%;transition:width .3s}
-canvas{width:100%;height:190px;background:#080d19;border-radius:12px;display:block}
-.footer{text-align:center;color:#8491a9;padding:35px}
-@media(max-width:600px){.hero{padding:40px 5px}}
+body{background:#070b16}
+.discovery-hero{
+ min-height:70vh;padding:100px 7%;display:grid;place-items:center;text-align:center;
+ background:linear-gradient(180deg,#080b1833,#070b16),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.discovery-hero h1{font-size:clamp(3rem,8vw,6rem);line-height:1.05}
+.discovery-hero p{max-width:680px;color:#c1c9dc;margin:20px auto}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:#8ddfff;font-size:.75rem;font-weight:800}
+.lab-section{padding:70px 7%}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.lab-card{
+ padding:25px;border:1px solid #ffffff20;border-radius:22px;
+ background:linear-gradient(145deg,#142039,#0b1020);
+}
+.lab-card h2{margin:10px 0}
+.lab-card p{color:#aebbd1;line-height:1.6}
+.lab-icon{font-size:2.4rem;margin:15px 0}
+.lab-card button,.lab-card select,.lab-card input{
+ margin:8px 5px 0 0;padding:10px 13px;border-radius:12px;
+ background:#182b46;border:1px solid #679bc0;color:white;font:inherit;
+}
+.lab-card button{cursor:pointer;border-radius:25px}
+.lab-card button:hover{background:#315477}
+.output{
+ margin-top:18px;padding:18px;min-height:75px;
+ border-radius:15px;background:#080e1d;border:1px solid #ffffff18;
+ color:#d7e5f4;line-height:1.6;
+}
+.simulation{
+ min-height:190px;margin-top:15px;border-radius:16px;
+ background:radial-gradient(circle,#346c9c,#101a35 70%);
+ display:grid;place-items:center;text-align:center;padding:20px;
+ transition:background .5s;
+}
+.space-canvas{width:100%;height:220px;background:#080d20;border-radius:15px;margin-top:15px;display:block}
+.bottom{text-align:center;padding:90px 7%;color:#b6c2d6}
 </style>
 </head>
-
 <body>
-<main class="lab">
 
-<header class="top">
-<a href="index.html">← MindScope Universe</a>
-<a href="creative.html">Creative Zone →</a>
+<header class="site-header">
+ <a class="logo" href="index.html">MindScope<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="playground.html">Playground</a>
+  <a href="creative.html">Creative</a>
+  <a href="hidden.html">Secrets</a>
+ </nav>
 </header>
 
-<section class="hero">
-<p class="eyebrow">WORLD 04 · EXPLORE THE IMPOSSIBLE</p>
-<div class="orbit">🔬</div>
-<h1>Discovery Lab</h1>
-<p>Ask questions. Test ideas. Explore the strange and wonderful universe.</p>
+<main>
+<section class="discovery-hero">
+ <div>
+  <div class="kicker">Dimension 04 · The discovery network</div>
+  <h1>Beyond the<br><span class="gradient-text">known universe.</span></h1>
+  <p>Explore strange phenomena, experiment with cosmic systems and discover the invisible rules shaping imaginary worlds.</p>
+  <a class="btn" href="#laboratory">Enter Discovery Lab ↘</a>
+ </div>
 </section>
 
-<section class="section">
-<h2>🪐 01. Planet Explorer</h2>
-<p class="muted">Choose a planet and discover some of its fascinating features.</p>
-<div class="grid">
-<div class="panel">
-<div class="planet-display">
-<div class="planet" id="planetIcon">🔴</div>
-<h3 id="planetName">Mars</h3>
-</div>
-<select id="planetSelect" onchange="showPlanet()">
-<option value="mars">Mars</option>
-<option value="earth">Earth</option>
-<option value="jupiter">Jupiter</option>
-<option value="saturn">Saturn</option>
-<option value="venus">Venus</option>
-<option value="neptune">Neptune</option>
-</select>
-<div class="result" id="planetInfo">Mars is known as the Red Planet.</div>
-</div>
+<section class="lab-section" id="laboratory">
+ <div class="kicker">Research stations</div>
+ <h2 style="margin:12px 0 35px">Explore the <span class="gradient-text">unknown.</span></h2>
 
-<div class="panel">
-<h3>🌍 Your Planet Weight Calculator</h3>
-<p>See how the same mass would weigh differently under the gravity of different worlds.</p>
-<input id="earthWeight" type="number" min="1" max="500" value="50" placeholder="Enter weight on Earth (kg)">
-<select id="gravityPlanet">
-<option value="1">Earth</option>
-<option value="0.38">Mars</option>
-<option value="0.9">Venus</option>
-<option value="2.34">Jupiter</option>
-<option value="1.06">Saturn</option>
-<option value="1.12">Neptune</option>
-</select>
-<button onclick="calculateGravity()">Calculate</button>
-<div class="result" id="gravityResult">Your result will appear here.</div>
-<p class="muted">Illustrative comparison using relative surface gravity. This is not a change in your mass.</p>
-</div>
-</div>
+ <div class="lab-grid">
+
+  <article class="lab-card">
+   <div class="lab-icon">🪐</div>
+   <div class="kicker">Station 001</div>
+   <h2>Planet Explorer</h2>
+   <p>Generate fictional planets and inspect their atmospheric characteristics.</p>
+   <button id="planetGenerate">Discover a planet</button>
+   <div class="simulation" id="planetVisual">
+    <div><div style="font-size:3rem">🌌</div>Awaiting discovery...</div>
+   </div>
+   <div class="output" id="planetInfo">No planet discovered yet.</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">🌊</div>
+   <div class="kicker">Station 002</div>
+   <h2>Wave Observatory</h2>
+   <p>Change the frequency and amplitude of a simulated wave.</p>
+   <label>Frequency</label>
+   <input type="range" id="frequency" min="1" max="12" value="4">
+   <label>Amplitude</label>
+   <input type="range" id="amplitude" min="10" max="90" value="45">
+   <canvas id="waveCanvas" class="space-canvas" width="700" height="220"></canvas>
+   <div class="output" id="waveInfo">Adjust the wave controls.</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">🌑</div>
+   <div class="kicker">Station 003</div>
+   <h2>Gravity Simulator</h2>
+   <p>Explore how changing the gravitational strength affects an imaginary object's motion.</p>
+   <label>Gravity strength</label>
+   <input type="range" id="gravity" min="1" max="20" value="9">
+   <div class="simulation" id="gravityVisual">
+    <div style="font-size:3rem" id="gravityBall">⚪</div>
+   </div>
+   <div class="output" id="gravityInfo">Gravity level: 9</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">🔭</div>
+   <div class="kicker">Station 004</div>
+   <h2>Signal Observatory</h2>
+   <p>Generate fictional signals and investigate their mysterious patterns.</p>
+   <button id="signalGenerate">Scan the universe</button>
+   <div class="output" id="signalOutput">No signal detected.</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">🧠</div>
+   <div class="kicker">Station 005</div>
+   <h2>Attention Experiment</h2>
+   <p>Observe a changing scene and see how attention influences what you notice.</p>
+   <button id="attentionStart">Start observation</button>
+   <div class="simulation" id="attentionVisual">Look closely at the scene.</div>
+   <button id="attentionReveal">Reveal the observation</button>
+   <div class="output" id="attentionInfo">The experiment is waiting.</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">🧬</div>
+   <div class="kicker">Station 006</div>
+   <h2>Evolution of Worlds</h2>
+   <p>Choose environmental conditions and imagine how a fictional ecosystem might adapt.</p>
+   <select id="environment">
+    <option value="ice">Frozen environment</option>
+    <option value="desert">Dry desert</option>
+    <option value="ocean">Deep ocean</option>
+    <option value="forest">Dense forest</option>
+   </select>
+   <button id="evolveWorld">Simulate adaptation</button>
+   <div class="output" id="evolutionOutput">Choose an environment to begin.</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">✨</div>
+   <div class="kicker">Station 007</div>
+   <h2>Optical Illusion Lab</h2>
+   <p>Explore how colours, contrast and surrounding patterns influence visual perception.</p>
+   <button id="illusionToggle">Change the illusion</button>
+   <div class="simulation" id="illusionVisual">
+    <div style="font-size:3rem;letter-spacing:10px">◉ ◉ ◉</div>
+   </div>
+   <div class="output" id="illusionInfo">The surrounding pattern changes what stands out.</div>
+  </article>
+
+  <article class="lab-card">
+   <div class="lab-icon">🌠</div>
+   <div class="kicker">Station 008</div>
+   <h2>Cosmic Event Generator</h2>
+   <p>Discover a fictional cosmic event and explore its imagined effects.</p>
+   <button id="eventGenerate">Generate cosmic event</button>
+   <div class="output" id="eventOutput">Waiting for a cosmic event...</div>
+  </article>
+
+ </div>
 </section>
 
-<section class="section">
-<h2>⚡ 02. Physics Playground</h2>
-<div class="grid">
-<div class="panel">
-<h3>🚀 Gravity Simulator</h3>
-<p>Change gravity and watch how long a hypothetical fall would take over a fixed distance.</p>
-<label>Gravity: <span id="gravityValue">9.8</span> m/s²</label>
-<input class="slider" type="range" id="gravitySlider" min="1" max="25" step="0.1" value="9.8" oninput="updateGravity()">
-<div class="big" id="fallTime">1.43 s</div>
-<p class="muted">Time to fall 10 metres from rest, ignoring air resistance.</p>
-<div class="meter"><div id="gravityMeter"></div></div>
-</div>
-
-<div class="panel">
-<h3>🌊 Wave Explorer</h3>
-<p>Change the frequency and watch the wave change.</p>
-<label>Frequency: <span id="frequencyValue">2</span></label>
-<input class="slider" type="range" id="frequency" min="1" max="10" value="2" oninput="drawWave()">
-<canvas id="waveCanvas"></canvas>
-<p class="muted">A simple visual model of a repeating wave.</p>
-</div>
-</div>
+<section class="bottom">
+ <div class="kicker">End of research sector</div>
+ <h2>There is always <span class="gradient-text">more to discover.</span></h2>
+ <p>Continue your journey through the MindScope universe.</p>
+ <a class="btn" href="collections.html">Explore your collections ↗</a>
 </section>
-
-<section class="section">
-<h2>🧠 03. Brain & Mind Lab</h2>
-<div class="grid">
-<div class="panel">
-<h3>👁️ The Optical Illusion</h3>
-<p>Look at the centre of the moving pattern for a few seconds, then look away at a blank surface.</p>
-<div style="height:120px;border-radius:12px;background:repeating-conic-gradient(#67e8f9 0 15deg,#111a31 15deg 30deg);animation:spin 8s linear infinite"></div>
-<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
-<p class="muted">Your visual system helps your brain interpret changing patterns. Individual experiences vary.</p>
-</div>
-
-<div class="panel">
-<h3>🔍 Attention Challenge</h3>
-<p>Count the number of letter A's in this sentence:</p>
-<p style="font-size:18px;color:#67e8f9">A curious astronaut wandered across a vast galaxy.</p>
-<button onclick="document.getElementById('attentionAnswer').textContent='There are 9 letter A’s. Did you spot them all?'">Reveal answer</button>
-<div class="result" id="attentionAnswer">Your answer?</div>
-</div>
-
-<div class="panel">
-<h3>🧩 Pattern Detective</h3>
-<p>What number comes next?</p>
-<div class="big">2 · 4 · 8 · 16 · ?</div>
-<input id="patternAnswer" type="number" placeholder="Your answer">
-<button onclick="checkPattern()">Check answer</button>
-<div class="result" id="patternResult"></div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<h2>🌌 04. What If Machine</h2>
-<p class="muted">Explore imaginative questions about how our world might work differently.</p>
-<div class="panel">
-<div class="big" style="font-size:28px" id="whatIfQuestion">What if Earth had two moons?</div>
-<button onclick="newWhatIf()">Generate another possibility</button>
-<div class="result" id="whatIfResult">Imagine the night sky with two moons, each moving along a different path. What might change?</div>
-</div>
-</section>
-
-<section class="section">
-<h2>🧬 05. Science Fact Vault</h2>
-<div class="panel">
-<div class="big" style="font-size:27px">Today's discovery ✨</div>
-<p id="factText">The observable universe contains billions of galaxies.</p>
-<button onclick="newFact()">Reveal another fact</button>
-</div>
-</section>
-
-<section class="section">
-<div class="panel" style="text-align:center">
-<h2>More worlds await...</h2>
-<p>Collect discoveries and explore new dimensions of MindScope.</p>
-<a href="collections.html"><button>Open Collections ↗</button></a>
-<a href="hidden.html"><button>Find Hidden World ↗</button></a>
-</div>
-</section>
-
-<footer class="footer">
-<p>MINDSCOPE ✦ EXPLORE BEYOND ORDINARY</p>
-<a href="index.html">Return to Universe</a>
-</footer>
-
 </main>
+
+<footer>
+ <p>MindScope · Curiosity is the beginning.</p>
+ <a href="privacy.html">Privacy</a>
+</footer>
 
 <script>
 // PLANET EXPLORER
-const planets={
- mars:{name:"Mars",icon:"🔴",info:"Mars is a cold, rocky planet with a reddish surface. It has two small moons and enormous volcanoes."},
- earth:{name:"Earth",icon:"🌍",info:"Earth is our home. Its surface has liquid water, a protective atmosphere and a remarkable variety of life."},
- jupiter:{name:"Jupiter",icon:"🟠",info:"Jupiter is the largest planet in our solar system. Its atmosphere contains enormous swirling storms."},
- saturn:{name:"Saturn",icon:"🪐",info:"Saturn is famous for its spectacular ring system, made mostly of ice and rocky particles."},
- venus:{name:"Venus",icon:"🟡",info:"Venus has a very thick atmosphere and an extremely hot surface. It rotates unusually slowly."},
- neptune:{name:"Neptune",icon:"🔵",info:"Neptune is a distant ice giant with powerful winds and a deep blue appearance."}
+const planets=[
+ ["Aurelia","Violet skies","Crystal oceans","Warm atmosphere"],
+ ["Nox-7","Permanent darkness","Glowing forests","Cold atmosphere"],
+ ["Thalassa","Endless oceans","Floating islands","Dense atmosphere"],
+ ["Eryndor","Golden deserts","Magnetic storms","Thin atmosphere"],
+ ["Velora","Blue auroras","Glass mountains","Mild atmosphere"]
+];
+document.getElementById("planetGenerate").onclick=()=>{
+ const p=planets[Math.floor(Math.random()*planets.length)];
+ document.getElementById("planetInfo").innerHTML=
+ "<strong>"+p[0]+"</strong><br>"+p[1]+"<br>"+p[2]+"<br>"+p[3];
+ document.getElementById("planetVisual").innerHTML=
+ '<div><div style="font-size:4rem">🪐</div><strong>'+p[0]+'</strong></div>';
 };
 
-function showPlanet(){
- const p=planets[document.getElementById("planetSelect").value];
- document.getElementById("planetName").textContent=p.name;
- document.getElementById("planetIcon").textContent=p.icon;
- document.getElementById("planetInfo").textContent=p.info;
-}
-
-// GRAVITY COMPARISON
-function calculateGravity(){
- const mass=Number(document.getElementById("earthWeight").value);
- const g=Number(document.getElementById("gravityPlanet").value);
- if(!mass||mass<1||mass>500){
-  document.getElementById("gravityResult").textContent="Enter a value between 1 and 500 kg.";
-  return;
- }
- document.getElementById("gravityResult").textContent=
- "Your approximate weight-force there would be "+(mass*g).toFixed(1)+" kg-equivalent on an Earth scale.";
-}
-
-// GRAVITY SIMULATOR
-function updateGravity(){
- const g=Number(document.getElementById("gravitySlider").value);
- const time=Math.sqrt(20/g);
- document.getElementById("gravityValue").textContent=g.toFixed(1);
- document.getElementById("fallTime").textContent=time.toFixed(2)+" s";
- document.getElementById("gravityMeter").style.width=(g/25*100)+"%";
-}
-
-// WAVE DRAWING
-const canvas=document.getElementById("waveCanvas");
-const ctx=canvas.getContext("2d");
-
+// WAVE OBSERVATORY
+const wave=document.getElementById("waveCanvas");
+const wctx=wave.getContext("2d");
 function drawWave(){
  const frequency=Number(document.getElementById("frequency").value);
- document.getElementById("frequencyValue").textContent=frequency;
- const width=canvas.clientWidth;
- const height=190;
- const ratio=window.devicePixelRatio||1;
- canvas.width=width*ratio;
- canvas.height=height*ratio;
- ctx.setTransform(ratio,0,0,ratio,0,0);
- ctx.clearRect(0,0,width,height);
- ctx.beginPath();
- for(let x=0;x<width;x++){
-  const y=height/2+Math.sin(x/width*Math.PI*2*frequency)*45;
-  if(x===0)ctx.moveTo(x,y);
-  else ctx.lineTo(x,y);
+ const amplitude=Number(document.getElementById("amplitude").value);
+ wctx.clearRect(0,0,wave.width,wave.height);
+ wctx.beginPath();
+ for(let x=0;x<wave.width;x++){
+  const y=110-Math.sin(x/frequency*.06)*amplitude;
+  if(x===0)wctx.moveTo(x,y);else wctx.lineTo(x,y);
  }
- ctx.strokeStyle="#67e8f9";
- ctx.lineWidth=3;
- ctx.stroke();
+ wctx.strokeStyle="#79dfff";wctx.lineWidth=3;wctx.stroke();
+ document.getElementById("waveInfo").textContent=
+ "Frequency setting: "+frequency+" | Amplitude setting: "+amplitude;
 }
-window.addEventListener("resize",drawWave);
-
-// PATTERN CHALLENGE
-function checkPattern(){
- const answer=Number(document.getElementById("patternAnswer").value);
- document.getElementById("patternResult").textContent=
- answer===32?"Correct! The sequence doubles each time. 🎉":"Try again. Each number is double the previous one.";
-}
-
-// WHAT IF MACHINE
-const scenarios=[
- {q:"What if Earth had two moons?",a:"Two moons could create more complex tides and a very different night sky."},
- {q:"What if humans could see infrared light?",a:"We might notice heat patterns around objects and living things in entirely new ways."},
- {q:"What if the oceans were glowing?",a:"Imagine coastlines illuminated by glowing organisms. Some marine life already produces bioluminescence!"},
- {q:"What if gravity suddenly became weaker?",a:"Movement, falling objects and the structure of many natural systems would behave very differently."},
- {q:"What if plants could move around?",a:"Ecosystems, food webs and the way plants compete for sunlight could change dramatically."},
- {q:"What if Earth had rings like Saturn?",a:"Our sky would have enormous visible arcs, and the rings would cast shadows depending on their position."},
- {q:"What if humans could communicate with dolphins?",a:"We might discover new ways to understand marine behaviour, communication and intelligence."}
-];
-
-function newWhatIf(){
- const item=scenarios[Math.floor(Math.random()*scenarios.length)];
- document.getElementById("whatIfQuestion").textContent=item.q;
- document.getElementById("whatIfResult").textContent=item.a;
-}
-
-// SCIENCE FACT VAULT
-const facts=[
-"The Sun contains almost all the mass in our solar system.",
-"Jupiter has a giant storm called the Great Red Spot.",
-"Some deep-sea animals produce their own light.",
-"Light from the Sun takes about eight minutes to reach Earth.",
-"Saturn's rings are made mainly of ice and rocky particles.",
-"Water can exist as a solid, liquid and gas.",
-"Antarctica is the driest continent in terms of precipitation in many areas.",
-"Sound travels at different speeds through different materials.",
-"Some fungi can glow in the dark.",
-"The Moon is slowly moving farther away from Earth."
-];
-
-function newFact(){
- document.getElementById("factText").textContent=
- facts[Math.floor(Math.random()*facts.length)];
-}
-
-// INITIAL SETUP
-updateGravity();
+document.getElementById("frequency").oninput=drawWave;
+document.getElementById("amplitude").oninput=drawWave;
 drawWave();
+
+// GRAVITY SIMULATOR
+document.getElementById("gravity").oninput=e=>{
+ const value=Number(e.target.value);
+ document.getElementById("gravityInfo").textContent=
+ "Gravity level: "+value+" | "+(value<7?"Weak gravitational setting":value<14?"Moderate gravitational setting":"Strong gravitational setting");
+ document.getElementById("gravityBall").style.transform=
+ "translateY("+((value-10)*3)+"px)";
+};
+
+// SIGNAL OBSERVATORY
+const signals=[
+ "Signal A-17: Repeating pulses detected. Origin unknown.",
+ "Signal B-09: A repeating pattern appears every seven cycles.",
+ "Signal C-42: An unusual frequency has been recorded.",
+ "Signal D-31: A faint transmission appears to echo itself.",
+ "Signal E-08: Three distinct patterns overlap in the recording."
+];
+document.getElementById("signalGenerate").onclick=()=>{
+ document.getElementById("signalOutput").textContent=
+ signals[Math.floor(Math.random()*signals.length)];
+};
+
+// ATTENTION EXPERIMENT
+const scenes=[
+ ["🔵   ✦   🟣   ◈   🟢","A bright blue circle appeared at the left side."],
+ ["✧   🟡   ◉   🔷   ✦","A yellow shape appeared near the centre."],
+ ["🟢   ◈   🔴   ✧   🔵","A red circle appeared in the middle."]
+];
+let currentScene=0;
+document.getElementById("attentionStart").onclick=()=>{
+ currentScene=Math.floor(Math.random()*scenes.length);
+ document.getElementById("attentionVisual").textContent=scenes[currentScene][0];
+ document.getElementById("attentionInfo").textContent="Observe the scene before revealing the observation.";
+};
+document.getElementById("attentionReveal").onclick=()=>{
+ document.getElementById("attentionInfo").textContent=
+ scenes[currentScene][1]+" Did you notice it?";
+};
+
+// EVOLUTION OF WORLDS
+const adaptations={
+ ice:"The imagined organisms develop insulating layers and store energy during long cold periods.",
+ desert:"The imagined organisms conserve water and become active during cooler periods.",
+ ocean:"The imagined organisms develop ways to navigate deep water and use faint light.",
+ forest:"The imagined organisms adapt to low light and compete for space among dense vegetation."
+};
+document.getElementById("evolveWorld").onclick=()=>{
+ const environment=document.getElementById("environment").value;
+ document.getElementById("evolutionOutput").textContent=adaptations[environment];
+};
+
+// OPTICAL ILLUSION
+let illusion=0;
+const illusionStyles=[
+ ["#11152e","#a2e5ff","◉   ◉   ◉"],
+ ["#8c2c75","#fff0a5","✦   ✧   ✦"],
+ ["#173d42","#f0a4ff","◈   ◇   ◈"],
+ ["#39225f","#9bffce","◎   ◉   ◎"]
+];
+document.getElementById("illusionToggle").onclick=()=>{
+ illusion=(illusion+1)%illusionStyles.length;
+ const [background,color,shapes]=illusionStyles[illusion];
+ const visual=document.getElementById("illusionVisual");
+ visual.style.background=background;
+ visual.style.color=color;
+ visual.innerHTML='<div style="font-size:3rem;letter-spacing:10px">'+shapes+'</div>';
+ document.getElementById("illusionInfo").textContent=
+ "Pattern "+(illusion+1)+" activated. Notice how the surrounding colours change the scene.";
+};
+
+// COSMIC EVENT GENERATOR
+const events=[
+ "A distant star begins pulsing in a repeating rhythm. Scientists in this fictional universe debate its origin.",
+ "A planet develops a temporary ring of glowing dust.",
+ "Two imaginary moons appear to exchange colours every night.",
+ "A field of floating crystals begins reflecting memories of the sky.",
+ "A mysterious blue aurora spreads across an entire fictional galaxy."
+];
+document.getElementById("eventGenerate").onclick=()=>{
+ document.getElementById("eventOutput").textContent=
+ events[Math.floor(Math.random()*events.length)];
+};
 </script>
- <script src="script.js"></script>
 </body>
 </html>
