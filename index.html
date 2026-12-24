@@ -5,287 +5,295 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MindScope | Enter the Unknown</title>
-<meta name="description" content="Enter MindScope, an immersive universe of impossible worlds, mysteries, creative experiments and discoveries.">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-body {background:#050510}
-
-.hero {
- min-height:calc(100vh - 76px);
- padding:65px 7%;
- align-items:center;
- text-align:center;
- overflow:hidden;
- isolation:isolate;
- background:
- linear-gradient(180deg,rgba(4,5,18,.28),rgba(4,5,18,.72)),
- url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=85') center/cover;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#070713;color:white;font-family:'Outfit',sans-serif;
+ overflow-x:hidden
 }
-
-.hero::before {
- width:650px;height:650px;
- right:50%;top:50%;
- transform:translate(50%,-50%);
- background:radial-gradient(circle,rgba(120,75,255,.3),transparent 68%);
- animation:portalGlow 5s ease-in-out infinite alternate;
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+#sky{
+ position:fixed;inset:0;z-index:-3;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 45%,#171333,#090918 60%,#03030a)
 }
-
-@keyframes portalGlow {
- from {opacity:.5;scale:.9}
- to {opacity:1;scale:1.15}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle 3s infinite alternate
 }
-
-.hero h1 {max-width:950px;margin:auto}
-.hero p {max-width:690px;margin:20px auto;color:#d0cce5}
-.hero-label {font-weight:800}
-
-.hero-actions {
- display:flex;justify-content:center;gap:15px;flex-wrap:wrap;
+@keyframes twinkle{from{opacity:.15;transform:scale(.6)}to{opacity:1;transform:scale(1.4)}}
+.float{
+ position:absolute;border-radius:50%;filter:blur(2px);
+ animation:drift 18s ease-in-out infinite alternate
 }
-.secondary-btn {
- display:inline-flex;align-items:center;justify-content:center;
- margin-top:27px;padding:14px 25px;border-radius:50px;
- border:1px solid #ffffff55;color:white;text-decoration:none;
- background:#ffffff12;backdrop-filter:blur(10px);
- transition:.3s;
+@keyframes drift{
+ from{transform:translate3d(-30px,-20px,0)}
+ to{transform:translate3d(60px,70px,0)}
 }
-.secondary-btn:hover {background:#ffffff25;transform:translateY(-4px)}
-
-.portal-stage {
- width:min(360px,75vw);
- aspect-ratio:1;
- margin:45px auto 10px;
- display:grid;place-items:center;
- position:relative;
+.glow{
+ position:fixed;width:360px;height:360px;border-radius:50%;
+ background:#7651ff22;filter:blur(90px);pointer-events:none;
+ transform:translate(-50%,-50%);z-index:-1
 }
-.portal-ring {
- position:absolute;inset:7%;
- border-radius:50%;
- border:3px solid #a88aff;
- box-shadow:0 0 18px #9b6aff,0 0 65px #7545ff88,inset 0 0 35px #7d5aff77;
- animation:portalRotate 13s linear infinite;
+nav{
+ position:fixed;top:0;left:0;width:100%;z-index:20;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;background:#08081788;backdrop-filter:blur(16px);
+ border-bottom:1px solid #ffffff12
 }
-.portal-ring::before,.portal-ring::after {
- content:"";position:absolute;inset:12%;
- border:2px dashed #7eeaff;
- border-radius:50%;
- animation:portalRotate 18s linear infinite reverse;
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#a994ff}
+.navlinks{display:flex;gap:25px;font-size:13px;color:#c8c3dc}
+.navlinks a:hover{color:white}
+.hero{
+ min-height:100vh;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:130px 20px 80px;position:relative;overflow:hidden
 }
-.portal-ring::after {
- inset:23%;border:2px solid #ff9de1;
- animation-duration:9s;
+.hero:before{
+ content:"";position:absolute;width:650px;height:650px;border-radius:50%;
+ background:radial-gradient(circle,#7650ff20,transparent 68%);
+ animation:breathe 6s infinite alternate
 }
-.portal-core {
- width:57%;height:57%;border-radius:50%;
- background:
- radial-gradient(circle at 40% 35%,#e9d9ff 0%,#a77aff 13%,#4723a2 42%,#10102d 72%);
- box-shadow:0 0 35px #a779ff,0 0 90px #7845ff,0 0 150px #5535b8;
- animation:portalPulse 3s ease-in-out infinite alternate;
+@keyframes breathe{to{transform:scale(1.3);opacity:.4}}
+.hero-content{position:relative;z-index:2;max-width:850px}
+.eyebrow{
+ color:#b7a6ff;letter-spacing:5px;font-size:11px;
+ text-transform:uppercase;margin-bottom:24px
 }
-@keyframes portalRotate {to{transform:rotate(360deg)}}
-@keyframes portalPulse {
- from {transform:scale(.91);filter:brightness(.8)}
- to {transform:scale(1.08);filter:brightness(1.4)}
+h1{font-size:clamp(48px,9vw,100px);line-height:.98;letter-spacing:-4px}
+h1 span{
+ background:linear-gradient(90deg,#a58bff,#72d9ff,#f5a9ff);
+ -webkit-background-clip:text;color:transparent
 }
-
-.hero-caption {
- font-size:.72rem!important;letter-spacing:4px;
- text-transform:uppercase;color:#bdb2ff!important;
+.intro{
+ color:#c4bfd8;font-size:18px;line-height:1.7;
+ max-width:570px;margin:25px auto 35px
 }
-
-.world-section {padding:100px 7%}
-.world-intro {max-width:720px;margin-bottom:42px}
-.world-intro p {color:#aaa9c5;margin-top:12px}
-
-.world-grid {
- grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
- gap:22px;
+.portal-area{height:190px;display:flex;align-items:center;justify-content:center}
+.portal{
+ width:130px;height:130px;border-radius:50%;border:2px solid #b69bff;
+ box-shadow:0 0 20px #9872ff,0 0 65px #7a4aff88,inset 0 0 30px #8e5aff66;
+ display:flex;align-items:center;justify-content:center;
+ position:relative;transition:.8s;animation:portalPulse 3s infinite
 }
-
-.world-card {
- min-height:270px;
- position:relative;
- overflow:hidden;
- display:flex;flex-direction:column;justify-content:flex-end;
- padding:28px;
- background:linear-gradient(145deg,rgba(30,26,66,.86),rgba(9,12,31,.9));
+.portal:before,.portal:after{
+ content:"";position:absolute;border:1px solid #9b7aff88;
+ border-radius:50%;inset:-15px;animation:spin 12s linear infinite
 }
-.world-card::before {
- content:"";position:absolute;width:220px;height:220px;
- right:-75px;top:-75px;border-radius:50%;
- background:radial-gradient(circle,rgba(135,105,255,.35),transparent 70%);
- transition:.5s;
+.portal:after{inset:-28px;border-style:dashed;animation:spin 20s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes portalPulse{50%{box-shadow:0 0 35px #9872ff,0 0 100px #7a4affaa,inset 0 0 45px #8e5aff99}}
+.portal span{font-size:45px;filter:drop-shadow(0 0 12px #fff)}
+.wand-button{
+ background:linear-gradient(100deg,#9b7aff,#5e7dff);
+ border:0;color:white;border-radius:50px;padding:16px 30px;
+ font-weight:700;box-shadow:0 0 35px #8060ff55;
+ transition:.3s
 }
-.world-card:hover::before {transform:scale(1.5)}
-.world-card>* {position:relative}
-.world-number {font-size:.72rem;letter-spacing:3px;color:#91dfff}
-.world-icon {font-size:2.5rem;margin:15px 0}
-.world-card h3 {font-size:1.5rem}
-.world-card p {margin:9px 0 20px}
-.world-link {color:#8cecff;text-decoration:none;font-weight:700}
-
-.feature-section {padding:80px 7%}
-.feature-panel {
- padding:45px;
- border:1px solid #ffffff20;
- border-radius:28px;
- background:linear-gradient(120deg,rgba(100,65,180,.23),rgba(26,91,140,.15));
- backdrop-filter:blur(18px);
+.wand-button:hover{transform:translateY(-4px);box-shadow:0 0 45px #8060ffaa}
+.hint{color:#9994b4;font-size:12px;margin-top:14px}
+#magicFlash{
+ position:fixed;inset:0;background:white;z-index:50;
+ pointer-events:none;opacity:0
 }
-.feature-panel p {max-width:650px;color:#bdbbd3;margin-top:15px}
-.feature-tags {display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.feature-tags span {
- padding:9px 14px;border:1px solid #ffffff25;
- border-radius:30px;color:#d4d1ed;font-size:.83rem;
+#magicFlash.blast{animation:flash .9s ease}
+@keyframes flash{0%{opacity:0}30%{opacity:.9}100%{opacity:0}}
+.hero.opened .portal{transform:scale(5);opacity:0}
+.hero.opened .hero-content{animation:travel 1.4s forwards}
+@keyframes travel{to{transform:scale(1.5);opacity:0;filter:blur(15px)}}
+.worlds{padding:100px 7% 50px}
+.section-top{text-align:center;margin-bottom:55px}
+.section-top small{color:#a994ff;letter-spacing:4px}
+.section-top h2{font-size:clamp(35px,6vw,60px);margin:15px 0}
+.section-top p{color:#aaa5c1;line-height:1.7}
+.world{
+ min-height:430px;border-radius:28px;margin:28px 0;
+ display:flex;align-items:center;position:relative;overflow:hidden;
+ border:1px solid #ffffff25;background-size:cover;background-position:center;
+ isolation:isolate
 }
-
-.ending {
- padding:110px 7%;text-align:center;
- background:linear-gradient(180deg,transparent,rgba(75,48,135,.18));
+.world:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#090817f2 0%,#090817c9 48%,#09081725 100%)
 }
-.ending p {color:#aaa9c5;margin-top:15px}
-
-@media(max-width:600px) {
- .portal-stage {width:260px}
- .feature-panel {padding:27px}
- .world-section,.feature-section {padding:65px 6%}
+.world:after{
+ content:"";position:absolute;inset:-50%;z-index:-1;
+ background:radial-gradient(circle at 75% 45%,#ffffff20,transparent 25%);
+ animation:drift 15s infinite alternate
+}
+.world-content{max-width:520px;padding:65px}
+.world-number{font-size:12px;letter-spacing:4px;color:#c5b7ff}
+.world h3{font-size:clamp(35px,5vw,55px);margin:15px 0}
+.world p{color:#ded9ed;line-height:1.8;font-size:16px}
+.enter{
+ display:inline-block;margin-top:27px;padding:13px 24px;
+ border:1px solid #ffffff88;border-radius:40px;
+ background:#ffffff16;backdrop-filter:blur(8px);transition:.3s
+}
+.enter:hover{background:white;color:#171326;transform:translateX(6px)}
+.playground{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600')}
+.mystery{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600')}
+.creative{background-image:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1600')}
+.discovery{background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600')}
+.collections{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600')}
+.hidden{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1600')}
+footer{text-align:center;padding:60px 20px;color:#88839e;border-top:1px solid #ffffff15}
+@media(max-width:700px){
+ nav{padding:17px 5%}.navlinks{gap:12px;font-size:11px}
+ .world{min-height:390px}.world-content{padding:35px 25px}
+ .world:before{background:linear-gradient(90deg,#090817ed,#090817aa)}
+ h1{letter-spacing:-2px}
 }
 </style>
 </head>
 
 <body>
+<div id="sky"></div>
+<div class="glow" id="glow"></div>
+<div id="magicFlash"></div>
 
-<header class="site-header">
- <a class="logo" href="index.html">MindScope<span>.</span></a>
- <nav>
-  <a href="#home">Home</a>
+<nav>
+ <a class="logo" href="index.html">MIND<span>SCOPE</span></a>
+ <div class="navlinks">
   <a href="#worlds">Worlds</a>
-  <a href="#experiences">Experiences</a>
+  <a href="playground.html">Play</a>
   <a href="hidden.html">Secrets</a>
- </nav>
-</header>
-
-<main>
+ </div>
+</nav>
 
 <section class="hero" id="home">
- <div class="hero-label">A universe beyond imagination</div>
-
- <h1>
-  There is more<br>
-  <span class="gradient-text">beyond reality.</span>
- </h1>
-
- <p>
-  Step into a universe of impossible dimensions, strange discoveries,
-  hidden mysteries and experiences you won't find anywhere ordinary.
- </p>
-
- <div class="portal-stage" aria-label="Animated cosmic portal">
-  <div class="portal-ring"></div>
-  <div class="portal-core"></div>
- </div>
-
- <p class="hero-caption">The gateway is waiting</p>
-
- <div class="hero-actions">
-  <a class="btn" href="#worlds">Enter MindScope ↗</a>
-  <a class="secondary-btn" href="mystery.html">Discover the unknown</a>
- </div>
-</section>
-
-<section class="world-section" id="worlds">
- <div class="world-intro">
-  <div class="hero-label">Choose your dimension</div>
-  <h2>Six worlds. <span class="gradient-text">Endless possibilities.</span></h2>
-  <p>Every world has its own atmosphere, its own secrets and its own experiences. Where will you go first?</p>
- </div>
-
- <div class="world-grid">
-
-  <article class="world-card">
-   <div class="world-number">WORLD 01</div>
-   <div class="world-icon">🌀</div>
-   <h3>Internet Playground</h3>
-   <p>Enter strange simulations, impossible experiments and interactive digital experiences.</p>
-   <a class="world-link" href="playground.html">Enter this world ↗</a>
-  </article>
-
-  <article class="world-card">
-   <div class="world-number">WORLD 02</div>
-   <div class="world-icon">🔮</div>
-   <h3>Mystery Universe</h3>
-   <p>Follow hidden clues, uncover secrets and explore stories with unexpected paths.</p>
-   <a class="world-link" href="mystery.html">Uncover secrets ↗</a>
-  </article>
-
-  <article class="world-card">
-   <div class="world-number">WORLD 03</div>
-   <div class="world-icon">🎨</div>
-   <h3>Creative Dimension</h3>
-   <p>Turn imagination into creations, strange ideas and original digital art.</p>
-   <a class="world-link" href="creative.html">Create something ↗</a>
-  </article>
-
-  <article class="world-card">
-   <div class="world-number">WORLD 04</div>
-   <div class="world-icon">🪐</div>
-   <h3>Discovery Lab</h3>
-   <p>Explore cosmic phenomena, visual experiments and fascinating what-if worlds.</p>
-   <a class="world-link" href="discovery.html">Start exploring ↗</a>
-  </article>
-
-  <article class="world-card">
-   <div class="world-number">WORLD 05</div>
-   <div class="world-icon">🏆</div>
-   <h3>Collections</h3>
-   <p>Collect discoveries, unlock achievements and follow your exploration journey.</p>
-   <a class="world-link" href="collections.html">View collection ↗</a>
-  </article>
-
-  <article class="world-card">
-   <div class="world-number">WORLD 06</div>
-   <div class="world-icon">🌑</div>
-   <h3>Hidden Universe</h3>
-   <p>Some places aren't shown on maps. Find the entrances that others miss.</p>
-   <a class="world-link" href="hidden.html">Find the hidden world ↗</a>
-  </article>
-
- </div>
-</section>
-
-<section class="feature-section" id="experiences">
- <div class="feature-panel">
-  <div class="hero-label">Beyond ordinary browsing</div>
-  <h2>Don't just visit.<br><span class="gradient-text">Experience it.</span></h2>
-  <p>
-   MindScope is built for exploration. Discover interactive environments,
-   unexpected experiments, mysterious paths and creative experiences.
-   Every corner should have something worth finding.
+ <div class="hero-content">
+  <div class="eyebrow">A world beyond the ordinary</div>
+  <h1>There is more<br>to <span>explore.</span></h1>
+  <p class="intro">
+   Strange places. Hidden secrets. Wild ideas.
+   Six worlds are waiting for you. Choose where to go.
   </p>
-  <div class="feature-tags">
-   <span>Interactive worlds</span>
-   <span>Hidden discoveries</span>
-   <span>Creative experiments</span>
-   <span>Secret pathways</span>
-   <span>Visual adventures</span>
+  <div class="portal-area">
+   <div class="portal"><span>✦</span></div>
   </div>
+  <button class="wand-button" id="openPortal">🪄 Open the magic portal</button>
+  <p class="hint">Tap the wand and begin your journey</p>
  </div>
 </section>
 
-<section class="ending">
- <div class="hero-label">Your journey starts here</div>
- <h2>The universe is <span class="gradient-text">not finished.</span></h2>
- <p>There are places you haven't discovered yet.</p>
- <a class="btn" href="playground.html">Explore the universe ↗</a>
-</section>
+<section class="worlds" id="worlds">
+ <div class="section-top">
+  <small>YOUR JOURNEY STARTS HERE</small>
+  <h2>Six worlds. One big adventure.</h2>
+  <p>Each world is different. Pick one and see what you find.</p>
+ </div>
 
-</main>
+ <article class="world playground">
+  <div class="world-content">
+   <div class="world-number">WORLD 01</div>
+   <h3>Playground</h3>
+   <p>Try strange experiments, play with reality and see things in new ways.</p>
+   <a class="enter" href="playground.html">Enter Playground →</a>
+  </div>
+ </article>
+
+ <article class="world mystery">
+  <div class="world-content">
+   <div class="world-number">WORLD 02</div>
+   <h3>Mystery</h3>
+   <p>Find clues, solve strange cases and uncover stories hidden in the dark.</p>
+   <a class="enter" href="mystery.html">Enter Mystery →</a>
+  </div>
+ </article>
+
+ <article class="world creative">
+  <div class="world-content">
+   <div class="world-number">WORLD 03</div>
+   <h3>Creative</h3>
+   <p>Make art, build new worlds and turn your ideas into something real.</p>
+   <a class="enter" href="creative.html">Enter Creative →</a>
+  </div>
+ </article>
+
+ <article class="world discovery">
+  <div class="world-content">
+   <div class="world-number">WORLD 04</div>
+   <h3>Discovery</h3>
+   <p>Explore space, test ideas and discover how strange our world can be.</p>
+   <a class="enter" href="discovery.html">Enter Discovery →</a>
+  </div>
+ </article>
+
+ <article class="world collections">
+  <div class="world-content">
+   <div class="world-number">WORLD 05</div>
+   <h3>Collections</h3>
+   <p>Keep the things you find. Build your own collection of discoveries.</p>
+   <a class="enter" href="collections.html">Enter Collections →</a>
+  </div>
+ </article>
+
+ <article class="world hidden">
+  <div class="world-content">
+   <div class="world-number">WORLD 06</div>
+   <h3>Hidden Universe</h3>
+   <p>Some things are not easy to find. Look closer. Follow the secret signs.</p>
+   <a class="enter" href="hidden.html">Enter Hidden Universe →</a>
+  </div>
+ </article>
+</section>
 
 <footer>
- <p>MindScope · Explore beyond ordinary.</p>
- <p><a href="privacy.html" style="color:#9c91c9">Privacy</a></p>
+ <div class="logo">MIND<span>SCOPE</span></div>
+ <p style="margin-top:12px">Your world. Your curiosity. Your adventure.</p>
 </footer>
 
+<script>
+// Make a sky full of moving stars and floating lights
+const sky=document.getElementById('sky');
+for(let i=0;i<130;i++){
+ const s=document.createElement('i');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.width=s.style.height=(Math.random()*2+1)+'px';
+ s.style.animationDelay=Math.random()*4+'s';
+ sky.appendChild(s);
+}
+for(let i=0;i<12;i++){
+ const f=document.createElement('i');
+ f.className='float';
+ f.style.left=Math.random()*100+'%';
+ f.style.top=Math.random()*100+'%';
+ f.style.width=f.style.height=(Math.random()*100+35)+'px';
+ f.style.background=i%2?'#8b68ff22':'#4bd9ff18';
+ f.style.animationDuration=(12+Math.random()*15)+'s';
+ sky.appendChild(f);
+}
+
+// Follow the mouse with a soft light
+document.addEventListener('pointermove',e=>{
+ const glow=document.getElementById('glow');
+ glow.style.left=e.clientX+'px';
+ glow.style.top=e.clientY+'px';
+});
+
+// Open the portal
+document.getElementById('openPortal').addEventListener('click',()=>{
+ const hero=document.querySelector('.hero');
+ const flash=document.getElementById('magicFlash');
+ const button=document.getElementById('openPortal');
+ button.disabled=true;
+ button.textContent='The portal is opening... ✨';
+ hero.classList.add('opened');
+ flash.classList.add('blast');
+ setTimeout(()=>{
+  document.getElementById('worlds').scrollIntoView({behavior:'smooth'});
+  hero.classList.remove('opened');
+  button.disabled=false;
+  button.textContent='🪄 Open the magic portal';
+  flash.classList.remove('blast');
+ },1100);
+});
+</script>
 </body>
 </html>
