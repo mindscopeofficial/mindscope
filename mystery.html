@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mystery Universe | MindScope</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{background:#090817;color:#f5f1ff}
+.mystery{max-width:1100px;margin:auto;padding:25px 22px 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.topbar a{color:#c4b5fd;text-decoration:none}
+.hero{text-align:center;padding:75px 10px 60px}
+.eyebrow{color:#c084fc;letter-spacing:4px;font-size:12px}
+.hero h1{font-size:clamp(42px,8vw,78px);margin:18px 0;background:linear-gradient(90deg,#c4b5fd,#f0abfc,#67e8f9);background-clip:text;color:transparent}
+.hero p{color:#b9b2d2;line-height:1.8}
+.portal{width:180px;height:180px;margin:30px auto;border-radius:50%;border:2px solid #a78bfa;box-shadow:0 0 35px #8b5cf6, inset 0 0 35px #8b5cf6;display:grid;place-items:center;font-size:65px;animation:glow 3s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 65px #ec4899,inset 0 0 50px #8b5cf6;transform:scale(1.04)}}
+.section{margin:65px 0}
+.section h2{font-size:29px}
+.muted{color:#aaa2c5;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.panel{background:linear-gradient(145deg,#17132c,#100f20);border:1px solid #ffffff20;border-radius:22px;padding:24px}
+.panel h3{margin-top:0}
+.panel p{color:#b9b2d2;line-height:1.7}
+.btn{border:0;border-radius:12px;padding:12px 19px;background:linear-gradient(100deg,#8b5cf6,#db4bba);color:white;font-weight:600;cursor:pointer;margin:5px 4px 5px 0}
+.btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.storybox{background:radial-gradient(circle at top,#302052,#141125 65%);border:1px solid #a78bfa55;border-radius:25px;padding:30px;min-height:280px}
+.storybox h3{font-size:24px}
+.storytext{color:#d6cfee;line-height:1.9;white-space:pre-line}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.choice{background:#292044;border:1px solid #a78bfa66;color:white;padding:13px 18px;border-radius:12px;cursor:pointer}
+.choice:hover{background:#583d86}
+.status{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{background:#211a38;border-radius:12px;padding:12px 17px;color:#d8b4fe}
+.clue{font-size:30px;margin-bottom:12px}
+input{width:100%;max-width:350px;background:#100e20;border:1px solid #8065b7;color:white;padding:13px;border-radius:10px;margin:10px 0}
+.result{color:#67e8f9;min-height:25px}
+.room{cursor:pointer;transition:.2s}
+.room:hover{transform:translateY(-5px);border-color:#c084fc}
+.locked{opacity:.65}
+.footer{text-align:center;color:#89819e;padding:35px}
+@media(max-width:600px){.hero{padding-top:45px}.storybox{padding:20px}}
+</style>
+</head>
+
+<body>
+<main class="mystery">
+
+<header class="topbar">
+<a href="index.html">← MindScope Universe</a>
+<a href="playground.html">The Playground →</a>
+</header>
+
+<section class="hero">
+<p class="eyebrow">WORLD 02 · THE UNKNOWN</p>
+<div class="portal">🔮</div>
+<h1>Mystery Universe</h1>
+<p>Every secret has a story.<br>Every choice opens another door.</p>
+<button class="btn" onclick="document.getElementById('adventure').scrollIntoView({behavior:'smooth'})">Enter the unknown ↓</button>
+</section>
+
+<section class="section">
+<h2>🗝️ Your Explorer Profile</h2>
+<div class="status">
+<div class="stat">Clues found: <span id="clueCount">0</span>/3</div>
+<div class="stat">Rooms discovered: <span id="roomCount">0</span></div>
+<div class="stat">Mystery points: <span id="points">0</span></div>
+</div>
+</section>
+
+<section class="section" id="adventure">
+<h2>📜 The Forgotten Archive</h2>
+<p class="muted">A mysterious message has appeared. Your decisions will shape the adventure.</p>
+
+<div class="storybox">
+<h3 id="sceneTitle">The Letter</h3>
+<p class="storytext" id="storyText">You discover an old envelope on a desk. Your name is written on it, but nobody knows who left it.
+
+Inside is a strange message:
+
+"Three clues. Three doors. One forgotten truth."
+
+What will you do?</p>
+<div class="choices" id="storyChoices">
+<button class="choice" onclick="choose('open')">Open the envelope</button>
+<button class="choice" onclick="choose('inspect')">Inspect the envelope</button>
+</div>
+</div>
+<button class="btn" onclick="restartStory()">↻ Restart adventure</button>
+</section>
+
+<section class="section">
+<h2>🚪 The Secret Rooms</h2>
+<p class="muted">Some doors reveal themselves only when you discover their clues.</p>
+
+<div class="grid">
+<div class="panel room" onclick="visitRoom('library')">
+<div class="clue">📚</div>
+<h3>The Forgotten Library</h3>
+<p>Thousands of books. One missing page.</p>
+<button class="btn">Explore room</button>
+</div>
+
+<div class="panel room" onclick="visitRoom('clock')">
+<div class="clue">🕰️</div>
+<h3>The Clock Chamber</h3>
+<p>A clock that refuses to show the right time.</p>
+<button class="btn">Explore room</button>
+</div>
+
+<div class="panel room locked" id="secretRoom" onclick="visitRoom('secret')">
+<div class="clue">🔐</div>
+<h3>The Hidden Observatory</h3>
+<p id="secretDescription">Locked. Find all three clues to reveal it.</p>
+<button class="btn">Check door</button>
+</div>
+</div>
+<p class="result" id="roomResult"></p>
+</section>
+
+<section class="section">
+<h2>🧩 The Cipher Desk</h2>
+<div class="panel">
+<p>A message has been scrambled. Decode it to discover a secret word.</p>
+<h2 style="color:#c4b5fd;letter-spacing:8px">R A T S</h2>
+<p class="muted">Hint: Look up at the night sky.</p>
+<input id="cipherAnswer" placeholder="Enter the secret word">
+<br>
+<button class="btn" onclick="solveCipher()">Decode message</button>
+<p class="result" id="cipherResult"></p>
+</div>
+</section>
+
+<section class="section">
+<h2>🌌 Your Mystery Collection</h2>
+<div class="grid">
+<div class="panel"><h3>📜 The First Message</h3><p id="badge1">Not discovered yet.</p></div>
+<div class="panel"><h3>🔍 The Observer</h3><p id="badge2">Not discovered yet.</p></div>
+<div class="panel"><h3>✨ The Truth Seeker</h3><p id="badge3">Not discovered yet.</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="panel" style="text-align:center">
+<h2>Beyond the mystery...</h2>
+<p class="muted">There are more worlds waiting to be explored.</p>
+<a class="btn" href="creative.html">Enter Creative Zone ↗</a>
+<a class="btn" href="discovery.html">Visit Discovery Lab ↗</a>
+</div>
+</section>
+
+<footer class="footer">
+<p>MINDSCOPE ✦ EXPLORE BEYOND ORDINARY</p>
+<a href="index.html" style="color:#c4b5fd">Return to the Universe</a>
+</footer>
+
+</main>
+
+<script>
+let clues=0;
+let points=0;
+let rooms=new Set();
+let collected={};
+let scene="start";
+
+function updateProfile(){
+ document.getElementById("clueCount").textContent=clues;
+ document.getElementById("roomCount").textContent=rooms.size;
+ document.getElementById("points").textContent=points;
+ document.getElementById("badge1").textContent=collected.message?"Unlocked ✨":"Not discovered yet.";
+ document.getElementById("badge2").textContent=rooms.size>=2?"Unlocked ✨":"Not discovered yet.";
+ document.getElementById("badge3").textContent=clues===3?"Unlocked ✨":"Not discovered yet.";
+ if(clues>=3){
+  document.getElementById("secretRoom").classList.remove("locked");
+  document.getElementById("secretDescription").textContent="Unlocked! A hidden world awaits.";
+ }
+}
+
+function addClue(name){
+ if(!collected[name]){
+  collected[name]=true;
+  clues++;
+  points+=10;
+  updateProfile();
+ }
+}
+
+function render(title,text,choices){
+ document.getElementById("sceneTitle").textContent=title;
+ document.getElementById("storyText").textContent=text;
+ const area=document.getElementById("storyChoices");
+ area.innerHTML="";
+ choices.forEach(item=>{
+  const button=document.createElement("button");
+  button.className="choice";
+  button.textContent=item.label;
+  button.onclick=item.action;
+  area.appendChild(button);
+ });
+}
+
+function choose(option){
+ if(option==="open"){
+  addClue("message");
+  scene="message";
+  render("The First Clue","Inside the envelope is a drawing of a library and a sentence: 'Where forgotten words sleep, the first answer waits.'",[
+   {label:"Visit the library",action:()=>visitRoom("library")},
+   {label:"Study the message",action:()=>render("The Message","The drawing contains a tiny star in its corner. Perhaps it means something.",[{label:"Continue",action:()=>choose("continue")}])}
+  ]);
+ }else if(option==="inspect"){
+  addClue("observer");
+  render("A Hidden Detail","You notice a small symbol on the envelope: three tiny stars arranged in a triangle.",[
+   {label:"Open the envelope",action:()=>choose("open")},
+   {label:"Look closer",action:()=>render("The Symbol","The symbol appears on the old library map too.",[{label:"Visit the library",action:()=>visitRoom("library")}])}
+  ]);
+ }else if(option==="continue"){
+  render("The Archive","You have noticed something important. The rooms may hold more answers.",[
+   {label:"Explore the clock chamber",action:()=>visitRoom("clock")},
+   {label:"Return to the letter",action:()=>restartStory()}
+  ]);
+ }
+}
+
+function visitRoom(room){
+ if(room==="secret"&&clues<3){
+  document.getElementById("roomResult").textContent="This room needs all three clues first.";
+  return;
+ }
+ if(!rooms.has(room)){
+  rooms.add(room);
+  points+=15;
+ }
+ if(room==="library"){
+  addClue("library");
+  render("The Forgotten Library","Dusty shelves surround you. A note rests inside an open book: 'The answer is written among the stars.' You collect a clue.",[
+   {label:"Visit the clock chamber",action:()=>visitRoom("clock")},
+   {label:"Return to the archive",action:()=>restartStory()}
+  ]);
+ }else if(room==="clock"){
+  addClue("clock");
+  render("The Clock Chamber","A strange clock has stopped. Its hands point toward a small hidden compartment. Inside is another clue.",[
+   {label:"Explore the library",action:()=>visitRoom("library")},
+   {label:"Return to the archive",action:()=>restartStory()}
+  ]);
+ }else if(room==="secret"){
+  addClue("secret");
+  render("The Hidden Observatory","You enter a quiet observatory. A map of the universe covers the ceiling. The message finally makes sense: the stars connect every forgotten room.",[
+   {label:"Explore again",action:()=>restartStory()},
+   {label:"Return home",action:()=>window.location.href="index.html"}
+  ]);
+ }
+ document.getElementById("roomResult").textContent="Room discovered! +15 mystery points.";
+ updateProfile();
+}
+
+function solveCipher(){
+ const answer=document.getElementById("cipherAnswer").value.trim().toUpperCase();
+ if(answer==="STAR"||answer==="STARS"){
+  addClue("cipher");
+  points+=10;
+  updateProfile();
+  document.getElementById("cipherResult").textContent="Correct! The stars have revealed another clue. ✨";
+ }else{
+  document.getElementById("cipherResult").textContent="Not quite. Think about the night sky!";
+ }
+}
+
+function restartStory(){
+ scene="start";
+ render("The Letter","You discover an old envelope on a desk. Your name is written on it, but nobody knows who left it.\n\nInside is a strange message:\n\n'Three clues. Three doors. One forgotten truth.'\n\nWhat will you do?",[
+  {label:"Open the envelope",action:()=>choose("open")},
+  {label:"Inspect the envelope",action:()=>choose("inspect")}
+ ]);
+}
+updateProfile();
+</script>
+</body>
+</html>
