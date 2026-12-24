@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Zone | MindScope</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{background:#0b0918;color:#f7f1ff}
+.creative{max-width:1150px;margin:auto;padding:25px 22px 80px}
+.topbar{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+a{color:#c4b5fd;text-decoration:none}
+.hero{text-align:center;padding:65px 10px}
+.eyebrow{letter-spacing:4px;color:#f0abfc;font-size:12px}
+.hero h1{font-size:clamp(42px,8vw,76px);background:linear-gradient(90deg,#f0abfc,#a78bfa,#67e8f9);background-clip:text;color:transparent;margin:15px 0}
+.hero p,.muted{color:#bdb4d3;line-height:1.8}
+.section{margin:60px 0}
+.section h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tool{background:linear-gradient(145deg,#1b1531,#100e20);border:1px solid #ffffff20;border-radius:22px;padding:23px}
+.tool h3{margin-top:0}
+.tool p{color:#bdb4d3;line-height:1.7}
+button{background:linear-gradient(100deg,#8b5cf6,#db4bba);border:0;color:white;padding:12px 17px;border-radius:11px;cursor:pointer;margin:6px 4px 6px 0}
+button:hover{filter:brightness(1.2);transform:translateY(-2px)}
+input,textarea,select{width:100%;padding:12px;border:1px solid #665080;border-radius:10px;background:#100e20;color:white;margin:9px 0}
+textarea{min-height:90px;resize:vertical}
+.result{background:#ffffff09;border:1px solid #ffffff18;padding:15px;border-radius:12px;margin-top:13px;min-height:48px;line-height:1.7;overflow-wrap:anywhere}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:15px}
+.swatch{height:95px;border-radius:12px;display:flex;align-items:end;justify-content:center;padding:7px;color:white;font-size:11px;text-shadow:0 1px 4px #000;cursor:pointer}
+canvas{width:100%;height:230px;background:#fff;border-radius:12px;touch-action:none;display:block;cursor:crosshair}
+.footer{text-align:center;color:#88819c;padding:35px}
+@media(max-width:600px){.hero{padding:40px 5px}.palette{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+
+<body>
+<main class="creative">
+
+<header class="topbar">
+<a href="index.html">← MindScope Universe</a>
+<a href="mystery.html">Mystery Universe →</a>
+</header>
+
+<section class="hero">
+<p class="eyebrow">WORLD 03 · IMAGINATION UNLEASHED</p>
+<h1>Creative Zone</h1>
+<p>Make something unexpected.<br>Turn random thoughts into little creations.</p>
+</section>
+
+<section class="section">
+<h2>🎨 The Creator Studio</h2>
+<p class="muted">Six tools. Endless combinations. Your imagination sets the limits.</p>
+
+<div class="grid">
+
+<div class="tool">
+<h3>🌈 Color Universe</h3>
+<p>Generate a fresh five-color palette. Click any color to copy its code.</p>
+<div class="palette" id="palette"></div>
+<button onclick="generatePalette()">Generate palette</button>
+<p class="result" id="paletteResult">Your color collection will appear here.</p>
+</div>
+
+<div class="tool">
+<h3>📖 Story Machine</h3>
+<p>Give your story a character, a place and an unusual object.</p>
+<input id="storyName" placeholder="Character name">
+<input id="storyPlace" placeholder="A mysterious place">
+<input id="storyObject" placeholder="An unusual object">
+<button onclick="makeStory()">Create my story</button>
+<div class="result" id="storyResult">Your story begins here...</div>
+<button onclick="copyResult('storyResult')">Copy story</button>
+</div>
+
+<div class="tool">
+<h3>✨ Username Generator</h3>
+<p>Create a unique-sounding nickname for your creative projects. Avoid using private information.</p>
+<select id="usernameStyle">
+<option value="cosmic">Cosmic</option>
+<option value="mysterious">Mysterious</option>
+<option value="dreamy">Dreamy</option>
+<option value="futuristic">Futuristic</option>
+</select>
+<button onclick="makeUsername()">Generate names</button>
+<div class="result" id="usernameResult">Your new identity awaits...</div>
+</div>
+
+<div class="tool">
+<h3>🪄 Imagination Portal</h3>
+<p>Get a random creative challenge to spark an idea.</p>
+<button onclick="makePrompt()">Give me a challenge</button>
+<div class="result" id="promptResult">Your next idea is waiting...</div>
+</div>
+
+<div class="tool">
+<h3>💌 Message Creator</h3>
+<p>Create a little message for a friend, a celebration or yourself.</p>
+<select id="messageMood">
+<option value="encouraging">Encouraging</option>
+<option value="funny">Funny</option>
+<option value="dreamy">Dreamy</option>
+<option value="thankful">Thankful</option>
+</select>
+<input id="messageName" placeholder="Name (optional)">
+<button onclick="makeMessage()">Create message</button>
+<div class="result" id="messageResult">Your message will appear here...</div>
+<button onclick="copyResult('messageResult')">Copy message</button>
+</div>
+
+<div class="tool">
+<h3>🪐 Random World Builder</h3>
+<p>Combine random elements to invent an imaginary world.</p>
+<button onclick="buildWorld()">Build a world</button>
+<div class="result" id="worldResult">A new world is waiting to be discovered...</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>🖌️ The Digital Canvas</h2>
+<p class="muted">Draw, doodle and experiment. Your artwork stays in this browser session.</p>
+<div class="tool">
+<label for="brushColor">Choose your color</label>
+<input type="color" id="brushColor" value="#8b5cf6">
+<label for="brushSize">Brush size</label>
+<input type="range" id="brushSize" min="2" max="30" value="6">
+<canvas id="drawingCanvas"></canvas>
+<button onclick="clearCanvas()">Clear canvas</button>
+<button onclick="downloadDrawing()">Save drawing</button>
+</div>
+</section>
+
+<section class="section">
+<div class="tool" style="text-align:center">
+<h2>🌌 Keep exploring</h2>
+<p>Creativity is just one corner of the MindScope universe.</p>
+<a href="discovery.html"><button>Enter Discovery Lab ↗</button></a>
+<a href="collections.html"><button>Visit Collections ↗</button></a>
+</div>
+</section>
+
+<footer class="footer">
+<p>MINDSCOPE ✦ EXPLORE BEYOND ORDINARY</p>
+<a href="index.html">Return to the Universe</a>
+</footer>
+
+</main>
+
+<script>
+// COLOR PALETTE GENERATOR
+function randomColor(){
+ return "#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
+}
+
+function generatePalette(){
+ const palette=document.getElementById("palette");
+ palette.innerHTML="";
+ for(let i=0;i<5;i++){
+  const color=randomColor();
+  const swatch=document.createElement("div");
+  swatch.className="swatch";
+  swatch.style.background=color;
+  swatch.textContent=color;
+  swatch.title="Click to copy "+color;
+  swatch.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(color);
+    document.getElementById("paletteResult").textContent=color+" copied!";
+   }catch(e){
+    document.getElementById("paletteResult").textContent="Color code: "+color;
+   }
+  };
+  palette.appendChild(swatch);
+ }
+ document.getElementById("paletteResult").textContent="A new palette has arrived!";
+}
+
+// STORY MACHINE
+const storyTemplates=[
+"{name} discovered a mysterious {object} in {place}. The moment it opened, an entirely new universe appeared.",
+"Nobody believed {name} when they found the {object} inside {place}. But its secret changed everything.",
+"One quiet evening, {name} entered {place} carrying a strange {object}. What happened next became a legend.",
+"Deep inside {place}, {name} found the {object}. It contained a message from a world nobody had ever seen."
+];
+
+function makeStory(){
+ const name=document.getElementById("storyName").value.trim()||"Alex";
+ const place=document.getElementById("storyPlace").value.trim()||"a forgotten city";
+ const object=document.getElementById("storyObject").value.trim()||"a glowing key";
+ const template=storyTemplates[Math.floor(Math.random()*storyTemplates.length)];
+ document.getElementById("storyResult").textContent=
+ template.replace("{name}",name).replace("{place}",place).replace("{object}",object);
+}
+
+// USERNAME GENERATOR
+const nameParts={
+ cosmic:["Nova","Orbit","Lunar","Cosmo","Nebula","Astro"],
+ mysterious:["Shadow","Cipher","Phantom","Echo","Enigma","Raven"],
+ dreamy:["Velvet","Cloud","Dream","Bloom","Starlight","Moon"],
+ futuristic:["Pixel","Neon","Quantum","Cyber","Glitch","Vortex"]
+};
+const endings=["Explorer","Wanderer","Spark","Dreamer","Voyager","Studio"];
+
+function makeUsername(){
+ const style=document.getElementById("usernameStyle").value;
+ const parts=nameParts[style];
+ let names=[];
+ for(let i=0;i<5;i++){
+  names.push(parts[Math.floor(Math.random()*parts.length)]+
+  endings[Math.floor(Math.random()*endings.length)]);
+ }
+ document.getElementById("usernameResult").textContent=names.join("  •  ");
+}
+
+// IMAGINATION PROMPTS
+const prompts=[
+"Design a city where buildings change color with the weather.",
+"Invent a planet where music controls the seasons.",
+"Imagine a library containing books about events that never happened.",
+"Create a creature that communicates entirely through colors.",
+"Design a museum dedicated to objects from the future.",
+"Invent a festival celebrated on a floating island.",
+"Imagine a world where every person has a personal constellation.",
+"Create a machine that turns forgotten memories into paintings.",
+"Design a tiny universe inside an ordinary glass bottle.",
+"Invent a new language made entirely of shapes."
+];
+
+function makePrompt(){
+ document.getElementById("promptResult").textContent=
+ prompts[Math.floor(Math.random()*prompts.length)];
+}
+
+// MESSAGE CREATOR
+const messages={
+ encouraging:[
+ "Keep going, {name}. Your next chapter could be your favorite one.",
+ "{name}, small steps still take you somewhere wonderful.",
+ "Your ideas deserve room to grow, {name}."
+ ],
+ funny:[
+ "{name}, your imagination called. It wants a bigger budget.",
+ "Breaking news: {name} has officially run out of ordinary ideas.",
+ "{name}, professional overthinker and accidental genius."
+ ],
+ dreamy:[
+ "Somewhere beyond the stars, {name}, a thousand new stories are waiting.",
+ "{name}, may your days be filled with unexpected little wonders.",
+ "The universe is full of possibilities, {name}."
+ ],
+ thankful:[
+ "Thank you for making ordinary moments brighter, {name}.",
+ "A little appreciation note for {name}: you make a difference.",
+ "Some people make life feel lighter. Thank you, {name}."
+ ]
+};
+
+function makeMessage(){
+ const mood=document.getElementById("messageMood").value;
+ const name=document.getElementById("messageName").value.trim()||"friend";
+ const options=messages[mood];
+ const message=options[Math.floor(Math.random()*options.length)];
+ document.getElementById("messageResult").textContent=
+ message.replaceAll("{name}",name);
+}
+
+// RANDOM WORLD BUILDER
+const worldPlaces=["floating islands","crystal forests","underwater cities","endless libraries","glowing deserts","cloud kingdoms"];
+const worldRules=["time moves backwards","memories become stars","music creates weather","animals can paint","dreams become visible"];
+const worldFeatures=["a purple ocean","two moons","a golden waterfall","a sky full of glowing doors","a forest of glass trees"];
+
+function buildWorld(){
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ document.getElementById("worldResult").textContent=
+ "Welcome to a world of "+pick(worldPlaces)+
+ ", where "+pick(worldRules)+
+ ". Its greatest wonder is "+pick(worldFeatures)+".";
+}
+
+// COPY TOOL
+async function copyResult(id){
+ const text=document.getElementById(id).textContent;
+ try{
+  await navigator.clipboard.writeText(text);
+  alert("Copied successfully!");
+ }catch(e){
+  alert("Copy isn't available here. You can select the text and copy it.");
+ }
+}
+
+// DIGITAL CANVAS
+const canvas=document.getElementById("drawingCanvas");
+const ctx=canvas.getContext("2d");
+let drawing=false;
+
+function resizeCanvas(){
+ const old=document.createElement("canvas");
+ old.width=canvas.width;
+ old.height=canvas.height;
+ old.getContext("2d").drawImage(canvas,0,0);
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=rect.width*ratio;
+ canvas.height=230*ratio;
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+ if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,230);
+}
+function position(e){
+ const rect=canvas.getBoundingClientRect();
+ return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+}
+canvas.addEventListener("pointerdown",e=>{
+ drawing=true;
+ canvas.setPointerCapture(e.pointerId);
+ const p=position(e);
+ ctx.beginPath();
+ ctx.moveTo(p.x,p.y);
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!drawing)return;
+ const p=position(e);
+ ctx.strokeStyle=document.getElementById("brushColor").value;
+ ctx.lineWidth=Number(document.getElementById("brushSize").value);
+ ctx.lineTo(p.x,p.y);
+ ctx.stroke();
+});
+canvas.addEventListener("pointerup",()=>drawing=false);
+canvas.addEventListener("pointercancel",()=>drawing=false);
+
+function clearCanvas(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+function downloadDrawing(){
+ const link=document.createElement("a");
+ link.download="mindscope-art.png";
+ link.href=canvas.toDataURL("image/png");
+ link.click();
+}
+
+resizeCanvas();
+generatePalette();
+</script>
+</body>
+</html>
