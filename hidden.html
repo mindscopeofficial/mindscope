@@ -7,45 +7,54 @@
 <title>Hidden Universe | MindScope</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.hidden-hero{text-align:center;padding:85px 20px 55px}
-.hidden-hero h1{
- font-size:clamp(2.6rem,7vw,5rem);
- background:linear-gradient(90deg,#fff,#c5a0ff,#59eaff);
- -webkit-background-clip:text;color:transparent
+body{background:#050711;color:#edf1ff}
+.hidden-hero{
+ min-height:85vh;display:grid;place-items:center;text-align:center;padding:100px 7%;
+ background:linear-gradient(#05071155,#050711),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
-.hidden-hero p{max-width:650px;margin:15px auto;color:#bbb5d5}
-.hidden-wrap{max-width:1100px;margin:auto;padding:20px}
-.hidden-panel,.secret-card,.terminal,.vault-card{
- background:rgba(255,255,255,.055);
- border:1px solid #ffffff20;border-radius:22px;padding:25px
+.hidden-hero h1{font-size:clamp(3.5rem,9vw,7rem);line-height:1}
+.hidden-hero p{max-width:650px;color:#bdc8dc;margin:25px auto}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:#a4cfff;font-size:.75rem;font-weight:800}
+.secret-section{padding:75px 7%}
+.secret-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.secret-card{
+ border:1px solid #ffffff20;border-radius:20px;padding:25px;
+ background:linear-gradient(145deg,#151c34,#090d1c);
 }
-.hidden-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.hidden-section{margin:55px 0}
-.hidden-section>p{color:#aaa}
-.secret-card{transition:.25s}
-.secret-card:hover{transform:translateY(-5px);border-color:#a17bff}
-.secret-icon{font-size:2.5rem}
-.secret-card p{color:#aaa}
-.secret-card button,.terminal button,.vault-card button{
- margin-top:15px;border:0;border-radius:30px;padding:11px 18px;
- color:white;font-weight:bold;cursor:pointer;
- background:linear-gradient(100deg,#9862ff,#36cfe9)
+.secret-card p{color:#aebbd1;line-height:1.6}
+.secret-symbol{font-size:2.6rem;margin:15px 0}
+.secret-card button,.secret-card input{
+ padding:11px 15px;border-radius:12px;background:#17243e;
+ color:white;border:1px solid #668db9;margin-top:12px;font:inherit;
 }
-.terminal{background:#090b18;font-family:monospace}
-.terminal h3{color:#8beaff}
-.terminal input{
- width:100%;padding:13px;margin-top:12px;border-radius:10px;
- background:#17182b;border:1px solid #66549b;color:white
+.secret-card button{cursor:pointer}
+.secret-card button:hover{background:#314d73}
+.secret-output{
+ margin-top:16px;padding:16px;border-radius:13px;
+ background:#060a16;border:1px solid #ffffff18;
+ color:#bfe4ff;min-height:55px;line-height:1.7;
 }
-#terminalOutput{min-height:65px;color:#a7f5dc;white-space:pre-wrap;margin-top:15px}
-.vault-card{text-align:center}
-.vault-symbol{font-size:3rem;margin:15px}
-.hidden-message{color:#8cecff;min-height:25px;margin-top:12px}
-.hidden-nav{display:flex;flex-wrap:wrap;gap:12px;margin:40px 0}
-.hidden-nav a{color:#d8d0ff;text-decoration:none;border:1px solid #ffffff25;border-radius:30px;padding:10px 15px}
-.hidden-nav a:hover{background:#ffffff12}
-.secret-dot{position:fixed;bottom:18px;right:18px;width:12px;height:12px;border-radius:50%;background:#a46bff;box-shadow:0 0 15px #a46bff;cursor:pointer;z-index:10}
-@media(max-width:600px){.hidden-hero{padding-top:45px}}
+.secret-input{width:100%;box-sizing:border-box}
+.portal-zone{
+ min-height:270px;display:grid;place-items:center;text-align:center;
+ background:radial-gradient(ellipse,#22214c,#080b18 70%);
+ border-radius:22px;padding:25px;
+}
+.portal{
+ width:130px;height:130px;border-radius:50%;
+ border:4px solid #8edfff;
+ box-shadow:0 0 25px #58bfff, inset 0 0 35px #9e7aff;
+ display:grid;place-items:center;font-size:2.5rem;
+ animation:pulse 3s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 50px #a17bff,inset 0 0 50px #58bfff}}
+.hidden-door{
+ display:none;padding:25px;margin-top:18px;border:1px solid #9b82ff;
+ border-radius:18px;background:#17152e;text-align:center;
+}
+.hidden-door.show{display:block;animation:appear .8s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.bottom{text-align:center;padding:90px 7%;color:#b9c6dd}
 </style>
 </head>
 <body>
@@ -58,208 +67,181 @@
   <a href="mystery.html">Mystery</a>
   <a href="creative.html">Creative</a>
   <a href="discovery.html">Discovery</a>
+  <a href="collections.html">Archive</a>
  </nav>
 </header>
 
 <main>
 <section class="hidden-hero">
- <p>WORLD 06 · CLASSIFIED ACCESS</p>
- <h1>Not everything is visible.</h1>
- <p>Some discoveries are waiting in plain sight. Follow clues, decode strange messages and uncover the secrets scattered throughout MindScope.</p>
-</section>
-
-<div class="hidden-wrap">
-
-<section class="hidden-panel">
- <p>🔐 YOUR SECRET ACCESS</p>
- <h2 id="accessTitle">Unknown visitor</h2>
- <p id="accessDescription" style="color:#aaa">Your hidden universe is waiting to be explored.</p>
- <div style="height:10px;background:#25223d;border-radius:20px;margin:20px 0;overflow:hidden">
-  <div id="secretProgress" style="height:100%;width:0;background:linear-gradient(90deg,#a16bff,#42e5ed);transition:.4s"></div>
- </div>
- <p id="secretCount">0 of 5 secrets discovered</p>
-</section>
-
-<section class="hidden-section">
- <h2>🗝️ The five hidden secrets</h2>
- <p>Explore each mystery. Some secrets require a little thinking.</p>
- <div class="hidden-grid" id="secretGrid"></div>
-</section>
-
-<section class="hidden-section">
- <h2>💻 The strange terminal</h2>
- <p>A forgotten computer has been left running. Can you figure out its commands?</p>
- <div class="terminal">
-  <h3>MINDSCOPE SYSTEM // TERMINAL 06</h3>
-  <p style="color:#aaa">Type <b>help</b> to see available commands.</p>
-  <input id="terminalInput" placeholder="Enter a command..." autocomplete="off">
-  <button id="terminalButton">Run command</button>
-  <div id="terminalOutput">System waiting...</div>
+ <div>
+  <div class="kicker">Restricted dimension · Access unknown</div>
+  <h1>The <span class="gradient-text">Hidden</span><br>Universe.</h1>
+  <p>Not everything in this universe is visible. Some things must be discovered. Some doors must be unlocked.</p>
+  <a href="#secrets" class="btn">Begin investigation ↘</a>
  </div>
 </section>
 
-<section class="hidden-section">
- <h2>🧩 The final cipher</h2>
- <div class="hidden-panel">
-  <p>Decode this message:</p>
-  <h2 style="letter-spacing:7px;color:#9ceaff">U J N F</h2>
-  <p style="color:#aaa">Hint: Each letter has moved one step forward in the alphabet. Move each letter one step back.</p>
-  <input id="cipherAnswer" placeholder="Enter the decoded word" style="padding:12px;border-radius:10px;background:#17182b;border:1px solid #66549b;color:white;width:100%">
-  <button class="reward-button" id="cipherButton" style="margin-top:15px">Decode</button>
-  <p class="hidden-message" id="cipherMessage"></p>
+<section class="secret-section" id="secrets">
+ <div class="kicker">Encrypted transmissions</div>
+ <h2 style="margin:12px 0 30px">Something is trying to communicate.</h2>
+
+ <div class="secret-grid">
+  <article class="secret-card">
+   <div class="kicker">Transmission 001</div>
+   <div class="secret-symbol">📡</div>
+   <h3>Unknown Frequency</h3>
+   <p>A strange message has been intercepted. Decode its hidden meaning.</p>
+   <div class="secret-output" id="message">QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD</div>
+   <input class="secret-input" id="decodeInput" placeholder="Enter decoded message">
+   <button id="decodeButton">Submit interpretation</button>
+   <div class="secret-output" id="decodeResult">Awaiting your response.</div>
+  </article>
+
+  <article class="secret-card">
+   <div class="kicker">Transmission 002</div>
+   <div class="secret-symbol">🧩</div>
+   <h3>The Sequence</h3>
+   <p>Find the next number in this strange sequence.</p>
+   <div class="secret-output">2 · 6 · 12 · 20 · 30 · ?</div>
+   <input class="secret-input" id="sequenceInput" placeholder="Your answer">
+   <button id="sequenceButton">Check sequence</button>
+   <div class="secret-output" id="sequenceResult">A pattern is waiting to be found.</div>
+  </article>
+
+  <article class="secret-card">
+   <div class="kicker">Transmission 003</div>
+   <div class="secret-symbol">🕰️</div>
+   <h3>Time Fragment</h3>
+   <p>A fictional message from an unknown timeline has been recovered.</p>
+   <button id="timelineButton">Retrieve fragment</button>
+   <div class="secret-output" id="timelineOutput">Fragment not retrieved.</div>
+  </article>
  </div>
 </section>
 
-<section class="hidden-section">
- <h2>🌌 The secret vault</h2>
- <div class="vault-card">
-  <div class="vault-symbol">🔒</div>
-  <h3 id="vaultTitle">The vault is sealed</h3>
-  <p id="vaultDescription" style="color:#aaa">Discover all five secrets to reveal the vault.</p>
-  <button id="vaultButton">Check vault</button>
+<section class="secret-section">
+ <div class="kicker">The concealed gateway</div>
+ <h2 style="margin:12px 0 25px">A door without a location.</h2>
+ <div class="portal-zone">
+  <div>
+   <div class="portal">✧</div>
+   <h3 style="margin-top:25px">The Seventh Door</h3>
+   <p style="color:#b6c6dc">A hidden entrance waits behind three discoveries.</p>
+   <button id="portalButton" class="btn">Inspect gateway</button>
+  </div>
+ </div>
+ <div class="hidden-door" id="secretDoor">
+  <div style="font-size:3rem">🌌</div>
+  <h2>Gateway discovered.</h2>
+  <p>You found a concealed room in the MindScope universe.</p>
+  <p><strong>THE OBSERVATION ROOM</strong></p>
+  <p>Every dimension has a story. Every story has another layer.</p>
+  <button id="closeDoor" class="btn">Close gateway</button>
  </div>
 </section>
 
-<section class="hidden-section">
- <h2>👁️ A little extra...</h2>
- <div class="hidden-panel" style="text-align:center">
-  <div style="font-size:3rem">👁️</div>
-  <h3>Someone left a message here.</h3>
-  <p style="color:#aaa">Try clicking the glowing dot at the bottom-right corner of this page.</p>
-  <p id="extraMessage" class="hidden-message"></p>
+<section class="secret-section">
+ <div class="kicker">Unknown coordinates</div>
+ <h2 style="margin:12px 0 25px">The constellation code.</h2>
+ <div class="secret-card">
+  <div class="secret-symbol">✦ ✧ ⋆ ✧ ✦</div>
+  <p>Five symbols have been recorded. Only one arrangement opens the final record.</p>
+  <p style="font-size:1.5rem;letter-spacing:10px">3 · 1 · 4 · 1 · 5</p>
+  <input class="secret-input" id="coordinateInput" placeholder="Enter the five-digit code">
+  <button id="coordinateButton">Verify coordinates</button>
+  <div class="secret-output" id="coordinateResult">Coordinates locked.</div>
  </div>
 </section>
 
-<div class="hidden-nav">
- <a href="index.html">← Home</a>
- <a href="playground.html">Playground</a>
- <a href="mystery.html">Mystery</a>
- <a href="creative.html">Creative</a>
- <a href="discovery.html">Discovery</a>
- <a href="collections.html">Collections</a>
-</div>
-</div>
+<section class="bottom">
+ <div class="kicker">End of visible universe</div>
+ <h2>But is there really <span class="gradient-text">an end?</span></h2>
+ <p>Perhaps the next discovery is hidden in plain sight.</p>
+ <a href="index.html" class="btn">Return to the beginning ↗</a>
+</section>
 </main>
 
-<div class="secret-dot" id="secretDot" title="A hidden message"></div>
-
-<footer><p>MindScope · Some things are better discovered.</p></footer>
+<footer><p>MindScope · Beyond the visible.</p></footer>
 
 <script>
-const STORAGE="mindscope_hidden_v1";
-function load(){
- try{return JSON.parse(localStorage.getItem(STORAGE))||{}}
- catch{return {}}
-}
-let state=load();
-state.found=Array.isArray(state.found)?state.found:[];
-state.cipher=!!state.cipher;
+const STORAGE="mindscope_hidden_records_v1";
+let records={};
+try{records=JSON.parse(localStorage.getItem(STORAGE))||{};}catch(e){records={};}
 
 function save(){
- localStorage.setItem(STORAGE,JSON.stringify(state));
+ localStorage.setItem(STORAGE,JSON.stringify(records));
 }
-
-const secrets=[
- {id:"welcome",icon:"🌙",name:"The quiet moon",description:"A secret hidden in the silence.",hint:"Enter MOON in the terminal."},
- {id:"signal",icon:"📡",name:"The lost signal",description:"A message from somewhere unknown.",hint:"Enter SIGNAL in the terminal."},
- {id:"mirror",icon:"🪞",name:"The mirror room",description:"Sometimes the answer is a reflection.",hint:"Enter MIRROR in the terminal."},
- {id:"time",icon:"⏳",name:"The time fragment",description:"A clue that points beyond the present.",hint:"Enter TIME in the terminal."},
- {id:"void",icon:"🕳️",name:"The quiet void",description:"The final secret is closer than you think.",hint:"Enter VOID in the terminal."}
-];
-
-function unlock(id){
- if(!state.found.includes(id)){
-  state.found.push(id);
+function unlock(name){
+ if(!records[name]){
+  records[name]=true;
   save();
-  render();
  }
 }
-
-function render(){
- const grid=document.getElementById("secretGrid");
- grid.innerHTML="";
- secrets.forEach(s=>{
-  const found=state.found.includes(s.id);
-  const card=document.createElement("article");
-  card.className="secret-card";
-  card.innerHTML=`
-   <div class="secret-icon">${found?s.icon:"❔"}</div>
-   <h3>${found?s.name:"Unknown secret"}</h3>
-   <p>${found?s.description:"This discovery is still hidden."}</p>
-   <button ${found?"disabled":""}>${found?"Discovered ✓":"Reveal clue"}</button>
-   <p>${found?"":s.hint}</p>`;
-  card.querySelector("button").addEventListener("click",()=>{
-   if(!found){
-    document.getElementById("terminalOutput").textContent="Clue: "+s.hint;
-   }
-  });
-  grid.appendChild(card);
- });
- const count=state.found.length;
- document.getElementById("secretCount").textContent=count+" of 5 secrets discovered";
- document.getElementById("secretProgress").style.width=(count/5*100)+"%";
- document.getElementById("accessTitle").textContent=count===5?"🌟 Hidden Universe Master":"🔎 Secret Explorer";
- document.getElementById("accessDescription").textContent=count===5?"All five secrets are yours. The vault awaits.":"Keep exploring. Every secret brings you closer to the vault.";
- document.getElementById("vaultTitle").textContent=count===5?"🔓 Vault unlocked!":"🔒 The vault is sealed";
- document.getElementById("vaultDescription").textContent=count===5?"You uncovered every hidden secret. Congratulations, explorer!":"You need "+(5-count)+" more secret discoveries.";
+function count(){
+ return ["decode","sequence","timeline"].filter(x=>records[x]).length;
 }
 
-const commands={
- help:"Available commands: help, moon, signal, mirror, time, void, status",
- moon:"The quiet moon has revealed itself.",
- signal:"A signal has been received from the unknown.",
- mirror:"The mirror shows a different perspective.",
- time:"Time is a story written one moment at a time.",
- void:"The final secret has appeared."
+// MESSAGE DECODER
+document.getElementById("decodeButton").onclick=()=>{
+ const answer=document.getElementById("decodeInput").value.trim().toUpperCase();
+ const result=document.getElementById("decodeResult");
+ if(answer==="THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG"){
+  result.textContent="Transmission decoded. The message is understood.";
+  unlock("decode");
+ }else{
+  result.textContent="Incorrect interpretation. Look for a letter-shift pattern.";
+ }
 };
 
-function runCommand(){
- const input=document.getElementById("terminalInput");
- const command=input.value.trim().toLowerCase();
- const output=document.getElementById("terminalOutput");
- if(command==="status"){
-  output.textContent="Secrets discovered: "+state.found.length+"/5";
- }else if(commands[command]){
-  output.textContent=commands[command];
-  if(command!=="help") unlock(command);
+// SEQUENCE
+document.getElementById("sequenceButton").onclick=()=>{
+ const answer=document.getElementById("sequenceInput").value.trim();
+ const result=document.getElementById("sequenceResult");
+ if(answer==="42"){
+  result.textContent="Sequence solved. The next number is 42.";
+  unlock("sequence");
  }else{
-  output.textContent="Unknown command. Try typing help.";
+  result.textContent="Not quite. Look at the differences between neighbouring numbers.";
  }
- input.value="";
-}
+};
 
-document.getElementById("terminalButton").addEventListener("click",runCommand);
-document.getElementById("terminalInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")runCommand();
-});
+// TIMELINE
+const fragments=[
+ "YEAR 2186: The first artificial ocean is discovered beneath an icy moon.",
+ "YEAR 3021: A forgotten city is found inside a floating asteroid.",
+ "YEAR 4090: A new constellation appears in the archive without a known origin.",
+ "YEAR 5127: An old signal returns after centuries of silence."
+];
+document.getElementById("timelineButton").onclick=()=>{
+ document.getElementById("timelineOutput").textContent=
+ fragments[Math.floor(Math.random()*fragments.length)];
+ unlock("timeline");
+};
 
-document.getElementById("cipherButton").addEventListener("click",()=>{
- const answer=document.getElementById("cipherAnswer").value.trim().toLowerCase();
- const message=document.getElementById("cipherMessage");
- if(answer==="time"){
-  state.cipher=true;
-  save();
-  message.textContent="Cipher solved! You found the hidden message. ✨";
+// GATEWAY
+const door=document.getElementById("secretDoor");
+document.getElementById("portalButton").onclick=()=>{
+ if(count()>=3){
+  door.classList.add("show");
  }else{
-  message.textContent="Not quite. Try moving every letter one step back.";
+  alert("Gateway locked. Complete all three transmissions first.");
  }
-});
+};
+document.getElementById("closeDoor").onclick=()=>{
+ door.classList.remove("show");
+};
 
-document.getElementById("vaultButton").addEventListener("click",()=>{
- if(state.found.length===5){
-  document.getElementById("vaultDescription").textContent="Inside the vault: the greatest discovery is your curiosity. 🌌";
-  document.querySelector(".vault-symbol").textContent="💎";
+// COORDINATES
+document.getElementById("coordinateButton").onclick=()=>{
+ const answer=document.getElementById("coordinateInput").value.trim();
+ const result=document.getElementById("coordinateResult");
+ if(answer==="31415"){
+  result.textContent="Coordinates verified. The final record is now yours: THE UNIVERSE IS STILL EXPANDING.";
+  unlock("coordinates");
  }else{
-  document.getElementById("vaultDescription").textContent="The vault remains sealed. Find all five secrets first.";
+  result.textContent="Coordinates rejected. Re-examine the five recorded digits.";
  }
-});
-
-document.getElementById("secretDot").addEventListener("click",()=>{
- document.getElementById("extraMessage").textContent="You found the observer. Remember: curiosity opens doors.";
-});
-
-render();
+};
 </script>
- <script src="script.js"></script>
 </body>
 </html>
