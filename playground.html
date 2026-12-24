@@ -4,247 +4,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Playground | MindScope</title>
+<title>Playground | MindScope</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
-.playground {max-width:1100px;margin:auto;padding:45px 22px}
-.world-hero{text-align:center;padding:65px 15px}
-.world-hero h1{font-size:clamp(38px,7vw,70px);margin:15px 0}
-.world-hero p{color:#c4c3dc}
-.zone{margin:55px 0}
-.zone h2{font-size:28px}
-.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.game{padding:24px;border:1px solid #ffffff25;border-radius:22px;background:#ffffff0b}
-.game button,.action{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(100deg,#8b5cf6,#ec4899);color:white;cursor:pointer;margin-top:12px}
-.game input{padding:11px;border-radius:10px;border:1px solid #aaa;background:#15152b;color:white;width:100%;margin-top:10px}
-.result{color:#67e8f9;min-height:25px;margin-top:12px}
-.back{color:#a5b4fc;text-decoration:none}
-.big-number{font-size:48px;font-weight:bold;color:#c4b5fd}
-#reactionArea{padding:35px;text-align:center;border-radius:15px;background:#272044;cursor:pointer;margin-top:12px}
+body {background:#070713}
+.play-hero {
+ min-height:75vh;padding:100px 7% 70px;text-align:center;
+ display:grid;place-items:center;position:relative;overflow:hidden;
+ background:
+ linear-gradient(180deg,rgba(5,5,20,.35),#070713),
+ url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.play-hero h1 {font-size:clamp(3rem,8vw,6rem);line-height:1.05}
+.play-hero p {max-width:650px;color:#c3c0dc;margin:20px auto}
+.kicker {letter-spacing:4px;text-transform:uppercase;color:#a99aff;font-size:.75rem;font-weight:800}
+.experiments {padding:75px 7%}
+.experiment-grid {
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;
+}
+.experiment {
+ min-height:300px;padding:28px;border-radius:24px;
+ border:1px solid #ffffff20;position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#171735,#0c1022);
+ transition:transform .35s,border-color .35s;
+}
+.experiment:hover {transform:translateY(-7px);border-color:#a68cff}
+.experiment .number {font-size:.72rem;letter-spacing:3px;color:#88dcff}
+.experiment .symbol {font-size:2.6rem;margin:25px 0 15px}
+.experiment h2 {font-size:1.45rem}
+.experiment p {color:#aaa9c5;margin:12px 0 22px}
+.launch {
+ border:1px solid #a58aff77;background:#7955cf22;color:#d9ceff;
+ border-radius:30px;padding:10px 17px;cursor:pointer;font:inherit;
+}
+.launch:hover {background:#7955cf55}
+.lab {
+ margin:20px 0 0;padding:18px;border-radius:16px;
+ background:#050817;border:1px solid #8b77d455;
+ color:#d9d5ef;display:none;
+}
+.lab.active {display:block;animation:appear .35s ease}
+@keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.lab button,.lab input {margin:8px 5px 0 0}
+.lab button {
+ padding:9px 14px;border-radius:20px;border:1px solid #8b77d4;
+ background:#252047;color:white;cursor:pointer;
+}
+.lab input {
+ max-width:100%;padding:10px;border-radius:10px;
+ background:#15152b;border:1px solid #69618d;color:white;
+}
+.reality-box {
+ min-height:130px;display:grid;place-items:center;text-align:center;
+ border-radius:15px;background:radial-gradient(circle,#443477,#101022 70%);
+ margin-top:12px;padding:15px;transition:filter .3s,transform .3s;
+}
+.reality-box.glitched {filter:hue-rotate(120deg) contrast(1.7);transform:skewX(3deg)}
+.lab-result {color:#9cecff;margin-top:12px;min-height:24px}
+.bottom-note {text-align:center;padding:90px 7%;color:#bcb8d2}
 </style>
 </head>
+
 <body>
 
 <header class="site-header">
-<a class="logo" href="index.html">MindScope ✦</a>
-<nav><a href="index.html">Home</a> <a href="#games">Games</a> <a href="#experiments">Experiments</a></nav>
+ <a class="logo" href="index.html">MindScope<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="mystery.html">Mystery</a>
+  <a href="creative.html">Creative</a>
+  <a href="hidden.html">Secrets</a>
+ </nav>
 </header>
 
-<main class="playground">
-<a class="back" href="index.html">← Back to Universe</a>
+<main>
 
-<section class="world-hero">
-<p>WORLD 01 · THE INTERNET PLAYGROUND</p>
-<h1>Let curiosity <span>play.</span></h1>
-<p>Little challenges. Unexpected discoveries. Hours of exploration.</p>
+<section class="play-hero">
+ <div>
+  <div class="kicker">Dimension 01 · Interactive universe</div>
+  <h1>Reality is not<br><span class="gradient-text">what it seems.</span></h1>
+  <p>Break familiar rules. Explore impossible systems. Enter experiments where curiosity changes what happens next.</p>
+  <a class="btn" href="#experiments">Enter the playground ↘</a>
+ </div>
 </section>
 
-<section class="zone" id="games">
-<h2>🎮 The Game Arcade</h2>
-<p>Choose a challenge and see what happens.</p>
-<div class="game-grid">
+<section class="experiments" id="experiments">
+ <div class="kicker">Choose an experiment</div>
+ <h2 style="margin:12px 0 35px">The laws are <span class="gradient-text">different here.</span></h2>
 
-<div class="game">
-<h3>🔢 Number Detective</h3>
-<p>Find the secret number between 1 and 20.</p>
-<input id="guess" type="number" min="1" max="20" placeholder="Enter your guess">
-<button onclick="checkGuess()">Check guess</button>
-<p class="result" id="guessResult"></p>
-<button onclick="newNumber()">New mystery</button>
-</div>
+ <div class="experiment-grid">
 
-<div class="game">
-<h3>🧠 Memory Flash</h3>
-<p>Remember this sequence, then type it back.</p>
-<div class="big-number" id="memoryDisplay">?</div>
-<button onclick="startMemory()">Show sequence</button>
-<input id="memoryInput" placeholder="Type the numbers">
-<button onclick="checkMemory()">Check memory</button>
-<p class="result" id="memoryResult"></p>
-</div>
+  <article class="experiment">
+   <div class="number">EXPERIMENT 001</div>
+   <div class="symbol">🌀</div>
+   <h2>Reality Glitch</h2>
+   <p>What happens when a familiar scene begins to behave in unfamiliar ways?</p>
+   <button class="launch" data-lab="glitch">Activate experiment ↗</button>
+   <div class="lab" id="glitch">
+    <p>Reality stability: <strong id="stability">100%</strong></p>
+    <div class="reality-box" id="realityBox">Everything appears normal.</div>
+    <button id="glitchButton">Distort reality</button>
+    <button id="resetGlitch">Restore reality</button>
+   </div>
+  </article>
 
-<div class="game">
-<h3>🔤 Word Scramble</h3>
-<p id="scrambleWord">Unscramble: RABNI</p>
-<input id="wordInput" placeholder="Your answer">
-<button onclick="checkWord()">Submit</button>
-<p class="result" id="wordResult"></p>
-<button onclick="newWord()">Next word</button>
-</div>
+  <article class="experiment">
+   <div class="number">EXPERIMENT 002</div>
+   <div class="symbol">🌌</div>
+   <h2>Impossible World</h2>
+   <p>Discover a world whose rules are determined by the choices you make.</p>
+   <button class="launch" data-lab="world">Enter simulation ↗</button>
+   <div class="lab" id="world">
+    <p id="worldText">You arrive in a world where gravity has disappeared. What rule should this world follow?</p>
+    <button data-world="Gravity flows sideways.">Sideways gravity</button>
+    <button data-world="Time moves in circles.">Circular time</button>
+    <button data-world="Shadows move independently.">Living shadows</button>
+    <div class="lab-result" id="worldResult"></div>
+   </div>
+  </article>
 
-<div class="game">
-<h3>🎯 Quick Math</h3>
-<p id="mathQuestion">What is 8 × 7?</p>
-<input id="mathInput" type="number" placeholder="Your answer">
-<button onclick="checkMath()">Answer</button>
-<p class="result" id="mathResult"></p>
-<button onclick="newMath()">Next question</button>
-</div>
+  <article class="experiment">
+   <div class="number">EXPERIMENT 003</div>
+   <div class="symbol">👁️</div>
+   <h2>Perception Shift</h2>
+   <p>Explore how attention changes what you notice in a visual scene.</p>
+   <button class="launch" data-lab="perception">Open visual test ↗</button>
+   <div class="lab" id="perception">
+    <p>Look at the centre. Which symbol do you notice first?</p>
+    <div class="reality-box" style="font-size:2rem;letter-spacing:12px">
+     ◉ ✦ ◈ ✧ ◉
+    </div>
+    <button data-notice="The circles">Circles</button>
+    <button data-notice="The stars">Stars</button>
+    <button data-notice="The diamonds">Diamonds</button>
+    <div class="lab-result" id="perceptionResult"></div>
+   </div>
+  </article>
 
-</div>
+  <article class="experiment">
+   <div class="number">EXPERIMENT 004</div>
+   <div class="symbol">🔮</div>
+   <h2>What If Machine</h2>
+   <p>Change one imaginary rule of the universe and explore the possibilities.</p>
+   <button class="launch" data-lab="whatif">Start the machine ↗</button>
+   <div class="lab" id="whatif">
+    <p>Choose a new law of reality:</p>
+    <button data-whatif="What if oceans floated above cities?">Floating oceans</button>
+    <button data-whatif="What if everyone could see sound?">Visible sound</button>
+    <button data-whatif="What if memories appeared as constellations?">Memory stars</button>
+    <div class="lab-result" id="whatifResult"></div>
+   </div>
+  </article>
+
+  <article class="experiment">
+   <div class="number">EXPERIMENT 005</div>
+   <div class="symbol">🧩</div>
+   <h2>Pattern Anomaly</h2>
+   <p>Something doesn't belong. Observe the sequence and find the unusual element.</p>
+   <button class="launch" data-lab="pattern">Investigate ↗</button>
+   <div class="lab" id="pattern">
+    <p>Which symbol breaks the pattern?</p>
+    <div class="reality-box" style="font-size:2rem;letter-spacing:9px">○ ○ ○ △ ○</div>
+    <button data-pattern="circle">Circle</button>
+    <button data-pattern="triangle">Triangle</button>
+    <button data-pattern="square">Square</button>
+    <div class="lab-result" id="patternResult"></div>
+   </div>
+  </article>
+
+  <article class="experiment">
+   <div class="number">EXPERIMENT 006</div>
+   <div class="symbol">⚡</div>
+   <h2>Digital Laboratory</h2>
+   <p>Adjust the variables of a tiny digital universe and watch its atmosphere change.</p>
+   <button class="launch" data-lab="lab">Open laboratory ↗</button>
+   <div class="lab" id="lab">
+    <p>Energy level: <strong id="energyValue">50</strong></p>
+    <input id="energySlider" type="range" min="0" max="100" value="50">
+    <div class="reality-box" id="energyWorld">A calm universe.</div>
+    <div class="lab-result" id="energyResult">The system is stable.</div>
+   </div>
+  </article>
+
+ </div>
 </section>
 
-<section class="zone" id="experiments">
-<h2>🧪 The Experiment Corner</h2>
-<div class="game-grid">
-
-<div class="game">
-<h3>⚡ Reaction Lab</h3>
-<p>Wait for the panel to turn green. Then click it!</p>
-<div id="reactionArea" onclick="reactionClick()">Press Start first</div>
-<button onclick="startReaction()">Start experiment</button>
-<p class="result" id="reactionResult"></p>
-</div>
-
-<div class="game">
-<h3>🎲 Probability Machine</h3>
-<p>What will the next roll be?</p>
-<div class="big-number" id="diceResult">?</div>
-<button onclick="rollDice()">Roll the dice</button>
-<p class="result" id="diceMessage"></p>
-</div>
-
-<div class="game">
-<h3>🌈 Color Mixer</h3>
-<p>Pick a color and create your own little universe.</p>
-<input type="color" id="colorPicker" value="#8b5cf6">
-<button onclick="mixColor()">Explore color</button>
-<p class="result" id="colorResult"></p>
-</div>
-
-<div class="game">
-<h3>✨ Random Discovery</h3>
-<p>Need something unexpected?</p>
-<button onclick="discover()">Surprise me</button>
-<p class="result" id="discoveryResult"></p>
-</div>
-
-</div>
-</section>
-
-<section class="zone">
-<h2>🌌 Your next destination</h2>
-<div class="game">
-<h3>There's more beyond this world.</h3>
-<p>Secrets, stories and creative experiments are waiting.</p>
-<a class="action" href="mystery.html">Enter Mystery Universe ↗</a>
-<a class="action" href="creative.html">Visit Creative Zone ↗</a>
-</div>
+<section class="bottom-note">
+ <div class="kicker">End of this dimension</div>
+ <h2>Curiosity has <span class="gradient-text">no limits.</span></h2>
+ <p>But this is only one corner of MindScope.</p>
+ <a class="btn" href="mystery.html">Enter the Mystery Universe ↗</a>
 </section>
 
 </main>
 
+<footer>
+ <p>MindScope · Reality is only the beginning.</p>
+ <a href="privacy.html">Privacy</a>
+</footer>
+
 <script>
-let secret = Math.floor(Math.random()*20)+1;
+document.querySelectorAll(".launch").forEach(button => {
+ button.addEventListener("click", () => {
+  const lab = document.getElementById(button.dataset.lab);
+  lab.classList.toggle("active");
+  if(lab.classList.contains("active")) {
+   lab.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+ });
+});
 
-function checkGuess(){
- const n=Number(document.getElementById("guess").value);
- const r=document.getElementById("guessResult");
- if(!n || n<1 || n>20){r.textContent="Enter a number from 1 to 20.";return;}
- if(n===secret)r.textContent="Correct! Detective skills unlocked 🎉";
- else r.textContent=n<secret?"Too low. Try again!":"Too high. Try again!";
-}
-function newNumber(){
- secret=Math.floor(Math.random()*20)+1;
- document.getElementById("guess").value="";
- document.getElementById("guessResult").textContent="New mystery created!";
-}
+// Reality Glitch
+let glitchCount = 0;
+const realityBox = document.getElementById("realityBox");
+document.getElementById("glitchButton").addEventListener("click", () => {
+ glitchCount++;
+ realityBox.classList.toggle("glitched");
+ document.getElementById("stability").textContent =
+ Math.max(0,100-glitchCount*17)+"%";
+ realityBox.textContent = [
+  "A fragment of the world has shifted.",
+  "The rules are becoming unstable.",
+  "Something impossible just happened.",
+  "Reality is bending around your choices."
+ ][(glitchCount-1)%4];
+});
+document.getElementById("resetGlitch").addEventListener("click", () => {
+ glitchCount=0;
+ realityBox.classList.remove("glitched");
+ realityBox.textContent="Everything appears normal.";
+ document.getElementById("stability").textContent="100%";
+});
 
-let sequence="";
-function startMemory(){
- sequence=Array.from({length:4},()=>Math.floor(Math.random()*10)).join("");
- document.getElementById("memoryDisplay").textContent=sequence;
- document.getElementById("memoryResult").textContent="Memorise it!";
- setTimeout(()=>document.getElementById("memoryDisplay").textContent="????",2500);
-}
-function checkMemory(){
- const answer=document.getElementById("memoryInput").value;
- document.getElementById("memoryResult").textContent=
- answer===sequence?"Perfect memory! 🎉":"Not quite. Try another round!";
-}
+// Impossible World
+document.querySelectorAll("[data-world]").forEach(button => {
+ button.addEventListener("click", () => {
+  document.getElementById("worldResult").textContent =
+  "New world rule established: "+button.dataset.world;
+ });
+});
 
-const words=["BRAIN","SPACE","DREAM","LIGHT","WORLD"];
-let currentWord="BRAIN";
-function newWord(){
- currentWord=words[Math.floor(Math.random()*words.length)];
- document.getElementById("scrambleWord").textContent=
- "Unscramble: "+currentWord.split("").sort(()=>Math.random()-.5).join("");
- document.getElementById("wordInput").value="";
- document.getElementById("wordResult").textContent="";
-}
-function checkWord(){
- const answer=document.getElementById("wordInput").value.toUpperCase().trim();
- document.getElementById("wordResult").textContent=
- answer===currentWord?"You cracked it! ✨":"Try again!";
-}
+// Perception
+document.querySelectorAll("[data-notice]").forEach(button => {
+ button.addEventListener("click", () => {
+  document.getElementById("perceptionResult").textContent =
+  "You focused on: "+button.dataset.notice+
+  ". Different people may notice different details.";
+ });
+});
 
-let a=8,b=7;
-function newMath(){
- a=Math.floor(Math.random()*12)+1;
- b=Math.floor(Math.random()*12)+1;
- document.getElementById("mathQuestion").textContent=`What is ${a} × ${b}?`;
- document.getElementById("mathInput").value="";
- document.getElementById("mathResult").textContent="";
-}
-function checkMath(){
- document.getElementById("mathResult").textContent=
- Number(document.getElementById("mathInput").value)===a*b?
- "Correct! 🏆":"Try once more!";
-}
+// What If
+document.querySelectorAll("[data-whatif]").forEach(button => {
+ button.addEventListener("click", () => {
+  document.getElementById("whatifResult").textContent =
+  button.dataset.whatif+" Imagine how cities, people and everyday life might change.";
+ });
+});
 
-let reactionTimer=null,reactionStart=0,reactionState="idle";
-function startReaction(){
- clearTimeout(reactionTimer);
- reactionState="waiting";
- const area=document.getElementById("reactionArea");
- area.textContent="Wait for GREEN...";
- area.style.background="#a16207";
- document.getElementById("reactionResult").textContent="";
- reactionTimer=setTimeout(()=>{
-  reactionState="ready";
-  reactionStart=Date.now();
-  area.textContent="CLICK NOW!";
-  area.style.background="#15803d";
- },1500+Math.random()*3000);
-}
-function reactionClick(){
- if(reactionState==="waiting"){
-  clearTimeout(reactionTimer);
-  reactionState="idle";
-  document.getElementById("reactionResult").textContent="Too early! Try again.";
- }else if(reactionState==="ready"){
-  const time=Date.now()-reactionStart;
-  reactionState="idle";
-  document.getElementById("reactionArea").textContent="Experiment complete!";
-  document.getElementById("reactionResult").textContent=`Your reaction time: ${time} ms`;
- }else{
-  document.getElementById("reactionResult").textContent="Press Start first!";
- }
-}
+// Pattern
+document.querySelectorAll("[data-pattern]").forEach(button => {
+ button.addEventListener("click", () => {
+  document.getElementById("patternResult").textContent =
+  button.dataset.pattern==="triangle"
+  ? "Correct. The triangle breaks the circle sequence."
+  : "Not quite. Look for the shape that appears only once.";
+ });
+});
 
-function rollDice(){
- const n=Math.floor(Math.random()*6)+1;
- document.getElementById("diceResult").textContent=n;
- document.getElementById("diceMessage").textContent="A new roll, a new possibility!";
-}
-function mixColor(){
- const c=document.getElementById("colorPicker").value;
- document.body.style.background=
- `radial-gradient(circle at 50% 30%, ${c}55, #080b14 70%)`;
- document.getElementById("colorResult").textContent="Your color universe is ready!";
-}
-const discoveries=[
- "Octopuses have three hearts.",
- "A day on Venus is longer than its year.",
- "Honey can remain preserved for a very long time.",
- "Your brain is constantly processing information.",
- "Some stars are so large that millions of Earths could fit inside them."
-];
-function discover(){
- document.getElementById("discoveryResult").textContent=
- discoveries[Math.floor(Math.random()*discoveries.length)];
-}
+// Digital laboratory
+const slider=document.getElementById("energySlider");
+slider.addEventListener("input", () => {
+ const value=Number(slider.value);
+ document.getElementById("energyValue").textContent=value;
+ const world=document.getElementById("energyWorld");
+ world.style.filter=`hue-rotate(${value*2.5}deg) brightness(${0.6+value/100})`;
+ document.getElementById("energyResult").textContent=
+ value<30?"Low energy: the universe is quiet.":
+ value<70?"Balanced energy: the system is stable.":
+ "High energy: the universe is changing rapidly.";
+});
 </script>
- <script src="script.js"></script>
+
 </body>
 </html>
