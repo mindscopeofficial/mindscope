@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reality Glitch | MindScope</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#070817;color:#f5f1ff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:-20%;z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 20%,#6735a966,transparent 40%),
+ radial-gradient(ellipse at 85% 60%,#087e9b66,transparent 40%),
+ radial-gradient(ellipse at 50% 100%,#50207877,transparent 45%),
+ #070817;
+ animation:drift 18s ease-in-out infinite alternate;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.5;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:65px 65px;
+ animation:stars 40s linear infinite;
+}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.1)}}
+@keyframes stars{to{background-position:130px 260px}}
+header{
+ padding:22px 7%;display:flex;justify-content:space-between;
+ border-bottom:1px solid #ffffff20;
+}
+header a{color:#c9b7ff;text-decoration:none}
+main{max-width:900px;margin:auto;padding:55px 6% 90px}
+.tag{color:#bba2ff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,8vw,76px);margin:17px 0}
+p{line-height:1.8;color:#d0cce2}
+.panel{
+ margin-top:30px;padding:25px;border:1px solid #ffffff30;
+ border-radius:18px;background:#111329aa;
+ backdrop-filter:blur(12px);
+}
+h2{font-size:23px;margin-bottom:12px}
+.progress{height:7px;background:#29263f;border-radius:20px;margin:18px 0}
+#bar{height:100%;width:0;background:#b99aff;border-radius:20px;transition:.3s}
+.scene{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:22px;
+}
+.object{
+ min-height:105px;padding:17px;border-radius:14px;
+ border:1px solid #ffffff30;background:#ffffff0b;
+ color:white;text-align:left;font-size:16px;
+ cursor:pointer;transition:.2s;
+}
+.object:hover{background:#ffffff19;transform:translateY(-2px)}
+.object small{display:block;color:#bdb6d4;margin-top:9px}
+.object.found{border-color:#6de4b6;background:#17453666}
+.object.wrong{border-color:#ff7777;background:#54232377}
+button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:4px}
+#feedback{margin-top:18px;min-height:28px;color:#d9caff}
+.action{
+ margin-top:20px;padding:13px 21px;border:0;border-radius:30px;
+ background:#c3a8ff;color:#130d27;font-weight:bold;
+ cursor:pointer;
+}
+#final{display:none}
+@media(max-width:550px){.scene{grid-template-columns:1fr}main{padding-top:40px}}
+</style>
+</head>
+<body>
+<header>
+ <strong>MINDSCOPE</strong>
+ <a href="playground.html">← Back to Playground</a>
+</header>
+
+<main>
+ <div class="tag">PLAYGROUND / CASE 001</div>
+ <h1>Reality Glitch<span style="color:#b99aff">.</span></h1>
+ <p>
+ Something is not right here. A normal room has been changed by a strange
+ digital glitch. Some details break the rules of reality.
+ Your job is to find them.
+ </p>
+
+ <section class="panel">
+  <h2>Your mission</h2>
+  <p>Find the four objects that do not belong. Read each object carefully. Some details are normal, so think before you choose.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="count">Glitches found: 0 / 4</p>
+ </section>
+
+ <section class="panel">
+  <h2>The strange room</h2>
+  <p>Look around. Which details are impossible?</p>
+  <div class="scene" id="scene">
+   <button class="object" data-bad="yes">🕰️ The clock<small>Its hands move backwards.</small></button>
+   <button class="object" data-bad="no">🪟 The window<small>You can see rain outside.</small></button>
+   <button class="object" data-bad="yes">🪞 The mirror<small>Your reflection moves before you do.</small></button>
+   <button class="object" data-bad="no">📚 The books<small>They are arranged by colour.</small></button>
+   <button class="object" data-bad="yes">🌱 The plant<small>Its shadow points towards the light.</small></button>
+   <button class="object" data-bad="no">💡 The lamp<small>It lights up the desk below it.</small></button>
+   <button class="object" data-bad="yes">🖼️ The picture<small>The person inside it changes position.</small></button>
+   <button class="object" data-bad="no">🚪 The door<small>It is closed and has a handle.</small></button>
+  </div>
+  <div id="feedback" aria-live="polite">Choose an object to investigate.</div>
+ </section>
+
+ <section class="panel" id="final">
+  <h2>Signal recovered ✦</h2>
+  <p>You found all four glitches. But something caused them. Your final clue is hidden in this message:</p>
+  <p style="font-size:24px;letter-spacing:5px;margin:22px 0;color:#d3baff">WKH VHFUHW LV WLPH</p>
+  <p>Hint: Each letter has been moved three places forward in the alphabet. Move each letter three places back to read it.</p>
+  <input id="answer" placeholder="Type the hidden message" style="width:100%;padding:14px;margin-top:18px;border-radius:10px;border:1px solid #ffffff55;background:#080a20;color:white;font-size:16px">
+  <button class="action" id="check">Check answer</button>
+  <p id="result" aria-live="polite" style="margin-top:15px"></p>
+  <button class="action" onclick="location.href='playground.html'">Return to Playground</button>
+ </section>
+</main>
+
+<script>
+const objects=[...document.querySelectorAll(".object")];
+let found=0;
+objects.forEach(obj=>{
+ obj.addEventListener("click",()=>{
+  if(obj.classList.contains("found")||obj.classList.contains("wrong"))return;
+  if(obj.dataset.bad==="yes"){
+   obj.classList.add("found");
+   obj.innerHTML+="<small>✓ Glitch found</small>";
+   found++;
+   document.getElementById("count").textContent=`Glitches found: ${found} / 4`;
+   document.getElementById("bar").style.width=(found/4*100)+"%";
+   document.getElementById("feedback").textContent="Good observation. Keep searching.";
+   if(found===4){
+    document.getElementById("feedback").textContent="All four glitches found. A final message has appeared!";
+    document.getElementById("final").style.display="block";
+    document.getElementById("final").scrollIntoView({behavior:"smooth"});
+   }
+  }else{
+   obj.classList.add("wrong");
+   document.getElementById("feedback").textContent="This detail seems normal. Look for something that breaks reality.";
+   setTimeout(()=>obj.classList.remove("wrong"),700);
+  }
+ });
+});
+document.getElementById("check").addEventListener("click",()=>{
+ const answer=document.getElementById("answer").value.trim().toLowerCase().replace(/[^a-z]/g,"");
+ const result=document.getElementById("result");
+ if(answer==="the secret is time".replace(/ /g,"")){
+  result.textContent="Correct! You solved the first Reality Glitch case. ✦";
+ }else{
+  result.textContent="Not quite. Try moving every letter three places back.";
+ }
+});
+</script>
+</body>
+</html>
