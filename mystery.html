@@ -3,228 +3,355 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mystery Universe | MindScope</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#070810;color:#f4f1ff;font-family:Arial,sans-serif;overflow-x:hidden}
-#sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 20% 20%,#25204d,transparent 50%),radial-gradient(ellipse at 80% 80%,#35152d,transparent 50%),#070810}
-.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;animation:blink 3s infinite alternate;z-index:-1}
-@keyframes blink{to{opacity:.1;transform:scale(2)}}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
-.logo{letter-spacing:4px;color:#d5c7ff;font-size:19px}
-a{color:inherit;text-decoration:none}
-.back{border:1px solid #ffffff35;padding:10px 17px;border-radius:30px}
-.hero{text-align:center;padding:90px 20px 55px}
-.tag{color:#d5a7ff;letter-spacing:5px;font-size:12px}
-h1{font-size:clamp(43px,8vw,85px);margin:20px 0;text-shadow:0 0 35px #a66aff66}
-.hero p{color:#bdbbd0;max-width:650px;margin:auto;line-height:1.8}
-.wrap{max-width:950px;margin:auto;padding:20px}
-.panel{background:#111322d9;border:1px solid #ffffff20;border-radius:20px;padding:28px;margin:25px 0;backdrop-filter:blur(15px);box-shadow:0 15px 50px #0005}
-.panel h2{font-size:23px;margin-bottom:13px}
-.panel p{color:#bfc0d2;line-height:1.8}
-.label{font-size:11px;color:#c99cff;letter-spacing:3px;margin-bottom:12px}
-button{background:linear-gradient(110deg,#7551b9,#bd548b);color:white;border:0;border-radius:30px;padding:13px 20px;margin:8px 5px 0 0;cursor:pointer;font-weight:bold;transition:.2s}
-button:hover{transform:translateY(-3px);filter:brightness(1.2)}
-input{width:100%;max-width:350px;background:#080a15;color:white;border:1px solid #79639c;border-radius:10px;padding:13px;margin:12px 0}
-.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
-.clue{border:1px solid #ffffff24;background:#090c19;padding:20px;border-radius:14px;cursor:pointer;transition:.2s}
-.clue:hover{border-color:#c18cff;transform:translateY(-3px)}
-.clue small{color:#c99cff;letter-spacing:2px}
-.clue h3{margin:12px 0}
-.clue p{font-size:13px}
-.display{background:#080a17;border:1px solid #ffffff18;border-radius:15px;padding:22px;margin:18px 0}
-.result{color:#a9f4d6!important;margin-top:12px}
-.progress{height:7px;background:#28283d;border-radius:20px;margin:15px 0;overflow:hidden}
-#bar{height:100%;width:0;background:linear-gradient(90deg,#8c65ff,#ed80cb);transition:.4s}
-#caseContent{display:none}
-.choice{display:block;width:100%;text-align:left;border:1px solid #ffffff25;background:#17172a;border-radius:12px;padding:17px;margin:10px 0;color:white;cursor:pointer}
-.choice:hover{border-color:#c18cff;background:#28203c}
-footer{text-align:center;color:#77778f;padding:45px 15px}
-@media(max-width:600px){.hero{padding-top:65px}.panel{padding:21px}.back{font-size:12px}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#080914;
+ color:#f1f0ff;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:-20%;
+ z-index:-3;
+ background:
+ radial-gradient(ellipse at 20% 20%,#34215c 0%,transparent 40%),
+ radial-gradient(ellipse at 80% 70%,#172e62 0%,transparent 42%),
+ radial-gradient(ellipse at 50% 50%,#1c123b 0%,transparent 55%);
+ animation:cosmos 20s ease-in-out infinite alternate;
+}
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#9daeff 1px,transparent 1px);
+ background-size:100px 100px,170px 170px;
+ background-position:0 0,50px 40px;
+ animation:stars 45s linear infinite;
+ opacity:.45;
+}
+@keyframes cosmos{
+ to{transform:translate(5%,-4%) scale(1.15)}
+}
+@keyframes stars{
+ to{background-position:200px 300px,-100px 180px}
+}
+a{color:inherit}
+header{
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #ffffff18;
+}
+.logo{
+ color:#b8a4ff;
+ font-size:14px;
+ letter-spacing:4px;
+ font-weight:bold;
+}
+.header-link{
+ color:#aaa8c8;
+ font-size:12px;
+ text-decoration:none;
+}
+.header-link:hover{color:white}
+main{
+ width:min(1050px,88%);
+ margin:auto;
+}
+.hero{
+ min-height:80vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ padding:80px 0;
+ position:relative;
+}
+.eyebrow{
+ color:#b9a4ff;
+ font-size:11px;
+ letter-spacing:5px;
+ margin-bottom:20px;
+}
+h1{
+ font-size:clamp(48px,9vw,100px);
+ line-height:1;
+ letter-spacing:-4px;
+ max-width:800px;
+}
+.hero p{
+ color:#aaa9c6;
+ font-size:16px;
+ line-height:1.9;
+ max-width:600px;
+ margin-top:25px;
+}
+.hero-button{
+ display:inline-block;
+ width:max-content;
+ margin-top:35px;
+ padding:14px 22px;
+ border:1px solid #a997ff88;
+ border-radius:30px;
+ color:#e5dcff;
+ text-decoration:none;
+ font-size:13px;
+ transition:.3s;
+}
+.hero-button:hover{
+ background:#8e72ff2b;
+ box-shadow:0 0 30px #8e72ff55;
+ transform:translateY(-3px);
+}
+.hero-orb{
+ position:absolute;
+ right:7%;
+ top:32%;
+ width:190px;
+ height:190px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f0eaff,#8d70ff 22%,#392a83 55%,transparent 72%);
+ filter:drop-shadow(0 0 45px #8a6aff88);
+ animation:float 5s ease-in-out infinite;
+}
+.hero-orb:before,.hero-orb:after{
+ content:"";
+ position:absolute;
+ inset:-25px;
+ border:1px solid #a38cff55;
+ border-radius:50%;
+ animation:spin 12s linear infinite;
+}
+.hero-orb:after{
+ inset:-48px;
+ border-color:#a38cff30;
+ animation-direction:reverse;
+}
+@keyframes float{
+ 50%{transform:translateY(-20px) scale(1.04)}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.section-intro{
+ padding:65px 0 25px;
+ border-top:1px solid #ffffff20;
+}
+.section-intro h2{
+ font-size:clamp(28px,5vw,46px);
+ margin-bottom:12px;
+}
+.section-intro p{
+ color:#aaa9c6;
+ line-height:1.8;
+ max-width:650px;
+ font-size:14px;
+}
+.case{
+ min-height:330px;
+ padding:55px 0;
+ border-top:1px solid #ffffff18;
+ display:grid;
+ grid-template-columns:130px 1fr;
+ gap:35px;
+ align-items:center;
+ position:relative;
+}
+.case-number{
+ font-size:60px;
+ font-weight:bold;
+ color:#ffffff18;
+}
+.case-content .tag{
+ color:#b9a4ff;
+ letter-spacing:3px;
+ font-size:10px;
+ margin-bottom:15px;
+}
+.case-content h3{
+ font-size:clamp(29px,5vw,48px);
+ margin-bottom:15px;
+}
+.case-content p{
+ color:#aaa9c6;
+ font-size:14px;
+ line-height:1.8;
+ max-width:620px;
+}
+.case-meta{
+ color:#77799b;
+ font-size:11px;
+ margin-top:18px;
+ letter-spacing:1px;
+}
+.enter{
+ display:inline-block;
+ margin-top:25px;
+ text-decoration:none;
+ color:#e7e1ff;
+ border:1px solid #a997ff77;
+ padding:12px 20px;
+ border-radius:30px;
+ font-size:12px;
+ transition:.3s;
+}
+.enter:hover{
+ background:#8e72ff33;
+ box-shadow:0 0 25px #8e72ff44;
+ transform:translateX(5px);
+}
+.case:nth-of-type(odd) .case-number{color:#b7a3ff25}
+.case:nth-of-type(even) .case-number{color:#78cfff25}
+.final-note{
+ padding:75px 0 100px;
+ text-align:center;
+ border-top:1px solid #ffffff18;
+}
+.final-note h2{font-size:30px;margin-bottom:15px}
+.final-note p{
+ color:#aaa9c6;
+ font-size:14px;
+ line-height:1.8;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#686987;
+ border-top:1px solid #ffffff15;
+ font-size:10px;
+ letter-spacing:3px;
+}
+@media(max-width:650px){
+ header{padding:20px 6%}
+ main{width:88%}
+ .hero{min-height:75vh}
+ .hero-orb{width:100px;height:100px;right:2%;top:18%;opacity:.65}
+ h1{letter-spacing:-2px}
+ .case{
+  grid-template-columns:1fr;
+  gap:5px;
+  padding:45px 0;
+ }
+ .case-number{font-size:38px}
+}
 </style>
 </head>
+
 <body>
-<div id="sky"></div>
+
 <header>
  <div class="logo">MINDSCOPE</div>
- <a href="universes.html" class="back">← All Universes</a>
+ <a class="header-link" href="playground.html">← All Universes</a>
 </header>
 
+<main>
+
 <section class="hero">
- <div class="tag">UNIVERSE 02 / THE UNKNOWN</div>
- <h1>Mystery</h1>
- <p>Some stories have no answers. Some answers create even bigger questions. Enter a world where every detail might matter.</p>
+ <div class="hero-orb"></div>
+ <div class="eyebrow">MINDSCOPE / UNIVERSE 02</div>
+ <h1>Nothing is<br>what it seems.</h1>
+ <p>
+ Welcome to the Mystery Universe. Strange calls, empty rooms,
+ missing memories and stories with no clear answers.
+ Every case has clues. Every clue has a reason.
+ Can you find the truth?
+ </p>
+ <a href="#archive" class="hero-button">Explore the cases ↓</a>
 </section>
 
-<main class="wrap">
- <section class="panel">
-  <div class="label">YOUR INVESTIGATION BEGINS</div>
-  <h2>CASE 001: THE LAST TRANSMISSION</h2>
-  <p>At exactly midnight, an abandoned research station sent a message after being silent for 18 years. Nobody knows who sent it. The message contains your name.</p>
-  <div class="display">
-   <p style="color:#d6b2ff">INCOMING TRANSMISSION</p>
-   <h2 style="letter-spacing:5px;margin:15px 0">DON'T OPEN THE DOOR</h2>
-   <p>Signal source: Unknown</p>
-   <p>Location: Station 09</p>
-   <p>Status: Still transmitting...</p>
-  </div>
-  <button onclick="startCase()">Open the case file</button>
- </section>
+<section class="section-intro" id="archive">
+ <div class="eyebrow">THE INVESTIGATION ARCHIVE</div>
+ <h2>Choose a case.</h2>
+ <p>
+ Each case is a different mystery. Open one, explore the evidence,
+ connect the clues and decide what really happened.
+ Take your time. Look carefully.
+ </p>
+</section>
 
- <div id="caseContent">
-  <section class="panel">
-   <div class="label">INVESTIGATION STATUS</div>
-   <h2 id="stageTitle">Stage 1: Examine the evidence</h2>
-   <div class="progress"><div id="bar"></div></div>
-   <p id="stageDescription">Find the details that don't belong.</p>
-  </section>
-
-  <section class="panel" id="evidencePanel">
-   <div class="label">EVIDENCE ROOM</div>
-   <h2>What did the station leave behind?</h2>
-   <p>Open each evidence file. Pay attention. Small details can change everything.</p>
-   <div class="evidence">
-    <div class="clue" onclick="inspect(0)">
-     <small>FILE 01</small><h3>📻 The Radio</h3>
-     <p>A radio still receives a signal, even though its power cable is missing.</p>
-    </div>
-    <div class="clue" onclick="inspect(1)">
-     <small>FILE 02</small><h3>🕰️ The Clock</h3>
-     <p>The station clock shows 11:45 PM. Its battery is completely empty.</p>
-    </div>
-    <div class="clue" onclick="inspect(2)">
-     <small>📸 The Photograph</small><h3>🖼️ The Photograph</h3>
-     <p>A group photo has six people. The station records show only five workers.</p>
-    </div>
-    <div class="clue" onclick="inspect(3)">
-     <small>📓 FILE 04</small><h3>📖 The Notebook</h3>
-     <p>The last written sentence says: "It was already inside."</p>
-    </div>
-   </div>
-   <div class="display" id="clueResult">Select an evidence file to investigate it.</div>
-   <button onclick="goStage(2)">Continue investigation →</button>
-  </section>
-
-  <section class="panel" id="stage2" style="display:none">
-   <div class="label">STAGE 02 / SIGNAL ANALYSIS</div>
-   <h2>The hidden message</h2>
-   <p>The radio signal contains a strange code. Every letter has been moved one place forward in the alphabet.</p>
-   <div class="display">
-    <h2 style="letter-spacing:7px;color:#d7a7ff">UIF E P P S</h2>
-    <p>Hint: Move every letter one place backward.</p>
-   </div>
-   <p>What is the hidden message?</p>
-   <input id="cipherAnswer" placeholder="Type the decoded message">
-   <button onclick="checkCipher()">Submit answer</button>
-   <p id="cipherResult" class="result"></p>
-  </section>
-
-  <section class="panel" id="stage3" style="display:none">
-   <div class="label">STAGE 03 / THE FINAL DECISION</div>
-   <h2>The station's locked door</h2>
-   <p>You have reached the last room. Behind the door, you hear the radio repeating the same message. What will you do?</p>
-   <div class="display">
-    <p style="color:#d8b4ff;font-size:20px">"You were never supposed to find this place."</p>
-   </div>
-   <button class="choice" onclick="ending(0)">A. Open the door and investigate.</button>
-   <button class="choice" onclick="ending(1)">B. Turn off the radio and leave.</button>
-   <button class="choice" onclick="ending(2)">C. Check the photograph one last time.</button>
-   <div id="endingResult" class="display" style="display:none"></div>
-  </section>
+<section class="case">
+ <div class="case-number">001</div>
+ <div class="case-content">
+  <div class="tag">CASE 001 · THE LAST TRANSMISSION</div>
+  <h3>A message from nowhere.</h3>
+  <p>
+   A strange transmission arrives from a place that should not exist.
+   Four evidence files tell different stories. Something in the message
+   is hiding the truth. Find the secret behind the final transmission.
+  </p>
+  <div class="case-meta">TYPE: SIGNAL INVESTIGATION · STATUS: AVAILABLE</div>
+  <a class="enter" href="mystery.html#case001">Enter Case 001 →</a>
  </div>
+</section>
 
- 
-<section class="panel">
-  <div class="label">THE MYSTERY ARCHIVE</div>
-  <h2>Choose your investigation</h2>
-  <p>Every case has a different secret. Choose one to begin.</p>
+<section class="case" id="case002">
+ <div class="case-number">002</div>
+ <div class="case-content">
+  <div class="tag">CASE 002 · THE EMPTY APARTMENT</div>
+  <h3>Someone was here.</h3>
+  <p>
+   An apartment is found completely empty. But the objects inside
+   suggest that someone left in a hurry. Explore the room, collect
+   the clues and discover what happened.
+  </p>
+  <div class="case-meta">TYPE: ROOM INVESTIGATION · STATUS: AVAILABLE</div>
+  <a class="enter" href="apartment.html">Enter Case 002 →</a>
+ </div>
+</section>
 
-  <div class="display">
-    <h3>CASE 001: The Last Transmission</h3>
-    <p>An abandoned research station sends a mysterious message.</p>
-    <a href="mystery.html">Investigate Case 001 →</a>
-  </div>
+<section class="case" id="case003">
+ <div class="case-number">003</div>
+ <div class="case-content">
+  <div class="tag">CASE 003 · THE MISSING DAY</div>
+  <h3>Where did the day go?</h3>
+  <p>
+   A day has disappeared from the records. People remember different
+   things, dates do not match, and the timeline makes no sense.
+   Put the records together and find the missing day.
+  </p>
+  <div class="case-meta">TYPE: TIMELINE INVESTIGATION · STATUS: AVAILABLE</div>
+  <a class="enter" href="missingday.html">Enter Case 003 →</a>
+ </div>
+</section>
 
-  <div class="display">
-    <h3>CASE 002: The Empty Apartment</h3>
-    <p>An empty apartment has lights, footsteps and a mysterious caller.</p>
-    <a href="apartment.html">Investigate Case 002 →</a>
-  </div>
+<section class="case" id="case004">
+ <div class="case-number">004</div>
+ <div class="case-content">
+  <div class="tag">CASE 004 · THE UNKNOWN CALLER</div>
+  <h3>Who is calling?</h3>
+  <p>
+   An unknown number calls at the same time every night.
+   Three voice messages arrive, each stranger than the last.
+   The caller seems to know something about you.
+   Find the connection hidden in the call history.
+  </p>
+  <div class="case-meta">TYPE: PHONE LOG INVESTIGATION · STATUS: AVAILABLE</div>
+  <a class="enter" href="caller.html">Enter Case 004 →</a>
+ </div>
+</section>
 
-  <div class="display">
-    <h3>CASE 003: The Missing Day</h3>
-    <p>One person remembers tomorrow instead of yesterday.</p>
-    <p style="color:#c69cff">COMING SOON</p>
-  </div>
+<section class="final-note">
+ <div class="eyebrow">END OF ARCHIVE</div>
+ <h2>The truth is still out there.</h2>
+ <p>
+ Four cases. Four different stories.<br>
+ More secrets will appear as the archive grows.
+ </p>
+ <a class="hero-button" href="playground.html">Return to Playground</a>
 </section>
 
 </main>
 
-<footer>MINDSCOPE ✦ Not every mystery wants to be solved.</footer>
+<footer>MINDSCOPE · MYSTERY UNIVERSE</footer>
 
-<script>
-for(let i=0;i<130;i++){
- const s=document.createElement('div');
- s.className='star';
- s.style.left=Math.random()*100+'%';
- s.style.top=Math.random()*100+'%';
- s.style.animationDelay=Math.random()*4+'s';
- document.body.appendChild(s);
-}
-
-let found=[];
-let currentStage=1;
-function startCase(){
- document.getElementById('caseContent').style.display='block';
- document.getElementById('caseContent').scrollIntoView({behavior:'smooth'});
-}
-const clues=[
- ['The radio','It is receiving a signal without electricity. Something else is powering it.'],
- ['The clock','The clock stopped at 11:45. The transmission began at midnight. Why is the time different?'],
- ['The photograph','There are six people in the photo, but only five workers. Who is the sixth person?'],
- ['The notebook','"It was already inside." The sentence suggests the unknown visitor was never outside.']
-];
-function inspect(n){
- if(!found.includes(n))found.push(n);
- document.getElementById('clueResult').innerHTML='<h3>'+clues[n][0]+'</h3><p>'+clues[n][1]+'</p><p class="result">Evidence examined: '+found.length+'/4</p>';
- document.getElementById('bar').style.width=(found.length/4*35)+'%';
-}
-function goStage(n){
- if(found.length<4){
-  document.getElementById('clueResult').innerHTML='<p class="result">Examine all four evidence files before continuing.</p>';
-  return;
- }
- document.getElementById('stage2').style.display='block';
- document.getElementById('stage2').scrollIntoView({behavior:'smooth'});
- document.getElementById('stageTitle').textContent='Stage 2: Decode the transmission';
- document.getElementById('stageDescription').textContent='The radio has revealed a hidden message.';
-}
-function checkCipher(){
- const a=document.getElementById('cipherAnswer').value.toLowerCase().replace(/[^a-z]/g,'');
- if(a==='the door'){
-  document.getElementById('cipherResult').textContent='Correct. The message says THE DOOR. Something is waiting behind it.';
-  document.getElementById('bar').style.width='70%';
-  document.getElementById('stage3').style.display='block';
-  document.getElementById('stageTitle').textContent='Stage 3: Make your decision';
-  setTimeout(()=>document.getElementById('stage3').scrollIntoView({behavior:'smooth'}),400);
- }else{
-  document.getElementById('cipherResult').textContent='Not quite. Move every letter one place backward.';
- }
-}
-function ending(choice){
- const endings=[
-  ['THE OPEN DOOR','You open the door. The room is empty, except for a radio. It speaks again: "Welcome back."'],
-  ['THE SILENT STATION','You turn off the radio. The transmission stops. But your own phone begins to ring.'],
-  ['THE SIXTH PERSON','You study the photograph. The sixth person is standing behind the camera. The back of the photo has a message: "Look behind you."']
- ];
- const e=endings[choice];
- const box=document.getElementById('endingResult');
- box.style.display='block';
- box.innerHTML='<h2>'+e[0]+'</h2><p>'+e[1]+'</p><p class="result">CASE 001 COMPLETE ✦</p><button onclick="location.reload()">Investigate again</button>';
- document.getElementById('bar').style.width='100%';
- box.scrollIntoView({behavior:'smooth'});
-}
-</script>
 </body>
 </html>
