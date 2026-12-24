@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your World | MindScope</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#070713;color:white;font-family:Outfit,sans-serif;
+ min-height:100vh;overflow-x:hidden
+}
+#sky{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,#211344,#09091b 65%,#03030a)
+}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle var(--speed) infinite alternate
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.cloud{
+ position:absolute;width:500px;height:500px;border-radius:50%;
+ filter:blur(100px);opacity:.2;animation:float 20s infinite alternate
+}
+.c1{background:#8a4cff;top:-250px;left:-180px}
+.c2{background:#168bbd;bottom:-300px;right:-180px;animation-delay:-10s}
+@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+header{
+ padding:25px 6%;display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #ffffff15;background:#08081766;
+ backdrop-filter:blur(12px)
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:3px}
+.logo span{color:#b69bff}
+.back{color:#c6bbdf;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:75px 22px 100px}
+.top{text-align:center;margin-bottom:65px}
+.top small{color:#bba4ff;letter-spacing:5px;font-size:11px}
+h1{font-size:clamp(42px,8vw,75px);margin:17px 0}
+h1 span{
+ background:linear-gradient(90deg,#c4aaff,#77e4ff,#ffb9ec);
+ -webkit-background-clip:text;color:transparent
+}
+.top p{color:#bcb5d2;line-height:1.8;font-size:16px}
+.world{
+ min-height:290px;margin:24px 0;border-radius:25px;
+ display:flex;align-items:center;position:relative;overflow:hidden;
+ background-size:cover;background-position:center;
+ border:1px solid #ffffff25;isolation:isolate;
+ transition:transform .35s,border-color .35s
+}
+.world:hover{transform:scale(1.015);border-color:#c3a8ff}
+.world:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#080817f5 0%,#080817d9 48%,#08081722 100%)
+}
+.info{padding:38px 45px;max-width:570px}
+.number{color:#c6afff;font-size:11px;letter-spacing:4px}
+h2{font-size:clamp(32px,5vw,45px);margin:12px 0}
+.world p{color:#e1dced;line-height:1.7;font-size:15px}
+.enter{
+ display:inline-block;margin-top:20px;padding:12px 22px;
+ border:1px solid #ffffff99;border-radius:30px;
+ color:white;text-decoration:none;background:#ffffff17;
+ transition:.3s
+}
+.enter:hover{background:white;color:#161027}
+.play{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1300')}
+.mystery{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1300')}
+.creative{background-image:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1300')}
+.discovery{background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1300')}
+.collection{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1300')}
+.hidden{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1300')}
+footer{text-align:center;padding:35px;color:#77718f;font-size:12px}
+@media(max-width:600px){
+ .info{padding:30px 23px}
+ .world{min-height:300px}
+ .world:before{background:linear-gradient(90deg,#080817ee,#080817a8)}
+}
+</style>
+</head>
+<body>
+<div id="sky"><div class="cloud c1"></div><div class="cloud c2"></div></div>
+<header>
+ <a class="logo" href="index.html" style="color:white;text-decoration:none">MIND<span>SCOPE</span></a>
+ <a class="back" href="index.html">← Back to entrance</a>
+</header>
+
+<main>
+ <section class="top">
+  <small>THE PORTAL IS OPEN</small>
+  <h1>Choose your <span>universe.</span></h1>
+  <p>Six different worlds. Six different adventures.<br>Where do you want to go?</p>
+ </section>
+
+ <article class="world play">
+  <div class="info">
+   <div class="number">WORLD 01</div>
+   <h2>Playground</h2>
+   <p>Play with strange ideas, test things and explore worlds that feel impossible.</p>
+   <a class="enter" href="playground.html">Let's play →</a>
+  </div>
+ </article>
+
+ <article class="world mystery">
+  <div class="info">
+   <div class="number">WORLD 02</div>
+   <h2>Mystery</h2>
+   <p>Follow clues, solve strange puzzles and find out what is really happening.</p>
+   <a class="enter" href="mystery.html">Find the truth →</a>
+  </div>
+ </article>
+
+ <article class="world creative">
+  <div class="info">
+   <div class="number">WORLD 03</div>
+   <h2>Creative</h2>
+   <p>Make art, create new things and turn your ideas into something special.</p>
+   <a class="enter" href="creative.html">Create something →</a>
+  </div>
+ </article>
+
+ <article class="world discovery">
+  <div class="info">
+   <div class="number">WORLD 04</div>
+   <h2>Discovery</h2>
+   <p>Explore space, nature, science and the strange things around us.</p>
+   <a class="enter" href="discovery.html">Start exploring →</a>
+  </div>
+ </article>
+
+ <article class="world collection">
+  <div class="info">
+   <div class="number">WORLD 05</div>
+   <h2>Collections</h2>
+   <p>Save your discoveries and build a collection of things you find.</p>
+   <a class="enter" href="collections.html">See your collection →</a>
+  </div>
+ </article>
+
+ <article class="world hidden">
+  <div class="info">
+   <div class="number">WORLD 06</div>
+   <h2>Hidden Universe</h2>
+   <p>Look for secret doors, hidden messages and things most people miss.</p>
+   <a class="enter" href="hidden.html">Find the hidden world →</a>
+  </div>
+ </article>
+</main>
+
+<footer>Every world has something waiting to be found. ✦</footer>
+
+<script>
+for(let i=0;i<160;i++){
+ const s=document.createElement('i');
+ s.className='star';
+ const size=Math.random()*2+1;
+ s.style.width=size+'px';s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.setProperty('--speed',(1+Math.random()*4)+'s');
+ s.style.animationDelay=(-Math.random()*4)+'s';
+ document.getElementById('sky').appendChild(s);
+}
+</script>
+</body>
+</html>
