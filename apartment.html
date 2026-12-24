@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case 002 | The Empty Apartment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080a10;color:#eeeef7;font-family:Arial,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 70% 30%,#30243d,transparent 55%),radial-gradient(ellipse at 15% 80%,#152b38,transparent 50%),#080a10}
+.star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5;animation:blink 3s infinite alternate;z-index:-1}
+@keyframes blink{to{opacity:.08}}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20}
+.logo{letter-spacing:4px;color:#c9b7ef}
+a{color:#ddd0ff;text-decoration:none}
+.back{border:1px solid #ffffff35;padding:10px 16px;border-radius:30px}
+.hero{text-align:center;padding:90px 20px 65px}
+.tag{letter-spacing:4px;color:#c39ce9;font-size:12px}
+h1{font-size:clamp(40px,8vw,78px);margin:20px 0}
+.hero p{max-width:620px;margin:auto;line-height:1.8;color:#b9bbcb}
+main{max-width:900px;padding:0 20px;margin:auto}
+.panel{background:#111522dc;border:1px solid #ffffff20;border-radius:18px;padding:27px;margin:24px 0;backdrop-filter:blur(12px)}
+.panel h2{margin-bottom:14px}
+.panel p{color:#bdc0d0;line-height:1.8}
+.label{color:#c69eea;font-size:11px;letter-spacing:3px;margin-bottom:13px}
+button{border:0;border-radius:30px;padding:13px 20px;margin:8px 5px 0 0;background:linear-gradient(110deg,#6751a5,#a44e83);color:white;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.2)}
+.room{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.object{background:#090d18;border:1px solid #ffffff25;border-radius:14px;padding:22px 12px;text-align:center;cursor:pointer;transition:.2s}
+.object:hover{border-color:#c69eea;transform:translateY(-3px)}
+.object span{font-size:32px;display:block;margin-bottom:12px}
+.object small{color:#c2b5db}
+.display{background:#090c16;border:1px solid #ffffff20;padding:22px;border-radius:13px;margin:17px 0}
+input{background:#080b14;color:white;border:1px solid #8066a7;border-radius:9px;padding:13px;width:100%;max-width:300px;margin:12px 0}
+.result{color:#a5f0d0!important;margin-top:12px}
+#investigation{display:none}
+#stage2,#stage3{display:none}
+.progress{height:7px;background:#292b3b;border-radius:20px;margin:15px 0;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#a67aff,#e78fc9);transition:.4s}
+.choice{display:block;width:100%;text-align:left;background:#171a29;border:1px solid #ffffff25;border-radius:12px;padding:17px;color:white;margin:10px 0}
+footer{text-align:center;padding:45px;color:#77798e}
+@media(max-width:600px){.panel{padding:20px}.hero{padding-top:65px}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<header>
+ <div class="logo">MINDSCOPE</div>
+ <a href="mystery.html" class="back">← Mystery Universe</a>
+</header>
+
+<section class="hero">
+ <div class="tag">MYSTERY UNIVERSE / CASE 002</div>
+ <h1>The Empty Apartment</h1>
+ <p>Apartment 17B has been empty for eleven years. Yet every night, someone switches on the lights. Tonight, you received a key.</p>
+</section>
+
+<main>
+<section class="panel">
+ <div class="label">CONFIDENTIAL CASE FILE</div>
+ <h2>THE ADDRESS: 17B</h2>
+ <p>Neighbours say they hear footsteps, a phone ringing and furniture moving. The electricity supply was disconnected years ago. Nobody has entered the apartment since its owner disappeared.</p>
+ <div class="display">
+  <p style="color:#c69eea">A NOTE WAS FOUND WITH YOUR KEY:</p>
+  <h2 style="margin:14px 0">"Don't trust the lights."</h2>
+  <p>Last reported activity: 11:17 PM</p>
+ </div>
+ <button onclick="begin()">Enter Apartment 17B</button>
+</section>
+
+<div id="investigation">
+<section class="panel">
+ <div class="label">YOUR INVESTIGATION</div>
+ <h2 id="stageTitle">Explore the apartment</h2>
+ <div class="progress"><div id="bar"></div></div>
+ <p id="stageText">Inspect every object. Something is hiding in this room.</p>
+</section>
+
+<section class="panel" id="roomPanel">
+ <div class="label">ROOM 01 / LIVING ROOM</div>
+ <h2>Look around carefully.</h2>
+ <p>Choose an object to inspect it. You need to find four important clues.</p>
+ <div class="room">
+  <div class="object" onclick="inspect(0)"><span>💡</span><small>The Light</small></div>
+  <div class="object" onclick="inspect(1)"><span>📞</span><small>The Telephone</small></div>
+  <div class="object" onclick="inspect(2)"><span>🖼️</span><small>The Photograph</small></div>
+  <div class="object" onclick="inspect(3)"><span>🕰️</span><small>The Clock</small></div>
+  <div class="object" onclick="inspect(4)"><span>📦</span><small>The Box</small></div>
+  <div class="object" onclick="inspect(5)"><span>🚪</span><small>The Door</small></div>
+ </div>
+ <div class="display" id="clueBox">Select an object to examine it.</div>
+ <p class="result" id="count">Clues discovered: 0/4</p>
+ <button onclick="continueGame()">Continue →</button>
+</section>
+
+<section class="panel" id="stage2">
+ <div class="label">ROOM 02 / THE LOCKED DRAWER</div>
+ <h2>A message inside the box</h2>
+ <p>You found a note with a number sequence. The missing number is the key to the drawer.</p>
+ <div class="display">
+  <h2 style="letter-spacing:7px;color:#d5b2ff">2 - 6 - 12 - 20 - ?</h2>
+  <p>Hint: Look at the difference between each number.</p>
+ </div>
+ <input id="numberAnswer" type="number" placeholder="Enter the missing number">
+ <button onclick="solveNumber()">Unlock the drawer</button>
+ <p id="numberResult" class="result"></p>
+</section>
+
+<section class="panel" id="stage3">
+ <div class="label">ROOM 03 / THE FINAL RECORDING</div>
+ <h2>Who was inside?</h2>
+ <p>The drawer contains a recording transcript:</p>
+ <div class="display">
+  <p style="color:#d5b2ff">RECORDING: 11:17 PM</p>
+  <p>"I heard someone enter the apartment. I checked the hallway. The door was locked from the inside. But the footsteps were coming from my own room."</p>
+ </div>
+ <p>Based on the clues, what do you think happened?</p>
+ <button class="choice" onclick="finish(0)">A. Someone was hiding in the apartment.</button>
+ <button class="choice" onclick="finish(1)">B. The apartment was playing an old recording.</button>
+ <button class="choice" onclick="finish(2)">C. The owner never left the apartment.</button>
+ <div class="display" id="ending" style="display:none"></div>
+</section>
+</div>
+
+<section class="panel">
+ <div class="label">CASE ARCHIVE</div>
+ <h2>Other investigations</h2>
+ <div class="display">
+  <h3>CASE 001: The Last Transmission</h3>
+  <p>An abandoned research station sends a message after eighteen years.</p>
+  <a href="mystery.html">Open Case 001 →</a>
+ </div>
+ <div class="display">
+  <h3>CASE 003: The Missing Day</h3>
+  <p>One person remembers tomorrow instead of yesterday.</p>
+  <p style="color:#c69eea">Investigation coming soon.</p>
+ </div>
+</section>
+</main>
+
+<footer>MINDSCOPE ✦ Every room has a story.</footer>
+
+<script>
+for(let i=0;i<120;i++){
+ const s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ document.body.appendChild(s);
+}
+
+let discovered=[];
+function begin(){
+ document.getElementById('investigation').style.display='block';
+ document.getElementById('investigation').scrollIntoView({behavior:'smooth'});
+}
+
+const clues=[
+ ['The Light','The switch is turned off, but the bulb is warm. Someone used it recently.'],
+ ['The Telephone','The telephone has no cable. Yet its last call is recorded at 11:17 PM.'],
+ ['The Photograph','The photograph shows the apartment owner standing beside a person whose face has been scratched out.'],
+ ['The Clock','The clock has stopped at 11:17 PM. The exact same time as the telephone call.'],
+ ['The Box','A small box contains a recording transcript and a strange number sequence.'],
+ ['The Door','The door is locked from the inside. There are no signs of a forced entry.']
+];
+
+function inspect(n){
+ if(!discovered.includes(n))discovered.push(n);
+ document.getElementById('clueBox').innerHTML=
+ '<h3>'+clues[n][0]+'</h3><p>'+clues[n][1]+'</p>';
+ document.getElementById('count').textContent='Clues discovered: '+discovered.length+'/4';
+ document.getElementById('bar').style.width=(discovered.length/4*30)+'%';
+}
+
+function continueGame(){
+ if(discovered.length<4){
+  document.getElementById('clueBox').innerHTML='<p class="result">You need to inspect at least four objects before continuing.</p>';
+  return;
+ }
+ document.getElementById('stage2').style.display='block';
+ document.getElementById('stageTitle').textContent='Stage 2: Unlock the drawer';
+ document.getElementById('stageText').textContent='A number puzzle is waiting for you.';
+ document.getElementById('stage2').scrollIntoView({behavior:'smooth'});
+}
+
+function solveNumber(){
+ const answer=document.getElementById('numberAnswer').value;
+ if(answer==='30'){
+  document.getElementById('numberResult').textContent='Drawer unlocked! The next recording is inside.';
+  document.getElementById('bar').style.width='70%';
+  document.getElementById('stage3').style.display='block';
+  document.getElementById('stageTitle').textContent='Stage 3: Solve the mystery';
+  setTimeout(()=>document.getElementById('stage3').scrollIntoView({behavior:'smooth'}),400);
+ }else{
+  document.getElementById('numberResult').textContent='Incorrect. The differences increase by 2 each time.';
+ }
+}
+
+function finish(choice){
+ const endings=[
+ ['ENDING 01: THE HIDDEN ROOM','You believe someone was hiding inside. But there is no second room on the apartment plan. The mystery remains open.'],
+ ['ENDING 02: THE OLD RECORDING','You believe the sounds came from an old recording. But the warm light bulb makes that explanation difficult.'],
+ ['ENDING 03: THE OWNER','You believe the owner never left. You turn around. The photograph is no longer on the wall.']
+ ];
+ const e=endings[choice];
+ const box=document.getElementById('ending');
+ box.style.display='block';
+ box.innerHTML='<h2>'+e[0]+'</h2><p>'+e[1]+'</p><p class="result">CASE 002 COMPLETE ✦</p><button onclick="location.reload()">Investigate again</button>';
+ document.getElementById('bar').style.width='100%';
+ box.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
