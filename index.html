@@ -4,211 +4,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Play, explore and discover the fascinating world of your mind with MindScope.">
-  <title>MindScope | A Playground for Curious Minds</title>
+  <meta name="theme-color" content="#080817">
+  <meta name="description" content="MindScope is an interactive universe of games, mysteries, creative experiments and unexpected discoveries.">
+  <title>MindScope | Explore Beyond Ordinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <a href="#home" class="logo">MIND<span>SCOPE.</span></a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#brainlab">Playground</a>
-    <a href="#discover">Discover</a>
-  </nav>
-</header>
+<div class="site-shell">
 
-<main>
+  <header class="topbar">
+    <a href="index.html" class="logo">mind<span>scope</span><i>✦</i></a>
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#worlds">Explore worlds</a>
+      <a href="#featured">Experiences</a>
+      <a href="#discover">Discover</a>
+    </nav>
+    <a href="#worlds" class="nav-button">Enter universe ↗</a>
+  </header>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <p class="eyebrow">A PLAYGROUND FOR CURIOUS MINDS</p>
-    <h1>Your Mind Is Full Of <span>Surprises.</span></h1>
-    <p class="intro">
-      Strange experiments, curious discoveries and little challenges.
-      How far will your curiosity take you?
-    </p>
-    <a href="#explore" class="main-btn">Enter the Playground ↗</a>
-  </div>
-  <div class="brain">🧠</div>
-</section>
+  <main>
 
-<section class="stats">
-  <div><strong>EXPLORE</strong><p>Follow your curiosity</p></div>
-  <div><strong>EXPERIMENT</strong><p>Try something unexpected</p></div>
-  <div><strong>DISCOVER</strong><p>See the world differently</p></div>
-</section>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> A UNIVERSE OF UNEXPECTED THINGS</div>
+        <h1>Curiosity has<br>no <span>boundaries.</span></h1>
+        <p>Play something strange. Discover something unexpected. Create something entirely your own.</p>
+        <div class="hero-actions">
+          <a href="#worlds" class="primary-button">Explore the universe ↗</a>
+          <a href="#featured" class="secondary-button">See what's inside</a>
+        </div>
+        <div class="hero-note">✦  Games · Mysteries · Experiments · Creativity</div>
+      </div>
 
-<section class="section" id="explore">
-  <p class="eyebrow">PICK YOUR ADVENTURE</p>
-  <h2>Where Should We Begin?</h2>
-  <p class="section-description">
-    No textbooks. No boring lectures. Just things worth exploring.
-  </p>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="planet">✦</div>
+        <div class="floating-card float-one">✧ Discover</div>
+        <div class="floating-card float-two">◈ Imagine</div>
+        <div class="floating-card float-three">✳ Explore</div>
+      </div>
+    </section>
 
-  <div class="cards">
+    <section class="quick-strip">
+      <div><span>✦</span> No ordinary browsing</div>
+      <div><span>◈</span> Interactive experiences</div>
+      <div><span>✧</span> Something new to explore</div>
+    </section>
 
-    <div class="card">
-      <span>🎮</span>
-      <h3>The Brain Playground</h3>
-      <p>Try little experiments that challenge your attention and memory.</p>
-      <button data-scroll="brainlab">Play Now →</button>
+    <section class="section" id="worlds">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">CHOOSE YOUR DESTINATION</div>
+          <h2>Enter a different world<span>.</span></h2>
+          <p>Every corner has something waiting to be discovered.</p>
+        </div>
+        <span class="section-count">06 WORLDS</span>
+      </div>
+
+      <div class="world-grid">
+        <a href="playground.html" class="world-card world-purple">
+          <div class="world-icon">🎮</div>
+          <span class="world-number">WORLD 01</span>
+          <h3>The Playground</h3>
+          <p>Games, puzzles, challenges and delightful distractions.</p>
+          <span class="world-enter">Enter world ↗</span>
+          <div class="world-decoration">✳</div>
+        </a>
+
+        <a href="mystery.html" class="world-card world-blue">
+          <div class="world-icon">🔮</div>
+          <span class="world-number">WORLD 02</span>
+          <h3>Mystery Universe</h3>
+          <p>Secret rooms, strange stories and hidden discoveries.</p>
+          <span class="world-enter">Enter world ↗</span>
+          <div class="world-decoration">◈</div>
+        </a>
+
+        <a href="creative.html" class="world-card world-pink">
+          <div class="world-icon">🎨</div>
+          <span class="world-number">WORLD 03</span>
+          <h3>Creative Zone</h3>
+          <p>Make things, experiment with ideas and express yourself.</p>
+          <span class="world-enter">Enter world ↗</span>
+          <div class="world-decoration">✧</div>
+        </a>
+
+        <a href="discovery.html" class="world-card world-green">
+          <div class="world-icon">🌌</div>
+          <span class="world-number">WORLD 04</span>
+          <h3>Discovery Lab</h3>
+          <p>Visual experiments, fascinating science and what-if worlds.</p>
+          <span class="world-enter">Enter world ↗</span>
+          <div class="world-decoration">✳</div>
+        </a>
+
+        <a href="collections.html" class="world-card world-orange">
+          <div class="world-icon">🏆</div>
+          <span class="world-number">WORLD 05</span>
+          <h3>Collections</h3>
+          <p>Achievements, discoveries and experiences worth keeping.</p>
+          <span class="world-enter">Enter world ↗</span>
+          <div class="world-decoration">✦</div>
+        </a>
+
+        <a href="hidden.html" class="world-card world-dark">
+          <div class="world-icon">🗝️</div>
+          <span class="world-number">WORLD 06</span>
+          <h3>The Hidden World</h3>
+          <p>Look closer. Some things are not meant to be found easily.</p>
+          <span class="world-enter">Find the entrance ↗</span>
+          <div class="world-decoration">?</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="featured-section section" id="featured">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">HANDPICKED FOR THE CURIOUS</div>
+          <h2>Experiences worth trying<span>.</span></h2>
+          <p>A first glimpse of what MindScope will hold.</p>
+        </div>
+      </div>
+
+      <div class="experience-grid">
+        <a href="playground.html#puzzles" class="experience-card experience-large">
+          <div class="experience-art art-puzzle">◈ <span>?</span> ✦</div>
+          <div class="experience-info">
+            <span class="tag">PUZZLE EXPERIENCE</span>
+            <h3>The Impossible Puzzle</h3>
+            <p>Can you find a way through?</p>
+            <span class="text-link">Try it ↗</span>
+          </div>
+        </a>
+
+        <a href="mystery.html#stories" class="experience-card">
+          <div class="experience-art art-mystery">✧ ◉ ✧</div>
+          <div class="experience-info">
+            <span class="tag">INTERACTIVE STORY</span>
+            <h3>Choose Your Reality</h3>
+            <p>Every choice changes the story.</p>
+            <span class="text-link">Explore ↗</span>
+          </div>
+        </a>
+
+        <a href="creative.html#generators" class="experience-card">
+          <div class="experience-art art-creative">✳ ◇ ✳</div>
+          <div class="experience-info">
+            <span class="tag">CREATIVE TOOL</span>
+            <h3>Random Idea Machine</h3>
+            <p>Let unexpected ideas find you.</p>
+            <span class="text-link">Create ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="surprise-section section" id="surprise">
+      <div class="surprise-content">
+        <div class="eyebrow">A LITTLE UNPREDICTABILITY</div>
+        <h2>Don't know where to go?</h2>
+        <p>Let the universe choose your next adventure.</p>
+        <button id="surpriseButton" class="primary-button">Surprise me ✨</button>
+        <p id="surpriseResult" class="surprise-result" aria-live="polite"></p>
+      </div>
+      <div class="surprise-symbol">✦</div>
+    </section>
+
+    <section class="section discover-section" id="discover">
+      <div class="section-top">
+        <div>
+          <div class="eyebrow">THERE'S ALWAYS MORE</div>
+          <h2>Your next curiosity starts here<span>.</span></h2>
+          <p>Six worlds. Countless possibilities. One place to explore.</p>
+        </div>
+      </div>
+      <div class="discover-links">
+        <a href="playground.html">Games & puzzles <span>↗</span></a>
+        <a href="mystery.html">Mysteries & adventures <span>↗</span></a>
+        <a href="creative.html">Creative tools <span>↗</span></a>
+        <a href="discovery.html">Science & discoveries <span>↗</span></a>
+        <a href="collections.html">Your collections <span>↗</span></a>
+        <a href="hidden.html">Hidden experiences <span>↗</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="index.html" class="logo">mind<span>scope</span><i>✦</i></a>
+    <p>A universe for curious minds.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#worlds">Explore</a>
+      <a href="privacy.html">Privacy</a>
     </div>
+    <small>© 2026 MindScope. Made for the curious.</small>
+  </footer>
 
-    <div class="card">
-      <span>🔍</span>
-      <h3>Curiosity Corner</h3>
-      <p>Explore surprising facts about the human mind and everyday life.</p>
-      <button data-scroll="discover">Explore →</button>
-    </div>
-
-    <div class="card">
-      <span>🧩</span>
-      <h3>Pattern World</h3>
-      <p>Find connections, solve puzzles and test your reasoning.</p>
-      <button data-scroll="patternChallenge">Enter →</button>
-    </div>
-
-    <div class="card">
-      <span>⚡</span>
-      <h3>Quick Challenges</h3>
-      <p>Short interactive activities for curious minds.</p>
-      <button data-scroll="attentionChallenge">Take a Challenge →</button>
-    </div>
-
-  </div>
-</section>
-
-<section class="section challenge" id="brainlab">
-  <p class="eyebrow">PLAY • THINK • EXPLORE</p>
-  <h2>Welcome to the Playground.</h2>
-  <p class="section-description">
-    Your brain is ready. Are you?
-  </p>
-
-  <div class="cards">
-    <div class="card">
-      <span>🔢</span>
-      <h3>Memory Arena</h3>
-      <p>Can you remember what you just saw?</p>
-      <button data-scroll="memoryChallenge">Start →</button>
-    </div>
-
-    <div class="card">
-      <span>👁️</span>
-      <h3>Attention Lab</h3>
-      <p>Can you spot the odd one out?</p>
-      <button data-scroll="attentionChallenge">Start →</button>
-    </div>
-
-    <div class="card">
-      <span>🔷</span>
-      <h3>Pattern Explorer</h3>
-      <p>Discover the hidden rule in a sequence.</p>
-      <button data-scroll="patternChallenge">Start →</button>
-    </div>
-
-    <div class="card">
-      <span>⚡</span>
-      <h3>Reaction Lab</h3>
-      <p>Try a simple reaction-time experiment.</p>
-      <button data-scroll="reactionChallenge">Start →</button>
-    </div>
-  </div>
-
-  <div class="challenge-box" id="memoryChallenge">
-    <h3>Memory Arena</h3>
-    <p id="memoryMessage">Ready to test your memory?</p>
-    <h2 id="memorySequence" hidden></h2>
-    <input id="memoryAnswer" type="text" placeholder="Enter the sequence..." hidden>
-    <button id="memoryStart">Start Challenge</button>
-    <button id="memorySubmit" hidden>Submit</button>
-  </div>
-
-  <div class="challenge-box" id="attentionChallenge">
-    <h3>Visual Attention Challenge</h3>
-    <p>Find the symbol that is different.</p>
-    <div class="symbols" id="symbols"></div>
-    <p id="attentionMessage"></p>
-    <button id="attentionStart">New Challenge</button>
-  </div>
-
-  <div class="challenge-box" id="patternChallenge">
-    <h3>Pattern Explorer</h3>
-    <p id="patternQuestion">What number comes next?</p>
-    <div id="patternOptions"></div>
-    <p id="patternMessage"></p>
-    <button id="patternStart">New Pattern</button>
-  </div>
-
-  <div class="challenge-box" id="reactionChallenge">
-    <h3>Reaction Lab</h3>
-    <p>Press Start, then wait for the screen to change. Click when it tells you to.</p>
-    <div id="reactionArea">Ready?</div>
-    <button id="reactionStart">Start Experiment</button>
-    <p id="reactionMessage"></p>
-  </div>
-</section>
-
-<section class="section" id="discover">
-  <p class="eyebrow">THERE'S MORE THAN MEETS THE EYE</p>
-  <h2>Enter the World of Curiosity.</h2>
-  <p class="section-description">
-    Explore fascinating ideas about memory, behaviour, emotions and the brain.
-  </p>
-
-  <input id="search" type="search" placeholder="What are you curious about?">
-
-  <div class="filter-buttons" id="filters">
-    <button class="active" data-category="All">All Topics</button>
-    <button data-category="Memory">Memory</button>
-    <button data-category="Behaviour">Behaviour</button>
-    <button data-category="Emotions">Emotions</button>
-    <button data-category="Brain Science">Brain Science</button>
-    <button data-category="Dreams">Dreams</button>
-    <button data-category="Cognitive Biases">Cognitive Biases</button>
-  </div>
-
-  <div class="cards" id="articleGrid"></div>
-  <p id="articleCount"></p>
-</section>
-
-<section class="section article-reader" id="reader" hidden>
-  <button id="backToLibrary">← Back to Discoveries</button>
-  <div class="article-content" id="articleContent"></div>
-  <button id="backToTopics">Explore More →</button>
-</section>
-
-<section class="section daily">
-  <p class="eyebrow">ONE LAST THING...</p>
-  <h2>A Little Surprise.</h2>
-  <div class="featured-card">
-    <div class="featured-icon">💡</div>
-    <div>
-      <h3>Did You Know?</h3>
-      <p id="dailyFact">Your brain processes information from multiple senses.</p>
-      <button id="newFact">Surprise Me →</button>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <h2>MIND<span>SCOPE.</span></h2>
-  <p>A playground for curious minds.</p>
-  <div class="footer-links">
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#brainlab">Playground</a>
-    <a href="#discover">Discover</a>
-    <a href="privacy.html">Privacy Policy</a>
-  </div>
-  <p>Educational experiences, made for curiosity.</p>
-  <p>© 2026 MindScope. All rights reserved.</p>
-</footer>
+</div>
 
 <script src="script.js"></script>
 </body>
