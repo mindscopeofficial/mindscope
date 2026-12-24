@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Playground | MindScope</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.playground {max-width:1100px;margin:auto;padding:45px 22px}
+.world-hero{text-align:center;padding:65px 15px}
+.world-hero h1{font-size:clamp(38px,7vw,70px);margin:15px 0}
+.world-hero p{color:#c4c3dc}
+.zone{margin:55px 0}
+.zone h2{font-size:28px}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.game{padding:24px;border:1px solid #ffffff25;border-radius:22px;background:#ffffff0b}
+.game button,.action{padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(100deg,#8b5cf6,#ec4899);color:white;cursor:pointer;margin-top:12px}
+.game input{padding:11px;border-radius:10px;border:1px solid #aaa;background:#15152b;color:white;width:100%;margin-top:10px}
+.result{color:#67e8f9;min-height:25px;margin-top:12px}
+.back{color:#a5b4fc;text-decoration:none}
+.big-number{font-size:48px;font-weight:bold;color:#c4b5fd}
+#reactionArea{padding:35px;text-align:center;border-radius:15px;background:#272044;cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<a class="logo" href="index.html">MindScope ✦</a>
+<nav><a href="index.html">Home</a> <a href="#games">Games</a> <a href="#experiments">Experiments</a></nav>
+</header>
+
+<main class="playground">
+<a class="back" href="index.html">← Back to Universe</a>
+
+<section class="world-hero">
+<p>WORLD 01 · THE INTERNET PLAYGROUND</p>
+<h1>Let curiosity <span>play.</span></h1>
+<p>Little challenges. Unexpected discoveries. Hours of exploration.</p>
+</section>
+
+<section class="zone" id="games">
+<h2>🎮 The Game Arcade</h2>
+<p>Choose a challenge and see what happens.</p>
+<div class="game-grid">
+
+<div class="game">
+<h3>🔢 Number Detective</h3>
+<p>Find the secret number between 1 and 20.</p>
+<input id="guess" type="number" min="1" max="20" placeholder="Enter your guess">
+<button onclick="checkGuess()">Check guess</button>
+<p class="result" id="guessResult"></p>
+<button onclick="newNumber()">New mystery</button>
+</div>
+
+<div class="game">
+<h3>🧠 Memory Flash</h3>
+<p>Remember this sequence, then type it back.</p>
+<div class="big-number" id="memoryDisplay">?</div>
+<button onclick="startMemory()">Show sequence</button>
+<input id="memoryInput" placeholder="Type the numbers">
+<button onclick="checkMemory()">Check memory</button>
+<p class="result" id="memoryResult"></p>
+</div>
+
+<div class="game">
+<h3>🔤 Word Scramble</h3>
+<p id="scrambleWord">Unscramble: RABNI</p>
+<input id="wordInput" placeholder="Your answer">
+<button onclick="checkWord()">Submit</button>
+<p class="result" id="wordResult"></p>
+<button onclick="newWord()">Next word</button>
+</div>
+
+<div class="game">
+<h3>🎯 Quick Math</h3>
+<p id="mathQuestion">What is 8 × 7?</p>
+<input id="mathInput" type="number" placeholder="Your answer">
+<button onclick="checkMath()">Answer</button>
+<p class="result" id="mathResult"></p>
+<button onclick="newMath()">Next question</button>
+</div>
+
+</div>
+</section>
+
+<section class="zone" id="experiments">
+<h2>🧪 The Experiment Corner</h2>
+<div class="game-grid">
+
+<div class="game">
+<h3>⚡ Reaction Lab</h3>
+<p>Wait for the panel to turn green. Then click it!</p>
+<div id="reactionArea" onclick="reactionClick()">Press Start first</div>
+<button onclick="startReaction()">Start experiment</button>
+<p class="result" id="reactionResult"></p>
+</div>
+
+<div class="game">
+<h3>🎲 Probability Machine</h3>
+<p>What will the next roll be?</p>
+<div class="big-number" id="diceResult">?</div>
+<button onclick="rollDice()">Roll the dice</button>
+<p class="result" id="diceMessage"></p>
+</div>
+
+<div class="game">
+<h3>🌈 Color Mixer</h3>
+<p>Pick a color and create your own little universe.</p>
+<input type="color" id="colorPicker" value="#8b5cf6">
+<button onclick="mixColor()">Explore color</button>
+<p class="result" id="colorResult"></p>
+</div>
+
+<div class="game">
+<h3>✨ Random Discovery</h3>
+<p>Need something unexpected?</p>
+<button onclick="discover()">Surprise me</button>
+<p class="result" id="discoveryResult"></p>
+</div>
+
+</div>
+</section>
+
+<section class="zone">
+<h2>🌌 Your next destination</h2>
+<div class="game">
+<h3>There's more beyond this world.</h3>
+<p>Secrets, stories and creative experiments are waiting.</p>
+<a class="action" href="mystery.html">Enter Mystery Universe ↗</a>
+<a class="action" href="creative.html">Visit Creative Zone ↗</a>
+</div>
+</section>
+
+</main>
+
+<script>
+let secret = Math.floor(Math.random()*20)+1;
+
+function checkGuess(){
+ const n=Number(document.getElementById("guess").value);
+ const r=document.getElementById("guessResult");
+ if(!n || n<1 || n>20){r.textContent="Enter a number from 1 to 20.";return;}
+ if(n===secret)r.textContent="Correct! Detective skills unlocked 🎉";
+ else r.textContent=n<secret?"Too low. Try again!":"Too high. Try again!";
+}
+function newNumber(){
+ secret=Math.floor(Math.random()*20)+1;
+ document.getElementById("guess").value="";
+ document.getElementById("guessResult").textContent="New mystery created!";
+}
+
+let sequence="";
+function startMemory(){
+ sequence=Array.from({length:4},()=>Math.floor(Math.random()*10)).join("");
+ document.getElementById("memoryDisplay").textContent=sequence;
+ document.getElementById("memoryResult").textContent="Memorise it!";
+ setTimeout(()=>document.getElementById("memoryDisplay").textContent="????",2500);
+}
+function checkMemory(){
+ const answer=document.getElementById("memoryInput").value;
+ document.getElementById("memoryResult").textContent=
+ answer===sequence?"Perfect memory! 🎉":"Not quite. Try another round!";
+}
+
+const words=["BRAIN","SPACE","DREAM","LIGHT","WORLD"];
+let currentWord="BRAIN";
+function newWord(){
+ currentWord=words[Math.floor(Math.random()*words.length)];
+ document.getElementById("scrambleWord").textContent=
+ "Unscramble: "+currentWord.split("").sort(()=>Math.random()-.5).join("");
+ document.getElementById("wordInput").value="";
+ document.getElementById("wordResult").textContent="";
+}
+function checkWord(){
+ const answer=document.getElementById("wordInput").value.toUpperCase().trim();
+ document.getElementById("wordResult").textContent=
+ answer===currentWord?"You cracked it! ✨":"Try again!";
+}
+
+let a=8,b=7;
+function newMath(){
+ a=Math.floor(Math.random()*12)+1;
+ b=Math.floor(Math.random()*12)+1;
+ document.getElementById("mathQuestion").textContent=`What is ${a} × ${b}?`;
+ document.getElementById("mathInput").value="";
+ document.getElementById("mathResult").textContent="";
+}
+function checkMath(){
+ document.getElementById("mathResult").textContent=
+ Number(document.getElementById("mathInput").value)===a*b?
+ "Correct! 🏆":"Try once more!";
+}
+
+let reactionTimer=null,reactionStart=0,reactionState="idle";
+function startReaction(){
+ clearTimeout(reactionTimer);
+ reactionState="waiting";
+ const area=document.getElementById("reactionArea");
+ area.textContent="Wait for GREEN...";
+ area.style.background="#a16207";
+ document.getElementById("reactionResult").textContent="";
+ reactionTimer=setTimeout(()=>{
+  reactionState="ready";
+  reactionStart=Date.now();
+  area.textContent="CLICK NOW!";
+  area.style.background="#15803d";
+ },1500+Math.random()*3000);
+}
+function reactionClick(){
+ if(reactionState==="waiting"){
+  clearTimeout(reactionTimer);
+  reactionState="idle";
+  document.getElementById("reactionResult").textContent="Too early! Try again.";
+ }else if(reactionState==="ready"){
+  const time=Date.now()-reactionStart;
+  reactionState="idle";
+  document.getElementById("reactionArea").textContent="Experiment complete!";
+  document.getElementById("reactionResult").textContent=`Your reaction time: ${time} ms`;
+ }else{
+  document.getElementById("reactionResult").textContent="Press Start first!";
+ }
+}
+
+function rollDice(){
+ const n=Math.floor(Math.random()*6)+1;
+ document.getElementById("diceResult").textContent=n;
+ document.getElementById("diceMessage").textContent="A new roll, a new possibility!";
+}
+function mixColor(){
+ const c=document.getElementById("colorPicker").value;
+ document.body.style.background=
+ `radial-gradient(circle at 50% 30%, ${c}55, #080b14 70%)`;
+ document.getElementById("colorResult").textContent="Your color universe is ready!";
+}
+const discoveries=[
+ "Octopuses have three hearts.",
+ "A day on Venus is longer than its year.",
+ "Honey can remain preserved for a very long time.",
+ "Your brain is constantly processing information.",
+ "Some stars are so large that millions of Earths could fit inside them."
+];
+function discover(){
+ document.getElementById("discoveryResult").textContent=
+ discoveries[Math.floor(Math.random()*discoveries.length)];
+}
+</script>
+</body>
+</html>
