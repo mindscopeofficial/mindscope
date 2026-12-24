@@ -5,353 +5,392 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mystery Universe | MindScope</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:#080914;
- color:#f1f0ff;
- font-family:Arial,sans-serif;
- overflow-x:hidden;
+ background:#070914;color:#f0f1ff;
+ font-family:Arial,sans-serif;overflow-x:hidden;
 }
 body:before{
- content:"";
- position:fixed;
- inset:-20%;
- z-index:-3;
+ content:"";position:fixed;inset:-25%;z-index:-3;
  background:
- radial-gradient(ellipse at 20% 20%,#34215c 0%,transparent 40%),
- radial-gradient(ellipse at 80% 70%,#172e62 0%,transparent 42%),
- radial-gradient(ellipse at 50% 50%,#1c123b 0%,transparent 55%);
- animation:cosmos 20s ease-in-out infinite alternate;
+ radial-gradient(ellipse at 15% 25%,#39235d88,transparent 38%),
+ radial-gradient(ellipse at 85% 65%,#173c6a88,transparent 40%),
+ radial-gradient(ellipse at 50% 50%,#171332,transparent 60%);
+ animation:nebula 22s ease-in-out infinite alternate;
 }
 body:after{
- content:"";
- position:fixed;
- inset:0;
- z-index:-2;
- pointer-events:none;
+ content:"";position:fixed;inset:0;z-index:-2;
+ pointer-events:none;opacity:.4;
  background-image:
- radial-gradient(white 1px,transparent 1px),
- radial-gradient(#9daeff 1px,transparent 1px);
- background-size:100px 100px,170px 170px;
- background-position:0 0,50px 40px;
- animation:stars 45s linear infinite;
- opacity:.45;
+ radial-gradient(#fff 1px,transparent 1px),
+ radial-gradient(#9bbaff 1px,transparent 1px);
+ background-size:83px 83px,137px 137px;
+ animation:stars 50s linear infinite;
 }
-@keyframes cosmos{
- to{transform:translate(5%,-4%) scale(1.15)}
-}
-@keyframes stars{
- to{background-position:200px 300px,-100px 180px}
-}
-a{color:inherit}
+@keyframes nebula{to{transform:translate(5%,-4%) scale(1.12)}}
+@keyframes stars{to{background-position:250px 300px,-150px 200px}}
 header{
- padding:25px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #ffffff18;
+ padding:22px 7%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #ffffff20;
+ position:relative;z-index:2;
 }
-.logo{
- color:#b8a4ff;
- font-size:14px;
- letter-spacing:4px;
- font-weight:bold;
-}
-.header-link{
- color:#aaa8c8;
- font-size:12px;
- text-decoration:none;
-}
-.header-link:hover{color:white}
-main{
- width:min(1050px,88%);
- margin:auto;
-}
+.logo{font-size:14px;letter-spacing:4px;color:#c3adff;font-weight:bold}
+header a{font-size:12px;color:#aaaac8;text-decoration:none}
+main{width:min(1050px,88%);margin:auto}
 .hero{
- min-height:80vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- padding:80px 0;
- position:relative;
+ min-height:75vh;display:flex;flex-direction:column;
+ justify-content:center;position:relative;padding:75px 0;
 }
-.eyebrow{
- color:#b9a4ff;
- font-size:11px;
- letter-spacing:5px;
- margin-bottom:20px;
-}
-h1{
- font-size:clamp(48px,9vw,100px);
- line-height:1;
- letter-spacing:-4px;
- max-width:800px;
-}
-.hero p{
- color:#aaa9c6;
- font-size:16px;
- line-height:1.9;
- max-width:600px;
- margin-top:25px;
-}
-.hero-button{
- display:inline-block;
- width:max-content;
- margin-top:35px;
- padding:14px 22px;
- border:1px solid #a997ff88;
- border-radius:30px;
- color:#e5dcff;
- text-decoration:none;
- font-size:13px;
- transition:.3s;
-}
-.hero-button:hover{
- background:#8e72ff2b;
- box-shadow:0 0 30px #8e72ff55;
- transform:translateY(-3px);
-}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#b8a1ff;margin-bottom:18px}
+h1{font-size:clamp(48px,9vw,94px);line-height:1;letter-spacing:-4px}
+.hero p{max-width:620px;color:#aaaac5;line-height:1.9;font-size:15px;margin-top:22px}
 .hero-orb{
- position:absolute;
- right:7%;
- top:32%;
- width:190px;
- height:190px;
+ position:absolute;right:8%;top:30%;width:175px;height:175px;
  border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#f0eaff,#8d70ff 22%,#392a83 55%,transparent 72%);
- filter:drop-shadow(0 0 45px #8a6aff88);
+ background:radial-gradient(circle at 35% 30%,#fff,#a88aff 18%,#4a2d91 48%,transparent 72%);
+ filter:drop-shadow(0 0 35px #9975ff88);
  animation:float 5s ease-in-out infinite;
 }
 .hero-orb:before,.hero-orb:after{
- content:"";
- position:absolute;
- inset:-25px;
- border:1px solid #a38cff55;
- border-radius:50%;
+ content:"";position:absolute;inset:-22px;
+ border:1px solid #b69bff66;border-radius:50%;
  animation:spin 12s linear infinite;
 }
-.hero-orb:after{
- inset:-48px;
- border-color:#a38cff30;
- animation-direction:reverse;
-}
-@keyframes float{
- 50%{transform:translateY(-20px) scale(1.04)}
-}
+.hero-orb:after{inset:-42px;animation-direction:reverse;opacity:.5}
+@keyframes float{50%{transform:translateY(-20px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.section-intro{
- padding:65px 0 25px;
- border-top:1px solid #ffffff20;
+.primary{
+ display:inline-block;width:max-content;margin-top:30px;
+ padding:13px 20px;border:1px solid #a98bff88;
+ border-radius:30px;color:#eee6ff;text-decoration:none;
+ font-size:12px;transition:.3s;
 }
-.section-intro h2{
- font-size:clamp(28px,5vw,46px);
- margin-bottom:12px;
+.primary:hover{background:#9975ff33;box-shadow:0 0 25px #9975ff44}
+.dashboard{
+ border:1px solid #ffffff24;border-radius:20px;
+ background:#11152acc;padding:26px;margin:5px 0 75px;
+ backdrop-filter:blur(12px);
 }
-.section-intro p{
- color:#aaa9c6;
- line-height:1.8;
- max-width:650px;
- font-size:14px;
+.dash-top{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.dash-top h2{font-size:21px}
+.dash-top span{font-size:10px;letter-spacing:2px;color:#9dacf0}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:23px 0;
 }
+.stat{
+ padding:17px;border-radius:12px;background:#ffffff08;
+ border:1px solid #ffffff14;
+}
+.stat strong{display:block;font-size:27px;color:#c5b4ff}
+.stat small{font-size:10px;color:#999dbb;letter-spacing:1px}
+.progress-track{
+ width:100%;height:8px;background:#ffffff16;
+ border-radius:20px;overflow:hidden;
+}
+.progress-fill{
+ height:100%;width:0%;background:linear-gradient(90deg,#8469ff,#73d9ff);
+ border-radius:20px;transition:width .5s;
+}
+.progress-caption{
+ display:flex;justify-content:space-between;
+ color:#9da5c4;font-size:11px;margin-top:10px;
+}
+.section-heading{padding:45px 0 22px;border-top:1px solid #ffffff20}
+.section-heading h2{font-size:clamp(28px,5vw,43px);margin-bottom:12px}
+.section-heading p{font-size:14px;color:#a4a7c2;line-height:1.8;max-width:620px}
 .case{
- min-height:330px;
- padding:55px 0;
- border-top:1px solid #ffffff18;
- display:grid;
- grid-template-columns:130px 1fr;
- gap:35px;
- align-items:center;
- position:relative;
+ display:grid;grid-template-columns:115px 1fr;
+ gap:30px;padding:45px 0;
+ border-top:1px solid #ffffff18;align-items:center;
 }
-.case-number{
- font-size:60px;
- font-weight:bold;
- color:#ffffff18;
-}
-.case-content .tag{
- color:#b9a4ff;
- letter-spacing:3px;
- font-size:10px;
- margin-bottom:15px;
-}
-.case-content h3{
- font-size:clamp(29px,5vw,48px);
- margin-bottom:15px;
-}
-.case-content p{
- color:#aaa9c6;
- font-size:14px;
- line-height:1.8;
- max-width:620px;
-}
-.case-meta{
- color:#77799b;
- font-size:11px;
- margin-top:18px;
- letter-spacing:1px;
+.case-number{font-size:55px;color:#ffffff25;font-weight:bold}
+.case-body .tag{font-size:10px;letter-spacing:3px;color:#bba6ff;margin-bottom:12px}
+.case-body h3{font-size:clamp(27px,4vw,43px);margin-bottom:12px}
+.case-body p{font-size:14px;line-height:1.8;color:#a7a9c5;max-width:650px}
+.case-bottom{
+ display:flex;align-items:center;gap:15px;
+ flex-wrap:wrap;margin-top:22px;
 }
 .enter{
- display:inline-block;
- margin-top:25px;
- text-decoration:none;
- color:#e7e1ff;
- border:1px solid #a997ff77;
- padding:12px 20px;
- border-radius:30px;
- font-size:12px;
- transition:.3s;
+ display:inline-block;text-decoration:none;color:#eee8ff;
+ border:1px solid #a78aff77;border-radius:25px;
+ padding:11px 17px;font-size:12px;transition:.25s;
 }
-.enter:hover{
- background:#8e72ff33;
- box-shadow:0 0 25px #8e72ff44;
- transform:translateX(5px);
+.enter:hover{background:#9271ff33;transform:translateX(4px)}
+.done-label{
+ display:flex;align-items:center;gap:7px;
+ color:#a9b3d0;font-size:11px;cursor:pointer;
 }
-.case:nth-of-type(odd) .case-number{color:#b7a3ff25}
-.case:nth-of-type(even) .case-number{color:#78cfff25}
-.final-note{
- padding:75px 0 100px;
- text-align:center;
- border-top:1px solid #ffffff18;
+.done-label input{accent-color:#9d85ff;width:16px;height:16px}
+.case-status{font-size:10px;color:#9299b8;letter-spacing:1px}
+.case-status.complete{color:#9df0c1}
+.extra{
+ padding:65px 0 85px;text-align:center;
+ border-top:1px solid #ffffff20;
 }
-.final-note h2{font-size:30px;margin-bottom:15px}
-.final-note p{
- color:#aaa9c6;
- font-size:14px;
- line-height:1.8;
+.extra h2{font-size:30px;margin-bottom:15px}
+.extra p{font-size:14px;color:#a5a7c3;line-height:1.8}
+.reset{
+ margin-top:23px;background:transparent;color:#9298b4;
+ border:1px solid #ffffff30;padding:10px 16px;
+ border-radius:20px;font-size:11px;cursor:pointer;
 }
+.reset:hover{border-color:#ff9baf;color:#ffb6c5}
 footer{
- text-align:center;
- padding:25px;
- color:#686987;
- border-top:1px solid #ffffff15;
- font-size:10px;
- letter-spacing:3px;
+ padding:25px;text-align:center;border-top:1px solid #ffffff15;
+ color:#777b9b;font-size:10px;letter-spacing:3px;
 }
 @media(max-width:650px){
  header{padding:20px 6%}
- main{width:88%}
- .hero{min-height:75vh}
- .hero-orb{width:100px;height:100px;right:2%;top:18%;opacity:.65}
+ .hero-orb{width:95px;height:95px;right:2%;top:20%;opacity:.6}
  h1{letter-spacing:-2px}
- .case{
-  grid-template-columns:1fr;
-  gap:5px;
-  padding:45px 0;
- }
- .case-number{font-size:38px}
+ .case{grid-template-columns:1fr;gap:5px}
+ .case-number{font-size:36px}
+ .stats{gap:7px}
+ .stat{padding:12px 8px}
+ .stat strong{font-size:22px}
+ .stat small{font-size:9px}
+ .dash-top{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">MINDSCOPE</div>
- <a class="header-link" href="playground.html">← All Universes</a>
+ <a href="universes.html">← ALL UNIVERSES</a>
 </header>
 
 <main>
 
 <section class="hero">
  <div class="hero-orb"></div>
- <div class="eyebrow">MINDSCOPE / UNIVERSE 02</div>
- <h1>Nothing is<br>what it seems.</h1>
+ <div class="eyebrow">UNIVERSE 02 / INVESTIGATION NETWORK</div>
+ <h1>Enter the<br>unknown.</h1>
  <p>
- Welcome to the Mystery Universe. Strange calls, empty rooms,
- missing memories and stories with no clear answers.
- Every case has clues. Every clue has a reason.
- Can you find the truth?
+ Four strange cases are waiting for you.
+ Messages that should not exist. Rooms with no one inside.
+ Missing days. Calls from unknown numbers.
+ Open the files, follow the clues and make your own discoveries.
  </p>
- <a href="#archive" class="hero-button">Explore the cases ↓</a>
+ <a href="#dashboard" class="primary">Open investigation dashboard ↓</a>
 </section>
 
-<section class="section-intro" id="archive">
- <div class="eyebrow">THE INVESTIGATION ARCHIVE</div>
- <h2>Choose a case.</h2>
+<section class="dashboard" id="dashboard">
+ <div class="dash-top">
+  <h2>Your Investigation Dashboard</h2>
+  <span>LOCAL CASE RECORDS</span>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <strong id="solvedCount">0</strong>
+   <small>CASES SOLVED</small>
+  </div>
+  <div class="stat">
+   <strong id="remainingCount">4</strong>
+   <small>REMAINING</small>
+  </div>
+  <div class="stat">
+   <strong id="percentage">0%</strong>
+   <small>PROGRESS</small>
+  </div>
+ </div>
+
+ <div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+ </div>
+ <div class="progress-caption">
+  <span>Investigation progress</span>
+  <span id="progressText">0 of 4 completed</span>
+ </div>
+</section>
+
+<section class="section-heading">
+ <div class="eyebrow">THE CASE ARCHIVE</div>
+ <h2>Choose your investigation.</h2>
  <p>
- Each case is a different mystery. Open one, explore the evidence,
- connect the clues and decide what really happened.
- Take your time. Look carefully.
+ Each case has a different story and different clues.
+ Open any case you like. When you solve it, mark it complete here.
+ Your progress stays saved in this browser.
  </p>
 </section>
 
-<section class="case">
+<section class="case" id="case001">
  <div class="case-number">001</div>
- <div class="case-content">
-  <div class="tag">CASE 001 · THE LAST TRANSMISSION</div>
-  <h3>A message from nowhere.</h3>
+ <div class="case-body">
+  <div class="tag">SIGNAL INVESTIGATION</div>
+  <h3>The Last Transmission</h3>
   <p>
-   A strange transmission arrives from a place that should not exist.
-   Four evidence files tell different stories. Something in the message
-   is hiding the truth. Find the secret behind the final transmission.
+   A strange signal appears on an abandoned communication channel.
+   Someone left a hidden message inside it. Find the message and discover
+   what the signal is pointing toward.
   </p>
-  <div class="case-meta">TYPE: SIGNAL INVESTIGATION · STATUS: AVAILABLE</div>
-  <a class="enter" href="transmission.html">Enter Case 001 →</a>
+  <div class="case-bottom">
+   <a class="enter" href="transmission.html">Open Case 001 →</a>
+   <label class="done-label">
+    <input type="checkbox" data-case="001">
+    Mark as solved
+   </label>
+   <span class="case-status" id="status001">NOT COMPLETED</span>
+  </div>
  </div>
 </section>
 
 <section class="case" id="case002">
  <div class="case-number">002</div>
- <div class="case-content">
-  <div class="tag">CASE 002 · THE EMPTY APARTMENT</div>
-  <h3>Someone was here.</h3>
+ <div class="case-body">
+  <div class="tag">ROOM INVESTIGATION</div>
+  <h3>The Empty Apartment</h3>
   <p>
-   An apartment is found completely empty. But the objects inside
-   suggest that someone left in a hurry. Explore the room, collect
-   the clues and discover what happened.
+   An apartment is empty, but its objects tell a different story.
+   Explore the room, examine the clues and work out what happened there.
   </p>
-  <div class="case-meta">TYPE: ROOM INVESTIGATION · STATUS: AVAILABLE</div>
-  <a class="enter" href="apartment.html">Enter Case 002 →</a>
+  <div class="case-bottom">
+   <a class="enter" href="apartment.html">Open Case 002 →</a>
+   <label class="done-label">
+    <input type="checkbox" data-case="002">
+    Mark as solved
+   </label>
+   <span class="case-status" id="status002">NOT COMPLETED</span>
+  </div>
  </div>
 </section>
 
 <section class="case" id="case003">
  <div class="case-number">003</div>
- <div class="case-content">
-  <div class="tag">CASE 003 · THE MISSING DAY</div>
-  <h3>Where did the day go?</h3>
+ <div class="case-body">
+  <div class="tag">TIMELINE INVESTIGATION</div>
+  <h3>The Missing Day</h3>
   <p>
-   A day has disappeared from the records. People remember different
-   things, dates do not match, and the timeline makes no sense.
-   Put the records together and find the missing day.
+   A day has disappeared from the records. Different people remember
+   different events. Rebuild the timeline and find the missing piece.
   </p>
-  <div class="case-meta">TYPE: TIMELINE INVESTIGATION · STATUS: AVAILABLE</div>
-  <a class="enter" href="missingday.html">Enter Case 003 →</a>
+  <div class="case-bottom">
+   <a class="enter" href="missingday.html">Open Case 003 →</a>
+   <label class="done-label">
+    <input type="checkbox" data-case="003">
+    Mark as solved
+   </label>
+   <span class="case-status" id="status003">NOT COMPLETED</span>
+  </div>
  </div>
 </section>
 
 <section class="case" id="case004">
  <div class="case-number">004</div>
- <div class="case-content">
-  <div class="tag">CASE 004 · THE UNKNOWN CALLER</div>
-  <h3>Who is calling?</h3>
+ <div class="case-body">
+  <div class="tag">PHONE LOG INVESTIGATION</div>
+  <h3>The Unknown Caller</h3>
   <p>
    An unknown number calls at the same time every night.
-   Three voice messages arrive, each stranger than the last.
-   The caller seems to know something about you.
-   Find the connection hidden in the call history.
+   Three messages arrive, each stranger than the last.
+   Discover who is behind the calls.
   </p>
-  <div class="case-meta">TYPE: PHONE LOG INVESTIGATION · STATUS: AVAILABLE</div>
-  <a class="enter" href="caller.html">Enter Case 004 →</a>
+  <div class="case-bottom">
+   <a class="enter" href="caller.html">Open Case 004 →</a>
+   <label class="done-label">
+    <input type="checkbox" data-case="004">
+    Mark as solved
+   </label>
+   <span class="case-status" id="status004">NOT COMPLETED</span>
+  </div>
  </div>
 </section>
 
-<section class="final-note">
- <div class="eyebrow">END OF ARCHIVE</div>
- <h2>The truth is still out there.</h2>
+<section class="extra">
+ <div class="eyebrow">INVESTIGATION NETWORK</div>
+ <h2>More mysteries are coming.</h2>
  <p>
- Four cases. Four different stories.<br>
- More secrets will appear as the archive grows.
+ The archive is still growing.<br>
+ New cases will bring new stories, strange discoveries and harder puzzles.
  </p>
- <a class="hero-button" href="playground.html">Return to Playground</a>
+ <button class="reset" id="resetProgress">Reset all progress</button>
+ <br>
+ <a class="primary" href="playground.html">Return to Playground</a>
 </section>
 
 </main>
 
 <footer>MINDSCOPE · MYSTERY UNIVERSE</footer>
+
+<script>
+const STORAGE_KEY = "mindscope_mystery_progress_v1";
+const cases = ["001","002","003","004"];
+
+function getProgress(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+ }catch(error){
+  return {};
+ }
+}
+
+function saveProgress(progress){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(progress));
+  return true;
+ }catch(error){
+  alert("Your browser could not save progress. Check its storage settings.");
+  return false;
+ }
+}
+
+function updateDashboard(){
+ const progress = getProgress();
+ let solved = 0;
+
+ cases.forEach(number=>{
+  const checkbox = document.querySelector('[data-case="'+number+'"]');
+  const status = document.getElementById("status"+number);
+  const completed = progress[number] === true;
+
+  checkbox.checked = completed;
+
+  if(completed){
+   solved++;
+   status.textContent = "✓ COMPLETED";
+   status.classList.add("complete");
+  }else{
+   status.textContent = "NOT COMPLETED";
+   status.classList.remove("complete");
+  }
+ });
+
+ const percent = Math.round(solved / cases.length * 100);
+ document.getElementById("solvedCount").textContent = solved;
+ document.getElementById("remainingCount").textContent = cases.length-solved;
+ document.getElementById("percentage").textContent = percent+"%";
+ document.getElementById("progressText").textContent = solved+" of "+cases.length+" completed";
+ document.getElementById("progressFill").style.width = percent+"%";
+}
+
+document.querySelectorAll("[data-case]").forEach(checkbox=>{
+ checkbox.addEventListener("change",()=>{
+  const progress = getProgress();
+  progress[checkbox.dataset.case] = checkbox.checked;
+  if(saveProgress(progress)) updateDashboard();
+  else updateDashboard();
+ });
+});
+
+document.getElementById("resetProgress").addEventListener("click",()=>{
+ if(confirm("Reset all four case records? This cannot be undone.")){
+  try{
+   localStorage.removeItem(STORAGE_KEY);
+   updateDashboard();
+  }catch(error){
+   alert("Your browser could not reset the saved progress.");
+  }
+ }
+});
+
+updateDashboard();
+</script>
 
 </body>
 </html>
