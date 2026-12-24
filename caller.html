@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case 004 | The Unknown Caller</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080b17;--panel:rgba(18,24,45,.78);--line:rgba(160,180,255,.18);--blue:#8aa8ff;--text:#edf0ff;--muted:#9ca8c8}
+body{
+ background:var(--bg);color:var(--text);font-family:Arial,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:-20%;z-index:-2;
+ background:
+ radial-gradient(circle at 20% 30%,#27356c66,transparent 32%),
+ radial-gradient(circle at 80% 70%,#552d7866,transparent 30%),
+ radial-gradient(circle at 50% 50%,#142b5066,transparent 45%);
+ animation:drift 16s ease-in-out infinite alternate;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:75px 75px;opacity:.3;
+ animation:stars 35s linear infinite;
+}
+@keyframes drift{to{transform:translate(5%,-4%) scale(1.12)}}
+@keyframes stars{to{background-position:150px 220px}}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.logo{letter-spacing:4px;font-size:14px;color:var(--blue);font-weight:bold}
+.case-tag{font-size:11px;letter-spacing:2px;color:var(--muted)}
+main{width:min(900px,90%);margin:55px auto 90px}
+.back{color:var(--muted);text-decoration:none;font-size:13px}
+.back:hover{color:white}
+.eyebrow{color:#a9baff;font-size:11px;letter-spacing:4px;margin-top:38px}
+h1{font-size:clamp(36px,7vw,65px);margin:14px 0}
+.subtitle{color:var(--muted);line-height:1.7;max-width:650px}
+.notice{margin:28px 0;padding:15px 18px;border:1px solid var(--line);border-radius:12px;background:#121a31;color:#c6d2ff;font-size:13px;line-height:1.6}
+.section-title{font-size:19px;margin:40px 0 16px}
+.phone{
+ background:linear-gradient(145deg,#161f3c,#0d1225);
+ border:1px solid var(--line);border-radius:20px;padding:23px;
+ box-shadow:0 20px 80px #0005;
+}
+.phone-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:22px}
+.signal{color:#8df0bd}
+.call-row{display:flex;align-items:center;gap:15px;padding:16px 0;border-top:1px solid var(--line)}
+.call-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#252e50;font-size:19px}
+.call-info{flex:1}
+.call-info strong{display:block;font-size:14px;margin-bottom:5px}
+.call-info small{color:var(--muted)}
+.call-time{font-size:12px;color:var(--muted)}
+button{
+ border:1px solid var(--line);background:#1c294c;color:white;
+ border-radius:10px;padding:11px 15px;cursor:pointer;font-size:13px;
+ transition:.2s;
+}
+button:hover{background:#304579;border-color:#8aa8ff;transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.message{
+ display:none;margin:0 0 16px 58px;padding:17px;
+ background:#111a31;border:1px solid var(--line);border-radius:12px;
+ color:#dce4ff;line-height:1.8;font-size:14px;
+}
+.message.show{display:block;animation:appear .4s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.message small{display:block;color:var(--blue);margin-bottom:8px;letter-spacing:1px}
+.wave{height:28px;display:flex;align-items:center;gap:4px;margin:10px 0}
+.wave span{width:3px;border-radius:5px;background:#91aaff;animation:pulse 1s ease-in-out infinite alternate}
+.wave span:nth-child(3n){animation-delay:.3s}
+.wave span:nth-child(2n){animation-delay:.6s}
+@keyframes pulse{to{height:23px;opacity:.35}}
+.clue-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.clue{padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--panel);line-height:1.6}
+.clue small{display:block;color:var(--blue);font-size:10px;letter-spacing:2px;margin-bottom:8px}
+.clue p{font-size:13px;color:#d4dcf7}
+.question{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:17px;margin-top:18px}
+.question p{color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 17px}
+.choices{display:grid;gap:10px}
+.choice{width:100%;text-align:left;background:#111a31;padding:15px}
+#result{display:none;margin-top:18px;padding:20px;border-radius:13px;background:#172444;border:1px solid #637ec8;line-height:1.8}
+#result.show{display:block}
+footer{text-align:center;padding:30px;color:#687493;font-size:11px;letter-spacing:2px}
+@media(max-width:600px){header{padding:20px 5%}.clue-grid{grid-template-columns:1fr}.message{margin-left:0}.call-time{font-size:10px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MINDSCOPE</div>
+ <div class="case-tag">MYSTERY ARCHIVE / 004</div>
+</header>
+
+<main>
+ <a class="back" href="mystery.html">← Back to Mystery Universe</a>
+
+ <div class="eyebrow">UNSOLVED CASE · 004</div>
+ <h1>The Unknown Caller</h1>
+ <p class="subtitle">
+ At exactly 11:11 PM, your phone received a call from an unknown number.
+ You ignored it. Then came three messages.
+ The strange part? The caller seems to know something that has not happened yet.
+ </p>
+
+ <div class="notice">
+ <strong>YOUR MISSION</strong><br>
+ Read the call records, open every message, and figure out who is behind the calls.
+ Everything you need is hidden somewhere on this page.
+ </div>
+
+ <h2 class="section-title">01 / Call history</h2>
+ <div class="phone">
+  <div class="phone-top">
+   <span>RECENT CALLS</span>
+   <span class="signal">● CONNECTED</span>
+  </div>
+
+  <div class="call-row">
+   <div class="call-icon">☎</div>
+   <div class="call-info"><strong>Unknown Number</strong><small>Incoming call · Missed</small></div>
+   <div class="call-time">11:11 PM</div>
+  </div>
+  <div class="call-row">
+   <div class="call-icon">✉</div>
+   <div class="call-info"><strong>Unknown Number</strong><small>Voice message 01</small></div>
+   <button onclick="openMessage(1)">Open</button>
+  </div>
+  <div class="call-row">
+   <div class="call-icon">✉</div>
+   <div class="call-info"><strong>Unknown Number</strong><small>Voice message 02</small></div>
+   <button onclick="openMessage(2)">Open</button>
+  </div>
+  <div class="call-row">
+   <div class="call-icon">✉</div>
+   <div class="call-info"><strong>Unknown Number</strong><small>Voice message 03</small></div>
+   <button onclick="openMessage(3)">Open</button>
+  </div>
+ </div>
+
+ <div id="msg1" class="message">
+  <small>VOICE MESSAGE 01 · 11:13 PM</small>
+  <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  "You are looking at the wrong date. Check the first message again. The answer was there before you even opened it."
+ </div>
+
+ <div id="msg2" class="message">
+  <small>VOICE MESSAGE 02 · 11:16 PM</small>
+  <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  "I called you yesterday. You didn't answer then either. Look at the time. It is always the same."
+ </div>
+
+ <div id="msg3" class="message">
+  <small>VOICE MESSAGE 03 · 11:19 PM</small>
+  <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  "Don't search for my number. Search for the person who sent the first message. You already know them."
+ </div>
+
+ <h2 class="section-title">02 / Evidence files</h2>
+ <div class="clue-grid">
+  <div class="clue">
+   <small>FILE A · PHONE SCREEN</small>
+   <p>The first missed call is recorded at 11:11 PM. The same time appears in all three messages.</p>
+  </div>
+  <div class="clue">
+   <small>FILE B · OLD MESSAGE</small>
+   <p>An old message from a saved contact says: "If you ever get lost, remember the time we first met."</p>
+  </div>
+  <div class="clue">
+   <small>FILE C · CONTACT LIST</small>
+   <p>One contact has no phone number saved. Its name is simply: <strong>ME</strong>.</p>
+  </div>
+  <div class="clue">
+   <small>FILE D · MESSAGE DATE</small>
+   <p>The old message was sent exactly one year ago, on December 25.</p>
+  </div>
+ </div>
+
+ <h2 class="section-title">03 / Solve the case</h2>
+ <div class="question">
+  <small style="color:var(--blue);letter-spacing:2px">FINAL QUESTION</small>
+  <h2 style="font-size:22px;margin-top:10px">Who is the unknown caller?</h2>
+  <p>
+   Think about the repeated time, the contact named ME, and the old message.
+   Choose the explanation that connects all the clues.
+  </p>
+  <div class="choices">
+   <button class="choice" onclick="solve(1)">A. A stranger who found the phone number.</button>
+   <button class="choice" onclick="solve(2)">B. Someone from the future trying to send a warning.</button>
+   <button class="choice" onclick="solve(3)">C. The caller is connected to the person who owns the phone.</button>
+  </div>
+  <div id="result"></div>
+ </div>
+
+ <div style="margin-top:35px;text-align:center">
+  <a href="mystery.html" style="color:#a9baff;text-decoration:none;font-size:13px">← Return to the Mystery Archive</a>
+ </div>
+</main>
+
+<footer>MINDSCOPE · EVERY CLUE HAS A STORY</footer>
+
+<script>
+let opened = new Set();
+
+function openMessage(number){
+ const message = document.getElementById("msg"+number);
+ message.classList.add("show");
+ opened.add(number);
+ if(opened.size === 3){
+  document.querySelector(".notice").innerHTML =
+   "<strong>ALL MESSAGES OPENED</strong><br>Good. Now read the evidence files carefully. One detail connects everything.";
+ }
+}
+
+function solve(answer){
+ const result = document.getElementById("result");
+ result.classList.add("show");
+
+ if(opened.size < 3){
+  result.innerHTML = "You haven't opened all three messages yet. Read every message before making your final decision.";
+  return;
+ }
+
+ if(answer === 3){
+  result.innerHTML = `
+   <strong style="color:#a9ffcf">CASE SOLVED · CORRECT THEORY</strong><br><br>
+   The caller is connected to the phone's owner.<br><br>
+   The contact named ME and the repeated time suggest the messages are part of a strange loop connected to the owner. The old message is the link that reveals the connection.<br><br>
+   But one question remains: who sent the first message, and why does the loop keep repeating?<br><br>
+   <strong>CASE 004 STATUS: CLOSED</strong><br>
+   <span style="color:#a9baff">You found the connection. The full story is still unknown.</span>
+  `;
+ }else{
+  result.innerHTML = `
+   <strong style="color:#ffb3b3">NOT QUITE.</strong><br><br>
+   That explanation does not connect all the evidence. Look again at the contact named ME and the old message. Then try another answer.
+  `;
+ }
+}
+</script>
+</body>
+</html>
