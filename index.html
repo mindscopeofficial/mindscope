@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MindScope explores psychology, brain science, memory and human behaviour.">
-  <title>MindScope | Explore Your Mind</title>
+  <meta name="description" content="Play, explore and discover the fascinating world of your mind with MindScope.">
+  <title>MindScope | A Playground for Curious Minds</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,188 +14,199 @@
   <a href="#home" class="logo">MIND<span>SCOPE.</span></a>
   <nav>
     <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#brainlab">Playground</a>
     <a href="#discover">Discover</a>
-    <a href="#brainlab">Brain Lab</a>
-    <a href="#academy">Academy</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <p class="eyebrow">THE WORLD INSIDE YOUR MIND</p>
-      <h1>Understand Your Mind.<br><span>Discover Your World.</span></h1>
-      <p class="intro">Explore the science behind your thoughts, memories, emotions and behaviour.</p>
-      <a href="#discover" class="main-btn">Start Exploring ↗</a>
-    </div>
-    <div class="brain">🧠</div>
-  </section>
 
-  <section class="stats">
-    <div><strong>LEARN</strong><p>Understand the science</p></div>
-    <div><strong>EXPLORE</strong><p>Discover new ideas</p></div>
-    <div><strong>EXPERIMENT</strong><p>Challenge your thinking</p></div>
-  </section>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">A PLAYGROUND FOR CURIOUS MINDS</p>
+    <h1>Your Mind Is Full Of <span>Surprises.</span></h1>
+    <p class="intro">
+      Strange experiments, curious discoveries and little challenges.
+      How far will your curiosity take you?
+    </p>
+    <a href="#explore" class="main-btn">Enter the Playground ↗</a>
+  </div>
+  <div class="brain">🧠</div>
+</section>
 
-  <section class="section" id="featured">
-    <p class="eyebrow">TODAY'S FEATURED DISCOVERY</p>
-    <h2>Curiosity Starts Here.</h2>
-    <div class="featured-card">
-      <div class="featured-icon">🧩</div>
-      <div>
-        <p class="eyebrow">PSYCHOLOGY EXPLAINED</p>
-        <h3>Why Does Your Brain Sometimes Remember the Wrong Things?</h3>
-        <p>Memory is not a perfect recording of the past. Discover how your brain reconstructs experiences.</p>
-        <button id="featuredButton">Read Discovery →</button>
-      </div>
-    </div>
-  </section>
+<section class="stats">
+  <div><strong>EXPLORE</strong><p>Follow your curiosity</p></div>
+  <div><strong>EXPERIMENT</strong><p>Try something unexpected</p></div>
+  <div><strong>DISCOVER</strong><p>See the world differently</p></div>
+</section>
 
-  <section class="section" id="discover">
-    <p class="eyebrow">EXPLORE THE HUMAN MIND</p>
-    <h2>Psychology Library</h2>
-    <p class="section-description">Enter a topic, follow your curiosity and discover fascinating ideas about the human mind.</p>
+<section class="section" id="explore">
+  <p class="eyebrow">PICK YOUR ADVENTURE</p>
+  <h2>Where Should We Begin?</h2>
+  <p class="section-description">
+    No textbooks. No boring lectures. Just things worth exploring.
+  </p>
 
-    <input id="search" type="search" placeholder="Search topics, discoveries and ideas...">
+  <div class="cards">
 
-    <div class="filter-buttons" id="filters">
-      <button class="active" data-category="All">All Topics</button>
-      <button data-category="Memory">Memory</button>
-      <button data-category="Behaviour">Behaviour</button>
-      <button data-category="Emotions">Emotions</button>
-      <button data-category="Brain Science">Brain Science</button>
-      <button data-category="Dreams">Dreams</button>
-      <button data-category="Cognitive Biases">Cognitive Biases</button>
+    <div class="card">
+      <span>🎮</span>
+      <h3>The Brain Playground</h3>
+      <p>Try little experiments that challenge your attention and memory.</p>
+      <button data-scroll="brainlab">Play Now →</button>
     </div>
 
-    <div class="cards" id="articleGrid"></div>
-    <p id="articleCount"></p>
-  </section>
-
-  <section class="section article-reader" id="reader" hidden>
-    <button id="backToLibrary">← Back to Library</button>
-    <div class="article-content" id="articleContent"></div>
-    <button id="backToTopics">Explore More Topics →</button>
-  </section>
-
-  <section class="section challenge" id="brainlab">
-    <p class="eyebrow">INTERACTIVE EXPERIENCES</p>
-    <h2>Welcome to Brain Lab.</h2>
-    <p class="section-description">Explore memory, attention and reasoning through interactive educational activities.</p>
-
-    <div class="cards">
-      <div class="card">
-        <span>🔢</span>
-        <h3>Memory Arena</h3>
-        <p>Try remembering number sequences.</p>
-        <button data-scroll="memoryChallenge">Start Experiment →</button>
-      </div>
-
-      <div class="card">
-        <span>👁️</span>
-        <h3>Attention Lab</h3>
-        <p>Explore your ability to notice differences.</p>
-        <button data-scroll="attentionChallenge">Start Experiment →</button>
-      </div>
-
-      <div class="card">
-        <span>🔷</span>
-        <h3>Pattern Explorer</h3>
-        <p>Explore patterns and logical relationships.</p>
-        <button data-scroll="patternChallenge">Explore →</button>
-      </div>
-
-      <div class="card">
-        <span>⚡</span>
-        <h3>Reaction Lab</h3>
-        <p>Learn about reaction time with a simple experiment.</p>
-        <button data-scroll="reactionChallenge">Explore →</button>
-      </div>
+    <div class="card">
+      <span>🔍</span>
+      <h3>Curiosity Corner</h3>
+      <p>Explore surprising facts about the human mind and everyday life.</p>
+      <button data-scroll="discover">Explore →</button>
     </div>
 
-    <div class="challenge-box" id="memoryChallenge">
+    <div class="card">
+      <span>🧩</span>
+      <h3>Pattern World</h3>
+      <p>Find connections, solve puzzles and test your reasoning.</p>
+      <button data-scroll="patternChallenge">Enter →</button>
+    </div>
+
+    <div class="card">
+      <span>⚡</span>
+      <h3>Quick Challenges</h3>
+      <p>Short interactive activities for curious minds.</p>
+      <button data-scroll="attentionChallenge">Take a Challenge →</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section challenge" id="brainlab">
+  <p class="eyebrow">PLAY • THINK • EXPLORE</p>
+  <h2>Welcome to the Playground.</h2>
+  <p class="section-description">
+    Your brain is ready. Are you?
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <span>🔢</span>
       <h3>Memory Arena</h3>
-      <p id="memoryMessage">Ready to test your memory?</p>
-      <h2 id="memorySequence" hidden></h2>
-      <input id="memoryAnswer" type="text" placeholder="Enter the sequence..." hidden>
-      <button id="memoryStart">Start Challenge</button>
-      <button id="memorySubmit" hidden>Submit</button>
+      <p>Can you remember what you just saw?</p>
+      <button data-scroll="memoryChallenge">Start →</button>
     </div>
 
-    <div class="challenge-box" id="attentionChallenge">
-      <h3>Visual Attention Challenge</h3>
-      <p>Find the symbol that is different.</p>
-      <div class="symbols" id="symbols"></div>
-      <p id="attentionMessage"></p>
-      <button id="attentionStart">New Challenge</button>
+    <div class="card">
+      <span>👁️</span>
+      <h3>Attention Lab</h3>
+      <p>Can you spot the odd one out?</p>
+      <button data-scroll="attentionChallenge">Start →</button>
     </div>
 
-    <div class="challenge-box" id="patternChallenge">
+    <div class="card">
+      <span>🔷</span>
       <h3>Pattern Explorer</h3>
-      <p id="patternQuestion">What number comes next?</p>
-      <div id="patternOptions"></div>
-      <p id="patternMessage"></p>
-      <button id="patternStart">New Pattern</button>
+      <p>Discover the hidden rule in a sequence.</p>
+      <button data-scroll="patternChallenge">Start →</button>
     </div>
 
-    <div class="challenge-box" id="reactionChallenge">
+    <div class="card">
+      <span>⚡</span>
       <h3>Reaction Lab</h3>
-      <p>Press Start, then wait for the screen to change. Click the box when it tells you to.</p>
-      <div id="reactionArea">Ready?</div>
-      <button id="reactionStart">Start Experiment</button>
-      <p id="reactionMessage"></p>
+      <p>Try a simple reaction-time experiment.</p>
+      <button data-scroll="reactionChallenge">Start →</button>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="academy">
-    <p class="eyebrow">LEARN AT YOUR OWN PACE</p>
-    <h2>MindScope Academy</h2>
-    <div class="cards">
-      <div class="card">
-        <span>📚</span>
-        <h3>Psychology Basics</h3>
-        <p>Discover fundamental psychological concepts.</p>
-        <button data-category-link="Behaviour">Explore Lessons →</button>
-      </div>
-      <div class="card">
-        <span>🧬</span>
-        <h3>Introduction to Neuroscience</h3>
-        <p>Understand the brain and nervous system.</p>
-        <button data-category-link="Brain Science">Explore Lessons →</button>
-      </div>
-      <div class="card">
-        <span>💭</span>
-        <h3>Human Thinking</h3>
-        <p>Discover how people think and make decisions.</p>
-        <button data-category-link="Cognitive Biases">Explore Lessons →</button>
-      </div>
-    </div>
-  </section>
+  <div class="challenge-box" id="memoryChallenge">
+    <h3>Memory Arena</h3>
+    <p id="memoryMessage">Ready to test your memory?</p>
+    <h2 id="memorySequence" hidden></h2>
+    <input id="memoryAnswer" type="text" placeholder="Enter the sequence..." hidden>
+    <button id="memoryStart">Start Challenge</button>
+    <button id="memorySubmit" hidden>Submit</button>
+  </div>
 
-  <section class="section daily">
-    <p class="eyebrow">A LITTLE KNOWLEDGE EVERY DAY</p>
-    <h2>Daily Discovery</h2>
-    <div class="featured-card">
-      <div class="featured-icon">💡</div>
-      <div>
-        <h3>Did You Know?</h3>
-        <p id="dailyFact">Your brain processes information from multiple senses.</p>
-        <button id="newFact">Discover Another Fact →</button>
-      </div>
+  <div class="challenge-box" id="attentionChallenge">
+    <h3>Visual Attention Challenge</h3>
+    <p>Find the symbol that is different.</p>
+    <div class="symbols" id="symbols"></div>
+    <p id="attentionMessage"></p>
+    <button id="attentionStart">New Challenge</button>
+  </div>
+
+  <div class="challenge-box" id="patternChallenge">
+    <h3>Pattern Explorer</h3>
+    <p id="patternQuestion">What number comes next?</p>
+    <div id="patternOptions"></div>
+    <p id="patternMessage"></p>
+    <button id="patternStart">New Pattern</button>
+  </div>
+
+  <div class="challenge-box" id="reactionChallenge">
+    <h3>Reaction Lab</h3>
+    <p>Press Start, then wait for the screen to change. Click when it tells you to.</p>
+    <div id="reactionArea">Ready?</div>
+    <button id="reactionStart">Start Experiment</button>
+    <p id="reactionMessage"></p>
+  </div>
+</section>
+
+<section class="section" id="discover">
+  <p class="eyebrow">THERE'S MORE THAN MEETS THE EYE</p>
+  <h2>Enter the World of Curiosity.</h2>
+  <p class="section-description">
+    Explore fascinating ideas about memory, behaviour, emotions and the brain.
+  </p>
+
+  <input id="search" type="search" placeholder="What are you curious about?">
+
+  <div class="filter-buttons" id="filters">
+    <button class="active" data-category="All">All Topics</button>
+    <button data-category="Memory">Memory</button>
+    <button data-category="Behaviour">Behaviour</button>
+    <button data-category="Emotions">Emotions</button>
+    <button data-category="Brain Science">Brain Science</button>
+    <button data-category="Dreams">Dreams</button>
+    <button data-category="Cognitive Biases">Cognitive Biases</button>
+  </div>
+
+  <div class="cards" id="articleGrid"></div>
+  <p id="articleCount"></p>
+</section>
+
+<section class="section article-reader" id="reader" hidden>
+  <button id="backToLibrary">← Back to Discoveries</button>
+  <div class="article-content" id="articleContent"></div>
+  <button id="backToTopics">Explore More →</button>
+</section>
+
+<section class="section daily">
+  <p class="eyebrow">ONE LAST THING...</p>
+  <h2>A Little Surprise.</h2>
+  <div class="featured-card">
+    <div class="featured-icon">💡</div>
+    <div>
+      <h3>Did You Know?</h3>
+      <p id="dailyFact">Your brain processes information from multiple senses.</p>
+      <button id="newFact">Surprise Me →</button>
     </div>
-  </section>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <h2>MIND<span>SCOPE.</span></h2>
-  <p>Explore your mind. Understand your world.</p>
+  <p>A playground for curious minds.</p>
   <div class="footer-links">
     <a href="#home">Home</a>
-    <a href="#discover">Library</a>
-    <a href="#brainlab">Brain Lab</a>
-    <a href="#academy">Academy</a>
+    <a href="#explore">Explore</a>
+    <a href="#brainlab">Playground</a>
+    <a href="#discover">Discover</a>
+    <a href="privacy.html">Privacy Policy</a>
   </div>
-  <p>Educational information only. Not a diagnostic or medical service.</p>
+  <p>Educational experiences, made for curiosity.</p>
   <p>© 2026 MindScope. All rights reserved.</p>
 </footer>
 
