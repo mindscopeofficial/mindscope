@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case 001 | The Last Transmission</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#070b17;color:#edf1ff;font-family:Arial,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:-20%;z-index:-2;
+ background:
+ radial-gradient(circle at 20% 30%,#173b5d88,transparent 35%),
+ radial-gradient(circle at 80% 70%,#49306c77,transparent 35%),
+ radial-gradient(circle at 50% 50%,#101e3b,transparent 60%);
+ animation:drift 18s ease-in-out infinite alternate;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:90px 90px;opacity:.3;
+ animation:stars 40s linear infinite;
+}
+@keyframes drift{to{transform:translate(4%,-4%) scale(1.1)}}
+@keyframes stars{to{background-position:180px 240px}}
+header{
+ padding:23px 7%;display:flex;justify-content:space-between;
+ border-bottom:1px solid #ffffff20;align-items:center;
+}
+.logo{letter-spacing:4px;color:#9ed9ff;font-size:13px;font-weight:bold}
+.tag{font-size:10px;letter-spacing:2px;color:#8d9ab8}
+main{width:min(900px,90%);margin:45px auto 80px}
+a{color:#a9cfff;text-decoration:none;font-size:13px}
+a:hover{color:white}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#83caff;margin-top:38px}
+h1{font-size:clamp(40px,8vw,72px);margin:14px 0}
+.intro{max-width:650px;color:#aeb9d4;line-height:1.8;font-size:14px}
+.notice{
+ margin:28px 0;padding:17px;border:1px solid #8acaff44;
+ border-radius:12px;background:#14223a;color:#d5eaff;
+ font-size:13px;line-height:1.7;
+}
+.heading{font-size:20px;margin:42px 0 16px}
+.console{
+ background:#0d182b;border:1px solid #6da9d344;
+ border-radius:18px;padding:22px;
+ box-shadow:0 20px 65px #0006;
+}
+.console-top{display:flex;justify-content:space-between;gap:10px;color:#94a9c8;font-size:11px;letter-spacing:2px}
+.live{color:#8effc1}
+.screen{
+ margin-top:20px;padding:22px;background:#07101e;
+ border:1px solid #274567;border-radius:12px;text-align:center;
+}
+.signal{font-size:clamp(22px,5vw,36px);letter-spacing:8px;color:#a6dfff;text-shadow:0 0 18px #63baff;animation:flicker 2s infinite}
+@keyframes flicker{50%{opacity:.65}}
+.screen p{font-size:11px;color:#8097b9;margin-top:12px;letter-spacing:2px}
+.wave{height:38px;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:15px}
+.wave span{width:3px;background:#80c9ff;border-radius:5px;animation:pulse .8s infinite alternate}
+.wave span:nth-child(2n){animation-delay:.3s}
+.wave span:nth-child(3n){animation-delay:.5s}
+@keyframes pulse{to{height:4px;opacity:.3}}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.file{
+ background:#111c31;border:1px solid #ffffff20;border-radius:14px;
+ padding:19px;min-height:155px;
+}
+.file small{color:#8ecbff;font-size:10px;letter-spacing:2px}
+.file h3{font-size:16px;margin:12px 0}
+.file p{font-size:13px;line-height:1.7;color:#aeb9d4}
+.file button{margin-top:15px}
+button{
+ border:1px solid #80bfff66;background:#172c49;color:#e8f5ff;
+ border-radius:9px;padding:11px 15px;font-size:12px;cursor:pointer;
+ transition:.2s;
+}
+button:hover{background:#294d75;transform:translateY(-2px)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+.file-content{
+ display:none;margin-top:13px;padding:12px;background:#091323;
+ border-radius:9px;color:#d4e7ff;font-size:13px;line-height:1.7;
+}
+.file-content.show{display:block}
+.status{font-size:12px;color:#8effc1;margin-top:15px}
+.decode{
+ background:#101a30;border:1px solid #ffffff22;
+ padding:23px;border-radius:15px;
+}
+.decode p{font-size:13px;color:#aeb9d4;line-height:1.8;margin:12px 0}
+.cipher{
+ background:#07101e;border:1px solid #385a80;border-radius:10px;
+ padding:17px;text-align:center;color:#a6dfff;
+ font-size:22px;letter-spacing:5px;margin:15px 0;
+}
+input{
+ width:100%;padding:14px;background:#080f1d;color:white;
+ border:1px solid #547ba5;border-radius:9px;font-size:14px;
+ outline:none;margin:8px 0 12px;
+}
+#feedback,#ending{
+ display:none;margin-top:17px;padding:18px;border-radius:11px;
+ background:#14263d;border:1px solid #6ca6d477;
+ line-height:1.8;font-size:13px;color:#d8eaff;
+}
+#feedback.show,#ending.show{display:block}
+footer{text-align:center;padding:25px;color:#6f7f9d;font-size:10px;letter-spacing:3px}
+@media(max-width:600px){
+ .evidence{grid-template-columns:1fr}
+ header{padding:20px 5%}
+ .cipher{font-size:17px;letter-spacing:3px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MINDSCOPE</div>
+ <div class="tag">MYSTERY ARCHIVE / 001</div>
+</header>
+
+<main>
+<a href="mystery.html">← Back to Mystery Archive</a>
+
+<div class="eyebrow">UNSOLVED CASE · 001</div>
+<h1>The Last<br>Transmission.</h1>
+<p class="intro">
+ At 02:17 AM, a signal appeared on an abandoned communication channel.
+ It lasted only a few seconds. No one knows who sent it.
+ Your job is to study the records and discover what the signal was trying to say.
+</p>
+
+<div class="notice">
+ <strong>YOUR MISSION</strong><br>
+ Open all four evidence files. Each file contains a piece of the story.
+ Then decode the strange message and reveal the final discovery.
+</div>
+
+<h2 class="heading">01 / Signal receiver</h2>
+<div class="console">
+ <div class="console-top">
+  <span>CHANNEL 07 · UNKNOWN SOURCE</span>
+  <span class="live">● SIGNAL FOUND</span>
+ </div>
+ <div class="screen">
+  <div class="signal">··· ▬▬▬ ··</div>
+  <div class="wave">
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span>
+  </div>
+  <p>TRANSMISSION RECOVERED · PLAYBACK UNAVAILABLE</p>
+ </div>
+</div>
+
+<h2 class="heading">02 / Evidence files</h2>
+<p class="intro" style="margin-bottom:17px">
+ Click each file to open it. Read carefully. Small details matter.
+</p>
+
+<div class="evidence">
+
+ <div class="file">
+  <small>FILE 01 · SIGNAL REPORT</small>
+  <h3>The strange signal</h3>
+  <p>A technician recorded the signal before it disappeared.</p>
+  <button onclick="openFile(1)">Open file</button>
+  <div class="file-content" id="file1">
+   The signal appeared at exactly 02:17 AM.
+   It came from Channel 07. The channel had been inactive for years.
+   No sender ID was found.
+  </div>
+ </div>
+
+ <div class="file">
+  <small>FILE 02 · OLD RECORD</small>
+  <h3>The empty station</h3>
+  <p>An old report describes the place where the signal came from.</p>
+  <button onclick="openFile(2)">Open file</button>
+  <div class="file-content" id="file2">
+   Channel 07 belonged to an underground station.
+   The station was closed many years ago.
+   Its main entrance was sealed.
+  </div>
+ </div>
+
+ <div class="file">
+  <small>FILE 03 · RECOVERED AUDIO</small>
+  <h3>The broken words</h3>
+  <p>Only a few words could be recovered from the recording.</p>
+  <button onclick="openFile(3)">Open file</button>
+  <div class="file-content" id="file3">
+   Recovered words:
+   <br><strong>"Don't follow the light. Find the way in."</strong>
+   <br>The rest of the recording was damaged.
+  </div>
+ </div>
+
+ <div class="file">
+  <small>FILE 04 · FINAL NOTE</small>
+  <h3>The hidden message</h3>
+  <p>A line of strange text was found inside the signal report.</p>
+  <button onclick="openFile(4)">Open file</button>
+  <div class="file-content" id="file4">
+   The final line was written in a simple letter code.
+   Every letter has been moved one step forward in the alphabet.
+   To read it, move every letter one step backward.
+  </div>
+ </div>
+
+</div>
+
+<div class="status" id="progress">Evidence opened: 0 / 4</div>
+
+<h2 class="heading">03 / Decode the message</h2>
+<div class="decode">
+ <small style="color:#8ecbff;letter-spacing:2px">RECOVERED TEXT</small>
+ <div class="cipher">UIF EPPS</div>
+ <p>
+ The letters have each moved one step forward.
+ Move every letter one step backward to reveal the message.
+ For example, B becomes A.
+ </p>
+ <label for="answer" style="font-size:12px;color:#aeb9d4">What does the message say?</label>
+ <input id="answer" type="text" placeholder="Type the hidden message...">
+ <button onclick="decode()">Decode message</button>
+ <div id="feedback"></div>
+ <div id="ending">
+  <strong style="color:#a9ffcf">TRANSMISSION DECODED · CASE SOLVED</strong>
+  <br><br>
+  The hidden message says: <strong>THE DOOR.</strong>
+  <br><br>
+  The signal was not telling anyone to follow a light.
+  It was pointing toward an entrance.
+  The underground station may not be as empty as the records claim.
+  <br><br>
+  You have found the message, but the source of the signal is still unknown.
+  <br><br>
+  <strong>CASE 001 STATUS: INVESTIGATION COMPLETE</strong>
+  <br><br>
+  <a href="mystery.html">Return to the Mystery Archive →</a>
+ </div>
+</div>
+
+<div style="margin-top:35px">
+ <a href="mystery.html">← Return to all cases</a>
+</div>
+
+</main>
+
+<footer>MINDSCOPE · EVERY SIGNAL LEAVES A TRACE</footer>
+
+<script>
+const opened = new Set();
+
+function openFile(number){
+ const content = document.getElementById("file"+number);
+ content.classList.add("show");
+ opened.add(number);
+
+ const button = content.parentElement.querySelector("button");
+ button.textContent = "File opened";
+ button.disabled = true;
+
+ document.getElementById("progress").textContent =
+  "Evidence opened: "+opened.size+" / 4";
+
+ if(opened.size === 4){
+  document.getElementById("progress").textContent =
+   "✓ All evidence files opened. You can now decode the message.";
+ }
+}
+
+function decode(){
+ const answer = document.getElementById("answer").value
+  .trim().toUpperCase().replace(/[^A-Z]/g,"");
+ const feedback = document.getElementById("feedback");
+ const ending = document.getElementById("ending");
+
+ feedback.classList.add("show");
+
+ if(opened.size < 4){
+  feedback.textContent =
+   "You need to open all four evidence files first. Some important information is still missing.";
+  ending.classList.remove("show");
+  return;
+ }
+
+ if(answer === "THEDOOR"){
+  feedback.textContent = "Correct. The hidden message has been recovered.";
+  ending.classList.add("show");
+ }else{
+  feedback.textContent =
+   "Not quite. Move each letter one step backward in the alphabet. Try again.";
+  ending.classList.remove("show");
+ }
+}
+</script>
+
+</body>
+</html>
