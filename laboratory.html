@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Laboratory | MindScope</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#050713;color:#fff;
+  font-family:Arial,sans-serif;overflow-x:hidden;
+}
+#universe{
+  position:fixed;inset:0;z-index:-2;
+  background:
+  radial-gradient(ellipse at 20% 30%,#17275b 0%,transparent 45%),
+  radial-gradient(ellipse at 80% 70%,#40134e 0%,transparent 45%),
+  #050713;
+}
+#universe:after{
+  content:"";position:absolute;inset:-50%;
+  background:conic-gradient(from 0deg,transparent,#263d8a33,transparent,#8a286c33,transparent);
+  animation:rotate 35s linear infinite;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.star{
+  position:fixed;width:3px;height:3px;border-radius:50%;
+  background:#fff;opacity:.6;z-index:-1;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.12;transform:scale(1.8)}}
+header{
+  padding:25px 7%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #ffffff18;
+}
+.logo{font-size:20px;letter-spacing:4px;color:#b8c8ff}
+a{color:#c5cfff;text-decoration:none}
+.back{border:1px solid #ffffff35;padding:10px 17px;border-radius:30px}
+.hero{text-align:center;padding:90px 20px 55px}
+.tag{color:#80e8ff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(38px,7vw,76px);margin:20px 0}
+.hero p{color:#b5bad1;max-width:650px;margin:auto;line-height:1.8}
+.lab{
+  max-width:1100px;margin:30px auto 100px;padding:0 20px;
+}
+.section-title{font-size:25px;margin:50px 0 20px}
+.experiment{
+  border:1px solid #ffffff25;
+  background:#10152bbd;backdrop-filter:blur(14px);
+  border-radius:22px;padding:30px;margin-bottom:25px;
+  box-shadow:0 10px 50px #0004;
+}
+.experiment h2{font-size:23px;margin-bottom:12px}
+.experiment p{color:#b7bfd8;line-height:1.7}
+.display{
+  margin:24px 0;padding:25px;border-radius:15px;
+  background:#080d20;border:1px solid #ffffff18;
+  text-align:center;min-height:120px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;
+}
+button{
+  border:0;padding:12px 20px;border-radius:30px;
+  background:linear-gradient(100deg,#526cff,#bd56d9);
+  color:white;font-weight:bold;cursor:pointer;margin:7px 5px;
+  transition:.25s;
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.2)}
+input{
+  background:#080d20;border:1px solid #6475c7;
+  color:white;padding:12px;border-radius:10px;
+  width:100%;max-width:260px;margin:10px 0;
+}
+.result{color:#8df3d2!important;margin-top:12px}
+.orb{
+  width:75px;height:75px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,white,#64baff 30%,#5238d9 70%);
+  box-shadow:0 0 35px #598bff;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-13px)}}
+.wave{font-size:38px;letter-spacing:5px;color:#86eaff}
+.colors{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.color{
+  width:55px;height:55px;border-radius:50%;cursor:pointer;
+  border:2px solid #ffffff55;
+}
+footer{text-align:center;color:#7e86a4;padding:40px 15px}
+</style>
+</head>
+<body>
+<div id="universe"></div>
+
+<header>
+  <div class="logo">MINDSCOPE</div>
+  <a class="back" href="playground.html">← Back to Playground</a>
+</header>
+
+<section class="hero">
+  <div class="tag">PLAYGROUND / EXPERIMENT 06</div>
+  <h1>Digital Laboratory</h1>
+  <p>
+    Welcome to your own digital experiment room.
+    Change things, test strange ideas and see what happens.
+    There are no wrong ways to explore.
+  </p>
+</section>
+
+<main class="lab">
+
+  <h2 class="section-title">01 / Energy Chamber</h2>
+  <section class="experiment">
+    <h2>Control the energy</h2>
+    <p>Change the energy level and watch the mysterious orb react.</p>
+    <div class="display">
+      <div class="orb" id="orb"></div>
+      <p id="energyText">Energy level: 50%</p>
+    </div>
+    <input type="range" min="0" max="100" value="50" id="energy">
+    <p class="result" id="energyResult">The energy is stable.</p>
+  </section>
+
+  <h2 class="section-title">02 / Soundless Wave</h2>
+  <section class="experiment">
+    <h2>Build a wave</h2>
+    <p>Press the button to change the wave pattern. Watch how it transforms.</p>
+    <div class="display">
+      <div class="wave" id="wave">〰 〰 〰</div>
+      <p id="waveText">A calm signal is waiting.</p>
+    </div>
+    <button onclick="changeWave()">Change the wave</button>
+  </section>
+
+  <h2 class="section-title">03 / Colour Reactor</h2>
+  <section class="experiment">
+    <h2>Mix your own colour</h2>
+    <p>Choose three colours and create a new colour combination.</p>
+    <div class="display">
+      <div id="colourResult" style="width:110px;height:110px;border-radius:20px;background:#7655ff"></div>
+      <p id="colourCode">#7655FF</p>
+    </div>
+    <div class="colors">
+      <div class="color" style="background:#ff4f8b" onclick="pickColour('#ff4f8b')"></div>
+      <div class="color" style="background:#50d9ff" onclick="pickColour('#50d9ff')"></div>
+      <div class="color" style="background:#a66bff" onclick="pickColour('#a66bff')"></div>
+      <div class="color" style="background:#ffe16b" onclick="pickColour('#ffe16b')"></div>
+      <div class="color" style="background:#64edaa" onclick="pickColour('#64edaa')"></div>
+      <div class="color" style="background:#ff8054" onclick="pickColour('#ff8054')"></div>
+    </div>
+    <p class="result" id="colourMessage">Choose a colour to begin.</p>
+  </section>
+
+  <h2 class="section-title">04 / Gravity Room</h2>
+  <section class="experiment">
+    <h2>Change the gravity</h2>
+    <p>Move the slider and see how gravity changes the movement of the ball. This is a playful simulation.</p>
+    <div class="display" style="height:220px;position:relative;overflow:hidden" id="gravityRoom">
+      <div id="gravityBall" style="width:35px;height:35px;border-radius:50%;background:#73dfff;box-shadow:0 0 25px #73dfff;position:absolute;top:15px"></div>
+    </div>
+    <input type="range" min="1" max="10" value="5" id="gravity">
+    <p class="result" id="gravityText">Gravity: normal</p>
+    <button onclick="dropBall()">Drop the ball again</button>
+  </section>
+
+  <h2 class="section-title">05 / Random Universe</h2>
+  <section class="experiment">
+    <h2>Create a strange world</h2>
+    <p>Every click creates a different imaginary universe. What will your next world look like?</p>
+    <div class="display">
+      <div style="font-size:45px" id="worldIcon">🌌</div>
+      <h3 id="worldName">Unknown Universe</h3>
+      <p id="worldDescription">A world waiting to be discovered.</p>
+    </div>
+    <button onclick="createWorld()">Create a universe</button>
+  </section>
+
+  <h2 class="section-title">06 / Secret Signal</h2>
+  <section class="experiment">
+    <h2>Decode the message</h2>
+    <p>A strange signal has arrived. Each number stands for a letter's position in the English alphabet. Can you decode it?</p>
+    <div class="display">
+      <h2 style="letter-spacing:8px;color:#8cecff">13 - 9 - 14 - 4</h2>
+      <p>Hint: A = 1, B = 2, C = 3...</p>
+      <input id="signalAnswer" placeholder="Type your answer">
+      <button onclick="decodeSignal()">Decode signal</button>
+      <p class="result" id="signalResult"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  MINDSCOPE ✦ Keep exploring the unknown.
+</footer>
+
+<script>
+// Floating stars
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*4+'s';
+  document.body.appendChild(s);
+}
+
+// Energy chamber
+const energy=document.getElementById('energy');
+energy.addEventListener('input',()=>{
+  const v=Number(energy.value);
+  document.getElementById('energyText').textContent='Energy level: '+v+'%';
+  document.getElementById('orb').style.transform=`scale(${0.6+v/100})`;
+  document.getElementById('orb').style.boxShadow=`0 0 ${10+v}px #598bff`;
+  document.getElementById('energyResult').textContent=
+    v<30?'Low energy. The orb is quiet.':
+    v<70?'The energy is stable.':
+    'High energy! The orb is glowing brightly.';
+});
+
+// Wave experiment
+const waves=['〰 〰 〰','∿ ∿ ∿','≈ ≈ ≈','⌁ ⌁ ⌁','〜 〜 〜'];
+const waveTexts=[
+  'A calm signal is travelling.',
+  'The signal is becoming stronger.',
+  'The wave is changing direction.',
+  'An unusual pattern has appeared.',
+  'The signal is moving again.'
+];
+let waveIndex=0;
+function changeWave(){
+  waveIndex=(waveIndex+1)%waves.length;
+  document.getElementById('wave').textContent=waves[waveIndex];
+  document.getElementById('waveText').textContent=waveTexts[waveIndex];
+}
+
+// Colour reactor
+let chosen=[];
+function pickColour(c){
+  chosen.push(c);
+  if(chosen.length>3)chosen.shift();
+  const mixed=chosen.reduce((a,b)=>{
+    const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
+    const r=Math.round((((x>>16)&255)+((y>>16)&255))/2);
+    const g=Math.round((((x>>8)&255)+((y>>8)&255))/2);
+    const bl=Math.round(((x&255)+(y&255))/2);
+    return '#'+[r,g,bl].map(n=>n.toString(16).padStart(2,'0')).join('');
+  });
+  document.getElementById('colourResult').style.background=mixed;
+  document.getElementById('colourCode').textContent=mixed.toUpperCase();
+  document.getElementById('colourMessage').textContent=
+    chosen.length+' colour(s) selected. Keep experimenting!';
+}
+
+// Gravity room
+let gravityTimer;
+function dropBall(){
+  const ball=document.getElementById('gravityBall');
+  const level=Number(document.getElementById('gravity').value);
+  const room=document.getElementById('gravityRoom');
+  const max=room.clientHeight-45;
+  ball.style.transition=`top ${1.2/level+0.2}s cubic-bezier(.4,0,.8,1)`;
+  ball.style.top=max+'px';
+  setTimeout(()=>{ball.style.top='15px'},1500/level+400);
+}
+document.getElementById('gravity').addEventListener('input',e=>{
+  const v=Number(e.target.value);
+  document.getElementById('gravityText').textContent=
+    'Gravity: '+(v<4?'low':v<8?'normal':'high');
+});
+
+// Random universe generator
+const worlds=[
+  ['🌊','Ocean of Stars','A universe where the stars float beneath a giant ocean.'],
+  ['🌙','Moonless World','A quiet place where night never ends.'],
+  ['🪐','Reverse Planet','A planet where the sky looks like the ground.'],
+  ['🌈','Colour Dimension','A world where every thought creates a new colour.'],
+  ['🌀','Endless Space','A place where every door opens into another universe.'],
+  ['🔥','Crystal Sun','A universe powered by a glowing crystal sun.'],
+  ['🌿','Living Planet','A strange world where forests cover the entire sky.']
+];
+function createWorld(){
+  const w=worlds[Math.floor(Math.random()*worlds.length)];
+  document.getElementById('worldIcon').textContent=w[0];
+  document.getElementById('worldName').textContent=w[1];
+  document.getElementById('worldDescription').textContent=w[2];
+}
+
+// Secret signal
+function decodeSignal(){
+  const answer=document.getElementById('signalAnswer').value.trim().toLowerCase();
+  const result=document.getElementById('signalResult');
+  if(answer==='mind'){
+    result.textContent='✓ Signal decoded! You found the hidden message.';
+  }else{
+    result.textContent='Not quite. Try reading each number as a letter position.';
+  }
+}
+</script>
+</body>
+</html>
