@@ -4,167 +4,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Choose Your World | MindScope</title>
+<title>Six Universes | MindScope</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- background:#070713;color:white;font-family:Outfit,sans-serif;
- min-height:100vh;overflow-x:hidden
+ background:#050510;color:white;
+ font-family:Outfit,sans-serif;
+ overflow-x:hidden
 }
-#sky{
- position:fixed;inset:0;z-index:-2;overflow:hidden;
- background:radial-gradient(ellipse at 50% 40%,#211344,#09091b 65%,#03030a)
+
+/* ONE BACKGROUND ACROSS THE WHOLE PAGE */
+#space{
+ position:fixed;inset:0;z-index:-5;overflow:hidden;
+ background:
+ linear-gradient(#07071380,#070713a8),
+ url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=2000') center/cover;
+}
+#space:after{
+ content:"";position:absolute;inset:-20%;
+ background:
+ radial-gradient(ellipse at 20% 30%,#713bff35,transparent 35%),
+ radial-gradient(ellipse at 80% 70%,#167fbd35,transparent 35%);
+ animation:skyMove 20s ease-in-out infinite alternate;
+}
+@keyframes skyMove{
+ from{transform:translate(-4%,-3%) scale(1)}
+ to{transform:translate(5%,4%) scale(1.15)}
 }
 .star{
- position:absolute;background:white;border-radius:50%;
- animation:twinkle var(--speed) infinite alternate
+ position:absolute;border-radius:50%;background:white;
+ box-shadow:0 0 8px #c9d8ff;
+ animation:twinkle var(--speed) infinite alternate;
 }
-@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
-.cloud{
- position:absolute;width:500px;height:500px;border-radius:50%;
- filter:blur(100px);opacity:.2;animation:float 20s infinite alternate
+@keyframes twinkle{
+ from{opacity:.12;transform:scale(.5)}
+ to{opacity:1;transform:scale(1.4)}
 }
-.c1{background:#8a4cff;top:-250px;left:-180px}
-.c2{background:#168bbd;bottom:-300px;right:-180px;animation-delay:-10s}
-@keyframes float{to{transform:translate(100px,80px) scale(1.3)}}
+.float{
+ position:absolute;border-radius:50%;filter:blur(2px);
+ animation:floatAround var(--speed) ease-in-out infinite alternate;
+}
+@keyframes floatAround{
+ from{transform:translate(-35px,-30px)}
+ to{transform:translate(55px,60px)}
+}
+#light{
+ position:fixed;width:320px;height:320px;
+ border-radius:50%;background:#9864ff22;
+ filter:blur(85px);pointer-events:none;
+ transform:translate(-50%,-50%);z-index:-1
+}
 header{
- padding:25px 6%;display:flex;justify-content:space-between;align-items:center;
- border-bottom:1px solid #ffffff15;background:#08081766;
- backdrop-filter:blur(12px)
+ position:relative;padding:25px 7%;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #ffffff20;
+ background:#08081745;backdrop-filter:blur(12px)
 }
 .logo{font-size:21px;font-weight:800;letter-spacing:3px}
-.logo span{color:#b69bff}
-.back{color:#c6bbdf;text-decoration:none;font-size:14px}
-main{max-width:1100px;margin:auto;padding:75px 22px 100px}
-.top{text-align:center;margin-bottom:65px}
-.top small{color:#bba4ff;letter-spacing:5px;font-size:11px}
-h1{font-size:clamp(42px,8vw,75px);margin:17px 0}
+.logo span{color:#b99cff}
+.back{color:#ddd4f5;text-decoration:none;font-size:14px}
+.back:hover{color:white}
+.intro{
+ min-height:75vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:80px 22px;
+ position:relative
+}
+.intro-content{max-width:800px}
+.eyebrow{color:#c0a8ff;letter-spacing:5px;font-size:11px}
+h1{font-size:clamp(45px,8vw,85px);margin:20px 0;line-height:1}
 h1 span{
- background:linear-gradient(90deg,#c4aaff,#77e4ff,#ffb9ec);
+ background:linear-gradient(90deg,#c1a2ff,#73e3ff,#f4b4ed);
  -webkit-background-clip:text;color:transparent
 }
-.top p{color:#bcb5d2;line-height:1.8;font-size:16px}
+.intro p{
+ color:#e0d9f2;font-size:17px;line-height:1.8;
+ max-width:600px;margin:auto
+}
+.hint{
+ margin:35px auto 0;padding:17px 22px;
+ max-width:480px;border-left:3px solid #b394ff;
+ background:#ffffff0b;text-align:left;
+ color:#eee8ff;font-size:14px;line-height:1.8
+}
+.hint strong{color:#c8afff}
+.scroll{
+ display:inline-block;margin-top:35px;color:#d1c0ff;
+ font-size:13px;letter-spacing:2px;
+ animation:updown 2s infinite
+}
+@keyframes updown{
+ 50%{transform:translateY(8px)}
+}
+
+/* EACH WORLD IS A FULL SECTION, NOT A CARD */
 .world{
- min-height:290px;margin:24px 0;border-radius:25px;
- display:flex;align-items:center;position:relative;overflow:hidden;
- background-size:cover;background-position:center;
- border:1px solid #ffffff25;isolation:isolate;
- transition:transform .35s,border-color .35s
+ min-height:85vh;display:flex;align-items:center;
+ padding:100px 10%;position:relative;
+ border-top:1px solid #ffffff18;
+ overflow:hidden
 }
-.world:hover{transform:scale(1.015);border-color:#c3a8ff}
+.world:nth-child(even){justify-content:flex-end;text-align:right}
 .world:before{
- content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(90deg,#080817f5 0%,#080817d9 48%,#08081722 100%)
+ content:"";position:absolute;width:400px;height:400px;
+ border-radius:50%;filter:blur(100px);opacity:.22;
+ background:var(--world-color);
+ left:10%;top:20%;pointer-events:none;
+ animation:worldGlow 12s ease-in-out infinite alternate
 }
-.info{padding:38px 45px;max-width:570px}
-.number{color:#c6afff;font-size:11px;letter-spacing:4px}
-h2{font-size:clamp(32px,5vw,45px);margin:12px 0}
-.world p{color:#e1dced;line-height:1.7;font-size:15px}
+.world:nth-child(even):before{left:auto;right:10%}
+@keyframes worldGlow{
+ to{transform:translate(70px,40px) scale(1.3);opacity:.38}
+}
+.world-content{position:relative;max-width:650px;z-index:2}
+.world-number{
+ color:var(--world-color);font-size:12px;
+ letter-spacing:5px
+}
+.world h2{
+ font-size:clamp(48px,8vw,88px);
+ margin:20px 0;line-height:1
+}
+.world p{
+ font-size:18px;color:#e1dced;
+ line-height:1.9;max-width:550px
+}
+.world:nth-child(even) p{margin-left:auto}
 .enter{
- display:inline-block;margin-top:20px;padding:12px 22px;
- border:1px solid #ffffff99;border-radius:30px;
- color:white;text-decoration:none;background:#ffffff17;
+ display:inline-block;margin-top:35px;
+ padding:15px 28px;border:1px solid #ffffff99;
+ border-radius:40px;color:white;
+ text-decoration:none;background:#ffffff13;
  transition:.3s
 }
-.enter:hover{background:white;color:#161027}
-.play{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1300')}
-.mystery{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1300')}
-.creative{background-image:url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=1300')}
-.discovery{background-image:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1300')}
-.collection{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1300')}
-.hidden{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1300')}
-footer{text-align:center;padding:35px;color:#77718f;font-size:12px}
-@media(max-width:600px){
- .info{padding:30px 23px}
- .world{min-height:300px}
- .world:before{background:linear-gradient(90deg,#080817ee,#080817a8)}
+.enter:hover{
+ background:white;color:#111;
+ transform:translateY(-4px)
+}
+.world-symbol{
+ font-size:clamp(90px,15vw,170px);
+ position:absolute;right:12%;top:50%;
+ transform:translateY(-50%);
+ opacity:.24;filter:drop-shadow(0 0 30px var(--world-color));
+ animation:symbolFloat 6s ease-in-out infinite alternate;
+ pointer-events:none
+}
+.world:nth-child(even) .world-symbol{right:auto;left:12%}
+@keyframes symbolFloat{
+ to{transform:translateY(calc(-50% - 25px)) rotate(12deg)}
+}
+.one{--world-color:#ad8aff}
+.two{--world-color:#70caff}
+.three{--world-color:#ff9bdc}
+.four{--world-color:#74e5cb}
+.five{--world-color:#ffd17c}
+.six{--world-color:#a6a1ff}
+.end{
+ padding:90px 20px;text-align:center;
+ border-top:1px solid #ffffff20;
+ background:#07071355
+}
+.end h2{font-size:35px;margin-bottom:15px}
+.end p{color:#bcb5d2}
+.end a{display:inline-block;margin-top:25px;color:#c5aaff}
+@media(max-width:700px){
+ header{padding:20px 5%}
+ .world{min-height:75vh;padding:85px 8%}
+ .world:nth-child(even){text-align:left;justify-content:flex-start}
+ .world:nth-child(even) p{margin-left:0}
+ .world-symbol{right:5%;top:18%;font-size:90px}
+ .world:nth-child(even) .world-symbol{right:5%;left:auto}
+ .world h2{font-size:48px}
+ .world p{font-size:16px}
+ .intro{min-height:80vh}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
+
 <body>
-<div id="sky"><div class="cloud c1"></div><div class="cloud c2"></div></div>
+<div id="space"></div>
+<div id="light"></div>
+
 <header>
  <a class="logo" href="index.html" style="color:white;text-decoration:none">MIND<span>SCOPE</span></a>
  <a class="back" href="index.html">← Back to entrance</a>
 </header>
 
-<main>
- <section class="top">
-  <small>THE PORTAL IS OPEN</small>
-  <h1>Choose your <span>universe.</span></h1>
-  <p>Six different worlds. Six different adventures.<br>Where do you want to go?</p>
- </section>
+<section class="intro">
+ <div class="intro-content">
+  <div class="eyebrow">WELCOME TO THE OTHER SIDE</div>
+  <h1>Choose where<br>to <span>go next.</span></h1>
+  <p>There are six worlds here. Each one has something different to try, find or create.</p>
 
- <article class="world play">
-  <div class="info">
-   <div class="number">WORLD 01</div>
-   <h2>Playground</h2>
-   <p>Play with strange ideas, test things and explore worlds that feel impossible.</p>
-   <a class="enter" href="playground.html">Let's play →</a>
+  <div class="hint">
+   <strong>HOW TO EXPLORE ✦</strong><br>
+   1. Scroll down to see each world.<br>
+   2. Read what you can do there.<br>
+   3. Click its Enter button to start.<br>
+   4. You can come back and try another world!
   </div>
- </article>
 
- <article class="world mystery">
-  <div class="info">
-   <div class="number">WORLD 02</div>
-   <h2>Mystery</h2>
-   <p>Follow clues, solve strange puzzles and find out what is really happening.</p>
-   <a class="enter" href="mystery.html">Find the truth →</a>
-  </div>
- </article>
+  <a href="#world1" class="scroll">↓ SCROLL TO EXPLORE ↓</a>
+ </div>
+</section>
 
- <article class="world creative">
-  <div class="info">
-   <div class="number">WORLD 03</div>
-   <h2>Creative</h2>
-   <p>Make art, create new things and turn your ideas into something special.</p>
-   <a class="enter" href="creative.html">Create something →</a>
-  </div>
- </article>
+<section class="world one" id="world1">
+ <div class="world-content">
+  <div class="world-number">WORLD 01 / SIX WORLDS</div>
+  <h2>Playground</h2>
+  <p>Ready to try something strange? Play with colours, shapes, strange ideas and things that do not work the way you expect.</p>
+  <a href="playground.html" class="enter">Enter Playground →</a>
+ </div>
+ <div class="world-symbol">✦</div>
+</section>
 
- <article class="world discovery">
-  <div class="info">
-   <div class="number">WORLD 04</div>
-   <h2>Discovery</h2>
-   <p>Explore space, nature, science and the strange things around us.</p>
-   <a class="enter" href="discovery.html">Start exploring →</a>
-  </div>
- </article>
+<section class="world two" id="world2">
+ <div class="world-content">
+  <div class="world-number">WORLD 02 / SIX WORLDS</div>
+  <h2>Mystery</h2>
+  <p>Something is not right here. Look for clues, solve puzzles and find answers hidden in strange stories.</p>
+  <a href="mystery.html" class="enter">Enter Mystery →</a>
+ </div>
+ <div class="world-symbol">⌕</div>
+</section>
 
- <article class="world collection">
-  <div class="info">
-   <div class="number">WORLD 05</div>
-   <h2>Collections</h2>
-   <p>Save your discoveries and build a collection of things you find.</p>
-   <a class="enter" href="collections.html">See your collection →</a>
-  </div>
- </article>
+<section class="world three" id="world3">
+ <div class="world-content">
+  <div class="world-number">WORLD 03 / SIX WORLDS</div>
+  <h2>Creative</h2>
+  <p>Make your own art, mix colours, build new ideas and create things in your own style.</p>
+  <a href="creative.html" class="enter">Enter Creative →</a>
+ </div>
+ <div class="world-symbol">✿</div>
+</section>
 
- <article class="world hidden">
-  <div class="info">
-   <div class="number">WORLD 06</div>
-   <h2>Hidden Universe</h2>
-   <p>Look for secret doors, hidden messages and things most people miss.</p>
-   <a class="enter" href="hidden.html">Find the hidden world →</a>
-  </div>
- </article>
-</main>
+<section class="world four" id="world4">
+ <div class="world-content">
+  <div class="world-number">WORLD 04 / SIX WORLDS</div>
+  <h2>Discovery</h2>
+  <p>Explore space, nature and science. Try simple experiments and see how the world works.</p>
+  <a href="discovery.html" class="enter">Enter Discovery →</a>
+ </div>
+ <div class="world-symbol">◎</div>
+</section>
 
-<footer>Every world has something waiting to be found. ✦</footer>
+<section class="world five" id="world5">
+ <div class="world-content">
+  <div class="world-number">WORLD 05 / SIX WORLDS</div>
+  <h2>Collections</h2>
+  <p>Keep the things you find. Save your favourite discoveries and look back at what you have explored.</p>
+  <a href="collections.html" class="enter">Enter Collections →</a>
+ </div>
+ <div class="world-symbol">◇</div>
+</section>
+
+<section class="world six" id="world6">
+ <div class="world-content">
+  <div class="world-number">WORLD 06 / SIX WORLDS</div>
+  <h2>Hidden Universe</h2>
+  <p>Look closer. Find secret messages, hidden doors and surprises waiting for curious explorers.</p>
+  <a href="hidden.html" class="enter">Enter Hidden Universe →</a>
+ </div>
+ <div class="world-symbol">☾</div>
+</section>
+
+<footer class="end">
+ <h2>Your journey is just beginning.</h2>
+ <p>There is always another world to explore.</p>
+ <a href="index.html">Return to the magic portal ↑</a>
+</footer>
 
 <script>
-for(let i=0;i<160;i++){
+const space=document.getElementById('space');
+
+// Moving stars across the whole page
+for(let i=0;i<180;i++){
  const s=document.createElement('i');
  s.className='star';
  const size=Math.random()*2+1;
- s.style.width=size+'px';s.style.height=size+'px';
+ s.style.width=size+'px';
+ s.style.height=size+'px';
  s.style.left=Math.random()*100+'%';
  s.style.top=Math.random()*100+'%';
  s.style.setProperty('--speed',(1+Math.random()*4)+'s');
  s.style.animationDelay=(-Math.random()*4)+'s';
- document.getElementById('sky').appendChild(s);
+ space.appendChild(s);
 }
+
+// Floating lights behind the words
+for(let i=0;i<16;i++){
+ const f=document.createElement('i');
+ f.className='float';
+ const size=40+Math.random()*100;
+ f.style.width=size+'px';
+ f.style.height=size+'px';
+ f.style.left=Math.random()*100+'%';
+ f.style.top=Math.random()*100+'%';
+ f.style.background=i%2?'#9b6aff22':'#54dfff20';
+ f.style.setProperty('--speed',(9+Math.random()*14)+'s');
+ space.appendChild(f);
+}
+
+// Soft light follows the mouse
+document.addEventListener('pointermove',e=>{
+ const light=document.getElementById('light');
+ light.style.left=e.clientX+'px';
+ light.style.top=e.clientY+'px';
+});
 </script>
 </body>
 </html>
