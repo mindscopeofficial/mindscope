@@ -4,307 +4,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Collections & Achievements | MindScope</title>
+<title>Universe Archive | MindScope</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.collection-hero {
-  text-align:center;
-  padding:75px 20px 45px;
+body{background:#080b18;color:#edf2ff}
+.archive-hero{
+ min-height:60vh;padding:100px 7%;display:grid;place-items:center;text-align:center;
+ background:linear-gradient(#080b1860,#080b18),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85') center/cover;
 }
-.collection-hero h1 {
-  font-size:clamp(2.4rem,6vw,4.5rem);
-  background:linear-gradient(90deg,#fff,#a98cff,#55e5ff);
-  -webkit-background-clip:text;
-  color:transparent;
+.archive-hero h1{font-size:clamp(3rem,8vw,6rem);line-height:1.05}
+.archive-hero p{max-width:650px;color:#c1cce0;margin:20px auto}
+.archive-section{padding:65px 7%}
+.kicker{letter-spacing:4px;text-transform:uppercase;color:#91dcff;font-size:.75rem;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin:30px 0}
+.stat,.archive-card,.artifact{
+ border:1px solid #ffffff20;background:linear-gradient(145deg,#17223c,#0d1427);
+ border-radius:18px;padding:22px;
 }
-.collection-hero p {color:#b9b4d4;max-width:650px;margin:15px auto}
-.progress-panel,.quest-panel,.badge-card,.collect-card {
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:20px;
-  padding:22px;
+.stat strong{display:block;font-size:2rem;color:#9ce5ff}
+.archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.archive-card{transition:.25s}
+.archive-card:hover,.artifact:hover{transform:translateY(-4px);border-color:#80dfff}
+.archive-card .symbol{font-size:2.5rem;margin:12px 0}
+.archive-card p,.artifact p{color:#aebbd1;line-height:1.6}
+.archive-card button,.archive-actions button{
+ margin-top:12px;padding:10px 16px;border:1px solid #6b9fca;
+ border-radius:22px;background:#182b46;color:white;cursor:pointer;
 }
-.collection-wrap {max-width:1100px;margin:auto;padding:20px}
-.collection-stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:15px;margin:25px 0;
-}
-.stat-number {font-size:2rem;font-weight:800;color:#8eeaff}
-.progress-track {
-  height:12px;background:#25223d;border-radius:20px;
-  overflow:hidden;margin:14px 0;
-}
-.progress-fill {
-  height:100%;width:0;
-  background:linear-gradient(90deg,#9b65ff,#42e4ed);
-  border-radius:20px;transition:width .5s;
-}
-.section-heading {margin:55px 0 20px}
-.section-heading p {color:#aaa}
-.quest-grid,.badge-grid,.collect-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
-}
-.quest-panel h3,.badge-card h3,.collect-card h3 {margin:8px 0}
-.quest-panel p,.badge-card p,.collect-card p {color:#aaa;font-size:.92rem}
-.quest-panel button,.reward-button {
-  margin-top:15px;padding:10px 17px;border:0;border-radius:30px;
-  background:linear-gradient(100deg,#9063ff,#38cce8);
-  color:white;font-weight:700;cursor:pointer;
-}
-.quest-panel button:disabled {opacity:.5;cursor:default}
-.badge-icon,.collect-icon {font-size:2.3rem}
-.badge-card.locked {opacity:.42;filter:grayscale(1)}
-.badge-card.unlocked {border-color:#8f75ff;box-shadow:0 0 20px #7750ff22}
-.collect-card {cursor:pointer;transition:.2s}
-.collect-card:hover {transform:translateY(-5px);border-color:#8e75ff}
-.collect-card.found {border-color:#54e8c4;background:rgba(50,220,180,.08)}
-.collection-note {color:#aaa;font-size:.85rem;margin-top:18px}
-.collection-nav {display:flex;flex-wrap:wrap;gap:12px;margin:35px 0}
-.collection-nav a {
-  color:#d9d3ff;text-decoration:none;padding:10px 15px;
-  border:1px solid #ffffff25;border-radius:30px;
-}
-.collection-nav a:hover {background:#ffffff12}
-#questMessage {color:#8eeaff;margin-top:15px;min-height:25px}
-@media(max-width:600px){.collection-hero{padding-top:45px}}
+.archive-card button:hover,.archive-actions button:hover{background:#315477}
+.progress-track{height:9px;background:#26334b;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#58d9ff,#b78aff);transition:width .4s}
+.artifact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.artifact{min-height:180px}
+.artifact .symbol{font-size:2.5rem}
+.artifact.locked{opacity:.5;filter:grayscale(.8)}
+.archive-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+#archiveMessage{color:#a8e6ff;min-height:25px}
+.bottom{text-align:center;padding:75px 7%;color:#b8c5da}
+@media(max-width:600px){.archive-section{padding:45px 5%}}
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <a class="logo" href="index.html">MindScope<span>.</span></a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="playground.html">Playground</a>
-    <a href="mystery.html">Mystery</a>
-    <a href="creative.html">Creative</a>
-    <a href="discovery.html">Discovery</a>
-  </nav>
+ <a class="logo" href="index.html">MindScope<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="playground.html">Playground</a>
+  <a href="mystery.html">Mystery</a>
+  <a href="creative.html">Creative</a>
+  <a href="discovery.html">Discovery</a>
+  <a href="hidden.html">Secrets</a>
+ </nav>
 </header>
 
 <main>
-<section class="collection-hero">
-  <p>WORLD 05 · YOUR PERSONAL UNIVERSE</p>
-  <h1>Your discoveries matter.</h1>
-  <p>Every puzzle solved, every world explored and every curious experiment completed adds something to your collection.</p>
+<section class="archive-hero">
+ <div>
+  <div class="kicker">Central archive · Universe records</div>
+  <h1>Your universe.<br><span class="gradient-text">Your discoveries.</span></h1>
+  <p>A growing archive of explored dimensions, collected artifacts and milestones across MindScope.</p>
+  <a href="#archive" class="btn">Open the archive ↘</a>
+ </div>
 </section>
 
-<div class="collection-wrap">
+<section class="archive-section" id="archive">
+ <div class="kicker">Archive overview</div>
+ <h2>Exploration records</h2>
+ <div class="stats">
+  <div class="stat"><strong id="worldCount">0</strong>Worlds explored</div>
+  <div class="stat"><strong id="artifactCount">0</strong>Artifacts collected</div>
+  <div class="stat"><strong id="milestoneCount">0</strong>Milestones</div>
+  <div class="stat"><strong id="visitCount">0</strong>Archive visits</div>
+ </div>
 
-<section class="progress-panel">
-  <h2>🚀 Explorer status</h2>
-  <div class="collection-stats">
-    <div><div class="stat-number" id="points">0</div><span>Explorer points</span></div>
-    <div><div class="stat-number" id="badgeCount">0</div><span>Badges unlocked</span></div>
-    <div><div class="stat-number" id="foundCount">0</div><span>Discoveries found</span></div>
-    <div><div class="stat-number" id="questCount">0</div><span>Quests completed</span></div>
-  </div>
-  <h3 id="rank">🌱 Curious Beginner</h3>
-  <div class="progress-track"><div class="progress-fill" id="rankProgress"></div></div>
-  <p id="rankText">Your adventure is just beginning.</p>
+ <h2 style="margin:35px 0 10px">Universe progress</h2>
+ <p style="color:#aebbd1">Explore the six dimensions to complete your archive.</p>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <p id="progressText">0 of 6 dimensions explored</p>
+
+ <div class="archive-actions">
+  <button id="resetArchive">Reset archive</button>
+  <button id="exportArchive">Export my archive</button>
+ </div>
+ <p id="archiveMessage"></p>
 </section>
 
-<section>
-  <div class="section-heading">
-    <h2>🎯 Today's quests</h2>
-    <p>Complete these little missions to earn explorer points.</p>
-  </div>
-  <div class="quest-grid" id="questGrid"></div>
-  <p id="questMessage"></p>
-  <p class="collection-note">Quests refresh daily. Progress is saved in this browser.</p>
+<section class="archive-section">
+ <div class="kicker">Dimension registry</div>
+ <h2 style="margin:12px 0 25px">Six worlds. One universe.</h2>
+ <div class="archive-grid" id="worldGrid">
+
+  <article class="archive-card" data-world="playground">
+   <div class="kicker">Dimension 01</div><div class="symbol">🎮</div>
+   <h3>The Playground</h3><p>Experiments, unusual interactions and impossible ideas.</p>
+   <a href="playground.html">Enter dimension ↗</a><br>
+   <button class="exploreButton">Mark explored</button>
+  </article>
+
+  <article class="archive-card" data-world="mystery">
+   <div class="kicker">Dimension 02</div><div class="symbol">🔮</div>
+   <h3>The Mystery</h3><p>Unsolved cases, strange clues and hidden stories.</p>
+   <a href="mystery.html">Enter dimension ↗</a><br>
+   <button class="exploreButton">Mark explored</button>
+  </article>
+
+  <article class="archive-card" data-world="creative">
+   <div class="kicker">Dimension 03</div><div class="symbol">🎨</div>
+   <h3>The Creative Zone</h3><p>Art, imagination and tools for building new worlds.</p>
+   <a href="creative.html">Enter dimension ↗</a><br>
+   <button class="exploreButton">Mark explored</button>
+  </article>
+
+  <article class="archive-card" data-world="discovery">
+   <div class="kicker">Dimension 04</div><div class="symbol">🪐</div>
+   <h3>Discovery Lab</h3><p>Cosmic simulations and strange natural phenomena.</p>
+   <a href="discovery.html">Enter dimension ↗</a><br>
+   <button class="exploreButton">Mark explored</button>
+  </article>
+
+  <article class="archive-card" data-world="collections">
+   <div class="kicker">Dimension 05</div><div class="symbol">📚</div>
+   <h3>Universe Archive</h3><p>Collect your records and track your discoveries.</p>
+   <a href="collections.html">Enter dimension ↗</a><br>
+   <button class="exploreButton">Mark explored</button>
+  </article>
+
+  <article class="archive-card" data-world="hidden">
+   <div class="kicker">Dimension 06</div><div class="symbol">🌌</div>
+   <h3>The Hidden Universe</h3><p>Secret pathways and discoveries beyond the map.</p>
+   <a href="hidden.html">Enter dimension ↗</a><br>
+   <button class="exploreButton">Mark explored</button>
+  </article>
+ </div>
 </section>
 
-<section>
-  <div class="section-heading">
-    <h2>🏆 Achievement gallery</h2>
-    <p>Unlock badges as your collection grows.</p>
-  </div>
-  <div class="badge-grid" id="badgeGrid"></div>
+<section class="archive-section">
+ <div class="kicker">Artifact collection</div>
+ <h2 style="margin:12px 0">Objects from the unknown</h2>
+ <p style="color:#aebbd1;margin-bottom:25px">Explore dimensions to unlock these fictional collectible records.</p>
+ <div class="artifact-grid">
+  <article class="artifact" data-artifact="star">
+   <div class="symbol">🌟</div><h3>First Light</h3><p>The beginning of every journey.</p>
+  </article>
+  <article class="artifact" data-artifact="key">
+   <div class="symbol">🗝️</div><h3>Unknown Key</h3><p>A symbol of unexplored possibilities.</p>
+  </article>
+  <article class="artifact" data-artifact="crystal">
+   <div class="symbol">💎</div><h3>Memory Crystal</h3><p>A record of a world discovered.</p>
+  </article>
+  <article class="artifact" data-artifact="moon">
+   <div class="symbol">🌙</div><h3>Moon Fragment</h3><p>A fragment from a distant dimension.</p>
+  </article>
+  <article class="artifact" data-artifact="portal">
+   <div class="symbol">🌀</div><h3>Portal Core</h3><p>A trace of a journey between worlds.</p>
+  </article>
+  <article class="artifact" data-artifact="void">
+   <div class="symbol">🌌</div><h3>Void Signature</h3><p>A mark left by the unknown.</p>
+  </article>
+ </div>
 </section>
 
-<section>
-  <div class="section-heading">
-    <h2>🪐 Discovery collection</h2>
-    <p>Tap an item to mark it as discovered. Explore the other worlds to find more.</p>
-  </div>
-  <div class="collect-grid" id="collectGrid"></div>
+<section class="bottom">
+ <div class="kicker">Archive terminal</div>
+ <h2>The universe is still <span class="gradient-text">expanding.</span></h2>
+ <p>Some discoveries are still waiting to be made.</p>
+ <a href="hidden.html" class="btn">Find what is hidden ↗</a>
 </section>
-
-<section class="progress-panel" style="margin-top:50px;text-align:center">
-  <div style="font-size:2.5rem">✨</div>
-  <h2>Your universe is growing.</h2>
-  <p style="color:#aaa;margin:12px">There are always more things to discover. Your next adventure is waiting.</p>
-  <a class="reward-button" href="index.html" style="display:inline-block;text-decoration:none">Explore MindScope →</a>
-</section>
-
-<div class="collection-nav">
-  <a href="index.html">← Home</a>
-  <a href="playground.html">Playground</a>
-  <a href="mystery.html">Mystery</a>
-  <a href="creative.html">Creative Zone</a>
-  <a href="discovery.html">Discovery Lab</a>
-  <a href="hidden.html">Hidden Universe</a>
-</div>
-
-</div>
 </main>
 
-<footer>
-  <p>MindScope · A universe for curious minds.</p>
-</footer>
+<footer><p>MindScope · Every discovery leaves a trace.</p></footer>
 
 <script>
-const KEY = "mindscope_collection_v1";
+const STORAGE_KEY="mindscope_archive_v1";
+const defaults={
+ worlds:[],
+ artifacts:[],
+ milestones:0,
+ visits:0
+};
 
-function loadData(){
-  try {
-    return JSON.parse(localStorage.getItem(KEY)) || {};
-  } catch {
-    return {};
+function loadArchive(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  return {...defaults,...saved};
+ }catch(e){return {...defaults};}
+}
+let archive=loadArchive();
+archive.visits++;
+saveArchive();
+
+function saveArchive(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(archive));
+}
+function unlock(id){
+ if(!archive.artifacts.includes(id))archive.artifacts.push(id);
+}
+function renderArchive(){
+ document.getElementById("worldCount").textContent=archive.worlds.length;
+ document.getElementById("artifactCount").textContent=archive.artifacts.length;
+ document.getElementById("milestoneCount").textContent=archive.milestones;
+ document.getElementById("visitCount").textContent=archive.visits;
+
+ const progress=archive.worlds.length/6*100;
+ document.getElementById("progressFill").style.width=progress+"%";
+ document.getElementById("progressText").textContent=
+ archive.worlds.length+" of 6 dimensions explored";
+
+ document.querySelectorAll("[data-world]").forEach(card=>{
+  const done=archive.worlds.includes(card.dataset.world);
+  card.querySelector("button").textContent=done?"✓ Explored":"Mark explored";
+  card.querySelector("button").style.background=done?"#245a62":"";
+ });
+ document.querySelectorAll("[data-artifact]").forEach(card=>{
+  const unlocked=archive.artifacts.includes(card.dataset.artifact);
+  card.classList.toggle("locked",!unlocked);
+  card.querySelector("h3").textContent=unlocked?
+   card.querySelector("h3").textContent.replace(" 🔒",""):
+   card.querySelector("h3").textContent.replace(" 🔒","")+" 🔒";
+ });
+}
+document.querySelectorAll(".exploreButton").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const id=button.closest("[data-world]").dataset.world;
+  if(archive.worlds.includes(id)){
+   document.getElementById("archiveMessage").textContent="This dimension is already in your records.";
+   return;
   }
-}
-
-let data = loadData();
-data.points = Number(data.points) || 0;
-data.quests = data.quests || {};
-data.found = data.found || [];
-
-function saveData(){
-  localStorage.setItem(KEY,JSON.stringify(data));
-}
-
-const today = new Date().toLocaleDateString("en-CA");
-if(data.questDate !== today){
-  data.questDate = today;
-  data.quests = {};
-  saveData();
-}
-
-const quests = [
-  {id:"visit",icon:"🧭",name:"World explorer",description:"Visit another world in MindScope.",points:20},
-  {id:"discover",icon:"🔍",name:"Curiosity spark",description:"Discover one item in your collection.",points:15},
-  {id:"play",icon:"🎮",name:"Play time",description:"Try a mini-game or experiment.",points:20}
-];
-
-const items = [
-  {id:"portal",icon:"🌀",name:"The first portal",description:"A doorway into the unknown."},
-  {id:"star",icon:"⭐",name:"Fallen star",description:"A little piece of the cosmic sky."},
-  {id:"crystal",icon:"💎",name:"Memory crystal",description:"A fragment of a forgotten world."},
-  {id:"key",icon:"🗝️",name:"Mystery key",description:"Some doors are waiting to be opened."},
-  {id:"planet",icon:"🪐",name:"Tiny planet",description:"A world waiting to be explored."},
-  {id:"spark",icon:"✨",name:"Creative spark",description:"An idea that became something."}
-];
-
-const badges = [
-  {id:"first",icon:"🌱",name:"First Steps",description:"Earn your first 10 points.",check:()=>data.points>=10},
-  {id:"curious",icon:"🔎",name:"Curiosity Seeker",description:"Find 2 collection items.",check:()=>data.found.length>=2},
-  {id:"collector",icon:"💎",name:"Collector",description:"Find 5 collection items.",check:()=>data.found.length>=5},
-  {id:"quester",icon:"🎯",name:"Quest Starter",description:"Complete 3 daily quests.",check:()=>Number(data.totalQuests)>=3},
-  {id:"explorer",icon:"🚀",name:"Universe Explorer",description:"Earn 100 explorer points.",check:()=>data.points>=100},
-  {id:"legend",icon:"👑",name:"MindScope Legend",description:"Earn 250 explorer points.",check:()=>data.points>=250}
-];
-
-function renderQuests(){
-  const grid=document.getElementById("questGrid");
-  grid.innerHTML="";
-  quests.forEach(q=>{
-    const done=!!data.quests[q.id];
-    const card=document.createElement("article");
-    card.className="quest-panel";
-    card.innerHTML=`
-      <div class="badge-icon">${q.icon}</div>
-      <h3>${q.name}</h3>
-      <p>${q.description}</p>
-      <p>⭐ ${q.points} points</p>
-      <button ${done?"disabled":""} data-quest="${q.id}">
-        ${done?"Completed ✓":"Complete quest"}
-      </button>`;
-    grid.appendChild(card);
-  });
-  grid.querySelectorAll("[data-quest]").forEach(button=>{
-    button.addEventListener("click",()=>completeQuest(button.dataset.quest));
-  });
-}
-
-function completeQuest(id){
-  const q=quests.find(item=>item.id===id);
-  if(!q || data.quests[id]) return;
-  data.quests[id]=true;
-  data.points+=q.points;
-  data.totalQuests=(Number(data.totalQuests)||0)+1;
-  saveData();
-  document.getElementById("questMessage").textContent="Quest completed! Points added to your collection ✨";
-  update();
-}
-
-function renderItems(){
-  const grid=document.getElementById("collectGrid");
-  grid.innerHTML="";
-  items.forEach(item=>{
-    const found=data.found.includes(item.id);
-    const card=document.createElement("article");
-    card.className="collect-card"+(found?" found":"");
-    card.innerHTML=`
-      <div class="collect-icon">${item.icon}</div>
-      <h3>${item.name}</h3>
-      <p>${item.description}</p>
-      <p>${found?"✓ Discovered":"Tap to discover · +10 points"}</p>`;
-    card.addEventListener("click",()=>{
-      if(data.found.includes(item.id)) return;
-      data.found.push(item.id);
-      data.points+=10;
-      saveData();
-      update();
-    });
-    grid.appendChild(card);
-  });
-}
-
-function renderBadges(){
-  const grid=document.getElementById("badgeGrid");
-  grid.innerHTML="";
-  badges.forEach(b=>{
-    const unlocked=b.check();
-    const card=document.createElement("article");
-    card.className="badge-card "+(unlocked?"unlocked":"locked");
-    card.innerHTML=`
-      <div class="badge-icon">${b.icon}</div>
-      <h3>${b.name}</h3>
-      <p>${b.description}</p>
-      <p>${unlocked?"✓ Unlocked":"🔒 Locked"}</p>`;
-    grid.appendChild(card);
-  });
-}
-
-function update(){
-  const unlocked=badges.filter(b=>b.check()).length;
-  document.getElementById("points").textContent=data.points;
-  document.getElementById("badgeCount").textContent=unlocked;
-  document.getElementById("foundCount").textContent=data.found.length;
-  document.getElementById("questCount").textContent=Number(data.totalQuests)||0;
-
-  let rank="🌱 Curious Beginner",next=50,previous=0;
-  if(data.points>=250){rank="👑 MindScope Legend";previous=250;next=250;}
-  else if(data.points>=150){rank="🌌 Cosmic Explorer";previous=150;next=250;}
-  else if(data.points>=50){rank="🚀 Space Adventurer";previous=50;next=150;}
-
-  document.getElementById("rank").textContent=rank;
-  const progress=next===previous?100:Math.min(100,((data.points-previous)/(next-previous))*100);
-  document.getElementById("rankProgress").style.width=progress+"%";
-  document.getElementById("rankText").textContent=
-    data.points>=250?"You've reached the highest current explorer rank!":
-    `${Math.max(0,next-data.points)} points until your next rank.`;
-
-  renderQuests();
-  renderBadges();
-  renderItems();
-}
-
-update();
+  archive.worlds.push(id);
+  archive.milestones++;
+  const rewards=["star","key","crystal","moon","portal","void"];
+  unlock(rewards[archive.worlds.length-1]);
+  saveArchive();
+  renderArchive();
+  document.getElementById("archiveMessage").textContent=
+   "Dimension recorded! A new artifact has been unlocked.";
+ });
+});
+document.getElementById("exportArchive").onclick=()=>{
+ const data=JSON.stringify(archive,null,2);
+ const blob=new Blob([data],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;link.download="mindscope-archive.json";
+ link.click();
+ URL.revokeObjectURL(url);
+ document.getElementById("archiveMessage").textContent="Your archive export has been prepared.";
+};
+document.getElementById("resetArchive").onclick=()=>{
+ if(!confirm("Reset all your archive records? This cannot be undone."))return;
+ archive={...defaults,worlds:[],artifacts:[],visits:archive.visits};
+ saveArchive();
+ renderArchive();
+ document.getElementById("archiveMessage").textContent="Archive records reset.";
+};
+renderArchive();
 </script>
-  <script src="script.js"></script>
 </body>
 </html>
