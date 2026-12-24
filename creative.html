@@ -4,348 +4,358 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creative Zone | MindScope</title>
+<title>Creative Dimension | MindScope</title>
 <link rel="stylesheet" href="style.css">
-
 <style>
-*{box-sizing:border-box}
-body{background:#0b0918;color:#f7f1ff}
-.creative{max-width:1150px;margin:auto;padding:25px 22px 80px}
-.topbar{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-a{color:#c4b5fd;text-decoration:none}
-.hero{text-align:center;padding:65px 10px}
-.eyebrow{letter-spacing:4px;color:#f0abfc;font-size:12px}
-.hero h1{font-size:clamp(42px,8vw,76px);background:linear-gradient(90deg,#f0abfc,#a78bfa,#67e8f9);background-clip:text;color:transparent;margin:15px 0}
-.hero p,.muted{color:#bdb4d3;line-height:1.8}
-.section{margin:60px 0}
-.section h2{font-size:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.tool{background:linear-gradient(145deg,#1b1531,#100e20);border:1px solid #ffffff20;border-radius:22px;padding:23px}
-.tool h3{margin-top:0}
-.tool p{color:#bdb4d3;line-height:1.7}
-button{background:linear-gradient(100deg,#8b5cf6,#db4bba);border:0;color:white;padding:12px 17px;border-radius:11px;cursor:pointer;margin:6px 4px 6px 0}
-button:hover{filter:brightness(1.2);transform:translateY(-2px)}
-input,textarea,select{width:100%;padding:12px;border:1px solid #665080;border-radius:10px;background:#100e20;color:white;margin:9px 0}
-textarea{min-height:90px;resize:vertical}
-.result{background:#ffffff09;border:1px solid #ffffff18;padding:15px;border-radius:12px;margin-top:13px;min-height:48px;line-height:1.7;overflow-wrap:anywhere}
-.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:15px}
-.swatch{height:95px;border-radius:12px;display:flex;align-items:end;justify-content:center;padding:7px;color:white;font-size:11px;text-shadow:0 1px 4px #000;cursor:pointer}
-canvas{width:100%;height:230px;background:#fff;border-radius:12px;touch-action:none;display:block;cursor:crosshair}
-.footer{text-align:center;color:#88819c;padding:35px}
-@media(max-width:600px){.hero{padding:40px 5px}.palette{grid-template-columns:repeat(3,1fr)}}
+body{background:#080711}
+.hero-creative{
+ min-height:65vh;padding:100px 7%;display:grid;place-items:center;text-align:center;
+ background:linear-gradient(180deg,#08071122,#080711),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-creative h1{font-size:clamp(3rem,8vw,6rem);line-height:1.05}
+.hero-creative p{max-width:650px;margin:20px auto;color:#c3bfd8}
+.kicker{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:#b49cff;font-weight:800}
+.studio{padding:65px 7%}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.tool{
+ padding:25px;border:1px solid #ffffff20;border-radius:22px;
+ background:linear-gradient(145deg,#1b1734,#0d1020);overflow:hidden;
+}
+.tool h2{margin:10px 0}
+.tool p{color:#aaa8c1;line-height:1.6}
+.tool-icon{font-size:2.3rem;margin:15px 0}
+.tool button,.tool select,.tool input,.tool textarea{
+ font:inherit;margin:8px 5px 0 0;padding:10px 13px;
+ border-radius:10px;border:1px solid #8874b8;
+ background:#17152b;color:white;max-width:100%;
+}
+.tool button{cursor:pointer;border-radius:25px;background:#49346d}
+.tool button:hover{background:#7150a5}
+.tool input[type="color"]{width:55px;height:42px;padding:3px}
+.output{
+ margin-top:18px;padding:18px;min-height:80px;
+ border-radius:15px;background:#080a18;border:1px solid #ffffff18;
+ color:#ded9f2;overflow-wrap:anywhere;
+}
+.art-canvas{width:100%;height:260px;display:block;border-radius:15px;background:#111;margin-top:15px}
+.palette{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap}
+.swatch{width:55px;height:65px;border-radius:10px;border:1px solid #ffffff55;cursor:pointer}
+.world-preview{
+ min-height:210px;border-radius:16px;margin-top:15px;
+ display:grid;place-items:center;text-align:center;padding:20px;
+ background:radial-gradient(circle at 50% 30%,#a66bff,#30215e 45%,#090c20 85%);
+ transition:background .4s;
+}
+.big-word{font-size:clamp(1.7rem,5vw,3rem);font-weight:800}
+.bottom{text-align:center;padding:90px 7%;color:#aaa8c1}
+canvas{touch-action:pan-y}
 </style>
 </head>
-
 <body>
-<main class="creative">
 
-<header class="topbar">
-<a href="index.html">← MindScope Universe</a>
-<a href="mystery.html">Mystery Universe →</a>
+<header class="site-header">
+ <a class="logo" href="index.html">MindScope<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="playground.html">Playground</a>
+  <a href="mystery.html">Mystery</a>
+  <a href="hidden.html">Secrets</a>
+ </nav>
 </header>
 
-<section class="hero">
-<p class="eyebrow">WORLD 03 · IMAGINATION UNLEASHED</p>
-<h1>Creative Zone</h1>
-<p>Make something unexpected.<br>Turn random thoughts into little creations.</p>
+<main>
+<section class="hero-creative">
+ <div>
+  <div class="kicker">Dimension 03 · The imagination engine</div>
+  <h1>Make the<br><span class="gradient-text">unimagined.</span></h1>
+  <p>A universe where ideas become colours, patterns become art and imagination has no fixed shape.</p>
+  <a class="btn" href="#studio">Enter the studio ↘</a>
+ </div>
 </section>
 
-<section class="section">
-<h2>🎨 The Creator Studio</h2>
-<p class="muted">Six tools. Endless combinations. Your imagination sets the limits.</p>
+<section class="studio" id="studio">
+ <div class="kicker">Creative laboratory</div>
+ <h2 style="margin:12px 0 35px">Your imagination. <span class="gradient-text">Your universe.</span></h2>
 
-<div class="grid">
+ <div class="tool-grid">
 
-<div class="tool">
-<h3>🌈 Color Universe</h3>
-<p>Generate a fresh five-color palette. Click any color to copy its code.</p>
-<div class="palette" id="palette"></div>
-<button onclick="generatePalette()">Generate palette</button>
-<p class="result" id="paletteResult">Your color collection will appear here.</p>
-</div>
+  <article class="tool">
+   <div class="tool-icon">🌈</div>
+   <div class="kicker">Studio 001</div>
+   <h2>Colour Universe</h2>
+   <p>Build a colour palette and discover combinations for your next creation.</p>
+   <button id="paletteGenerate">Generate palette</button>
+   <div class="palette" id="palette"></div>
+   <div class="output" id="paletteCode">Your palette will appear here.</div>
+   <button id="copyPalette">Copy colour codes</button>
+  </article>
 
-<div class="tool">
-<h3>📖 Story Machine</h3>
-<p>Give your story a character, a place and an unusual object.</p>
-<input id="storyName" placeholder="Character name">
-<input id="storyPlace" placeholder="A mysterious place">
-<input id="storyObject" placeholder="An unusual object">
-<button onclick="makeStory()">Create my story</button>
-<div class="result" id="storyResult">Your story begins here...</div>
-<button onclick="copyResult('storyResult')">Copy story</button>
-</div>
+  <article class="tool">
+   <div class="tool-icon">🪐</div>
+   <div class="kicker">Studio 002</div>
+   <h2>World Architect</h2>
+   <p>Choose the atmosphere of an imaginary world and watch its environment transform.</p>
+   <select id="worldTheme">
+    <option value="cosmic">Cosmic kingdom</option>
+    <option value="ocean">Deep ocean world</option>
+    <option value="forest">Enchanted forest</option>
+    <option value="neon">Neon dimension</option>
+    <option value="ice">Frozen planet</option>
+   </select>
+   <div class="world-preview" id="worldPreview">
+    <div><div class="big-word">Unknown</div><p>Your world begins here.</p></div>
+   </div>
+  </article>
 
-<div class="tool">
-<h3>✨ Username Generator</h3>
-<p>Create a unique-sounding nickname for your creative projects. Avoid using private information.</p>
-<select id="usernameStyle">
-<option value="cosmic">Cosmic</option>
-<option value="mysterious">Mysterious</option>
-<option value="dreamy">Dreamy</option>
-<option value="futuristic">Futuristic</option>
-</select>
-<button onclick="makeUsername()">Generate names</button>
-<div class="result" id="usernameResult">Your new identity awaits...</div>
-</div>
+  <article class="tool">
+   <div class="tool-icon">✨</div>
+   <div class="kicker">Studio 003</div>
+   <h2>Abstract Art Engine</h2>
+   <p>Create a random abstract composition with colours and shapes. Save your artwork as an image.</p>
+   <button id="generateArt">Create artwork</button>
+   <button id="downloadArt">Save artwork</button>
+   <canvas class="art-canvas" id="artCanvas" width="700" height="400"></canvas>
+  </article>
 
-<div class="tool">
-<h3>🪄 Imagination Portal</h3>
-<p>Get a random creative challenge to spark an idea.</p>
-<button onclick="makePrompt()">Give me a challenge</button>
-<div class="result" id="promptResult">Your next idea is waiting...</div>
-</div>
+  <article class="tool">
+   <div class="tool-icon">🔤</div>
+   <div class="kicker">Studio 004</div>
+   <h2>Identity Forge</h2>
+   <p>Invent an unusual name and identity for a fictional dimension.</p>
+   <button id="generateName">Forge an identity</button>
+   <div class="output" id="identityOutput">Your new identity awaits.</div>
+  </article>
 
-<div class="tool">
-<h3>💌 Message Creator</h3>
-<p>Create a little message for a friend, a celebration or yourself.</p>
-<select id="messageMood">
-<option value="encouraging">Encouraging</option>
-<option value="funny">Funny</option>
-<option value="dreamy">Dreamy</option>
-<option value="thankful">Thankful</option>
-</select>
-<input id="messageName" placeholder="Name (optional)">
-<button onclick="makeMessage()">Create message</button>
-<div class="result" id="messageResult">Your message will appear here...</div>
-<button onclick="copyResult('messageResult')">Copy message</button>
-</div>
+  <article class="tool">
+   <div class="tool-icon">📜</div>
+   <div class="kicker">Studio 005</div>
+   <h2>Story Fragment</h2>
+   <p>Generate the beginning of an unusual fictional story. Continue it in your own imagination.</p>
+   <button id="generateStory">Create story fragment</button>
+   <div class="output" id="storyOutput">A story is waiting to begin.</div>
+  </article>
 
-<div class="tool">
-<h3>🪐 Random World Builder</h3>
-<p>Combine random elements to invent an imaginary world.</p>
-<button onclick="buildWorld()">Build a world</button>
-<div class="result" id="worldResult">A new world is waiting to be discovered...</div>
-</div>
+  <article class="tool">
+   <div class="tool-icon">🧬</div>
+   <div class="kicker">Studio 006</div>
+   <h2>Pattern Laboratory</h2>
+   <p>Generate a unique geometric pattern and experiment with its visual structure.</p>
+   <button id="generatePattern">Generate pattern</button>
+   <div class="output" id="patternOutput" style="min-height:190px"></div>
+  </article>
 
-</div>
+  <article class="tool">
+   <div class="tool-icon">🖌️</div>
+   <div class="kicker">Studio 007</div>
+   <h2>Digital Sketchbook</h2>
+   <p>Draw freely on your own digital canvas. Choose a colour and save your creation.</p>
+   <input type="color" id="brushColor" value="#b58aff">
+   <input type="range" id="brushSize" min="1" max="25" value="5">
+   <button id="clearCanvas">Clear canvas</button>
+   <button id="saveSketch">Save sketch</button>
+   <canvas class="art-canvas" id="sketchCanvas" width="700" height="400"></canvas>
+  </article>
+
+  <article class="tool">
+   <div class="tool-icon">💭</div>
+   <div class="kicker">Studio 008</div>
+   <h2>Idea Generator</h2>
+   <p>Get a creative challenge that pushes an idea in an unexpected direction.</p>
+   <button id="generateIdea">Give me an idea</button>
+   <div class="output" id="ideaOutput">Your next creative challenge will appear here.</div>
+  </article>
+
+ </div>
 </section>
 
-<section class="section">
-<h2>🖌️ The Digital Canvas</h2>
-<p class="muted">Draw, doodle and experiment. Your artwork stays in this browser session.</p>
-<div class="tool">
-<label for="brushColor">Choose your color</label>
-<input type="color" id="brushColor" value="#8b5cf6">
-<label for="brushSize">Brush size</label>
-<input type="range" id="brushSize" min="2" max="30" value="6">
-<canvas id="drawingCanvas"></canvas>
-<button onclick="clearCanvas()">Clear canvas</button>
-<button onclick="downloadDrawing()">Save drawing</button>
-</div>
+<section class="bottom">
+ <div class="kicker">The imagination continues</div>
+ <h2>Creation has <span class="gradient-text">no boundaries.</span></h2>
+ <p>Take your imagination into another dimension.</p>
+ <a class="btn" href="discovery.html">Explore Discovery Lab ↗</a>
 </section>
-
-<section class="section">
-<div class="tool" style="text-align:center">
-<h2>🌌 Keep exploring</h2>
-<p>Creativity is just one corner of the MindScope universe.</p>
-<a href="discovery.html"><button>Enter Discovery Lab ↗</button></a>
-<a href="collections.html"><button>Visit Collections ↗</button></a>
-</div>
-</section>
-
-<footer class="footer">
-<p>MINDSCOPE ✦ EXPLORE BEYOND ORDINARY</p>
-<a href="index.html">Return to the Universe</a>
-</footer>
-
 </main>
 
-<script>
-// COLOR PALETTE GENERATOR
-function randomColor(){
- return "#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
-}
+<footer>
+ <p>MindScope · Made for the curious.</p>
+ <a href="privacy.html">Privacy</a>
+</footer>
 
-function generatePalette(){
- const palette=document.getElementById("palette");
- palette.innerHTML="";
- for(let i=0;i<5;i++){
-  const color=randomColor();
+<script>
+// COLOUR UNIVERSE
+let paletteColors=[];
+const randomColor=()=>"#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0");
+
+function makePalette(){
+ paletteColors=Array.from({length:5},randomColor);
+ document.getElementById("palette").innerHTML="";
+ paletteColors.forEach(color=>{
   const swatch=document.createElement("div");
   swatch.className="swatch";
   swatch.style.background=color;
-  swatch.textContent=color;
-  swatch.title="Click to copy "+color;
-  swatch.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(color);
-    document.getElementById("paletteResult").textContent=color+" copied!";
-   }catch(e){
-    document.getElementById("paletteResult").textContent="Color code: "+color;
-   }
-  };
-  palette.appendChild(swatch);
- }
- document.getElementById("paletteResult").textContent="A new palette has arrived!";
+  swatch.title=color;
+  swatch.addEventListener("click",()=>{
+   document.getElementById("paletteCode").textContent=color;
+  });
+  document.getElementById("palette").appendChild(swatch);
+ });
+ document.getElementById("paletteCode").textContent=paletteColors.join("  ");
 }
-
-// STORY MACHINE
-const storyTemplates=[
-"{name} discovered a mysterious {object} in {place}. The moment it opened, an entirely new universe appeared.",
-"Nobody believed {name} when they found the {object} inside {place}. But its secret changed everything.",
-"One quiet evening, {name} entered {place} carrying a strange {object}. What happened next became a legend.",
-"Deep inside {place}, {name} found the {object}. It contained a message from a world nobody had ever seen."
-];
-
-function makeStory(){
- const name=document.getElementById("storyName").value.trim()||"Alex";
- const place=document.getElementById("storyPlace").value.trim()||"a forgotten city";
- const object=document.getElementById("storyObject").value.trim()||"a glowing key";
- const template=storyTemplates[Math.floor(Math.random()*storyTemplates.length)];
- document.getElementById("storyResult").textContent=
- template.replace("{name}",name).replace("{place}",place).replace("{object}",object);
-}
-
-// USERNAME GENERATOR
-const nameParts={
- cosmic:["Nova","Orbit","Lunar","Cosmo","Nebula","Astro"],
- mysterious:["Shadow","Cipher","Phantom","Echo","Enigma","Raven"],
- dreamy:["Velvet","Cloud","Dream","Bloom","Starlight","Moon"],
- futuristic:["Pixel","Neon","Quantum","Cyber","Glitch","Vortex"]
-};
-const endings=["Explorer","Wanderer","Spark","Dreamer","Voyager","Studio"];
-
-function makeUsername(){
- const style=document.getElementById("usernameStyle").value;
- const parts=nameParts[style];
- let names=[];
- for(let i=0;i<5;i++){
-  names.push(parts[Math.floor(Math.random()*parts.length)]+
-  endings[Math.floor(Math.random()*endings.length)]);
- }
- document.getElementById("usernameResult").textContent=names.join("  •  ");
-}
-
-// IMAGINATION PROMPTS
-const prompts=[
-"Design a city where buildings change color with the weather.",
-"Invent a planet where music controls the seasons.",
-"Imagine a library containing books about events that never happened.",
-"Create a creature that communicates entirely through colors.",
-"Design a museum dedicated to objects from the future.",
-"Invent a festival celebrated on a floating island.",
-"Imagine a world where every person has a personal constellation.",
-"Create a machine that turns forgotten memories into paintings.",
-"Design a tiny universe inside an ordinary glass bottle.",
-"Invent a new language made entirely of shapes."
-];
-
-function makePrompt(){
- document.getElementById("promptResult").textContent=
- prompts[Math.floor(Math.random()*prompts.length)];
-}
-
-// MESSAGE CREATOR
-const messages={
- encouraging:[
- "Keep going, {name}. Your next chapter could be your favorite one.",
- "{name}, small steps still take you somewhere wonderful.",
- "Your ideas deserve room to grow, {name}."
- ],
- funny:[
- "{name}, your imagination called. It wants a bigger budget.",
- "Breaking news: {name} has officially run out of ordinary ideas.",
- "{name}, professional overthinker and accidental genius."
- ],
- dreamy:[
- "Somewhere beyond the stars, {name}, a thousand new stories are waiting.",
- "{name}, may your days be filled with unexpected little wonders.",
- "The universe is full of possibilities, {name}."
- ],
- thankful:[
- "Thank you for making ordinary moments brighter, {name}.",
- "A little appreciation note for {name}: you make a difference.",
- "Some people make life feel lighter. Thank you, {name}."
- ]
+document.getElementById("paletteGenerate").onclick=makePalette;
+document.getElementById("copyPalette").onclick=()=>{
+ if(paletteColors.length) navigator.clipboard?.writeText(paletteColors.join(", "));
 };
 
-function makeMessage(){
- const mood=document.getElementById("messageMood").value;
- const name=document.getElementById("messageName").value.trim()||"friend";
- const options=messages[mood];
- const message=options[Math.floor(Math.random()*options.length)];
- document.getElementById("messageResult").textContent=
- message.replaceAll("{name}",name);
-}
+// WORLD ARCHITECT
+const themes={
+ cosmic:["#b16cff","#35216e","#080c29","Cosmic Kingdom"],
+ ocean:["#56d8ef","#07517a","#061a36","The Deep"],
+ forest:["#a4d66b","#275b39","#101d23","The Wild"],
+ neon:["#ff4edb","#6528a7","#080d28","Neon City"],
+ ice:["#d4f4ff","#548fc6","#101c45","Frozen Planet"]
+};
+document.getElementById("worldTheme").onchange=e=>{
+ const [a,b,c,name]=themes[e.target.value];
+ const preview=document.getElementById("worldPreview");
+ preview.style.background=`radial-gradient(circle at 50% 30%,${a},${b} 45%,${c} 85%)`;
+ preview.innerHTML=`<div><div class="big-word">${name}</div><p>A new dimension has been imagined.</p></div>`;
+};
 
-// RANDOM WORLD BUILDER
-const worldPlaces=["floating islands","crystal forests","underwater cities","endless libraries","glowing deserts","cloud kingdoms"];
-const worldRules=["time moves backwards","memories become stars","music creates weather","animals can paint","dreams become visible"];
-const worldFeatures=["a purple ocean","two moons","a golden waterfall","a sky full of glowing doors","a forest of glass trees"];
-
-function buildWorld(){
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- document.getElementById("worldResult").textContent=
- "Welcome to a world of "+pick(worldPlaces)+
- ", where "+pick(worldRules)+
- ". Its greatest wonder is "+pick(worldFeatures)+".";
-}
-
-// COPY TOOL
-async function copyResult(id){
- const text=document.getElementById(id).textContent;
- try{
-  await navigator.clipboard.writeText(text);
-  alert("Copied successfully!");
- }catch(e){
-  alert("Copy isn't available here. You can select the text and copy it.");
+// ABSTRACT ART
+const art=document.getElementById("artCanvas");
+const ctx=art.getContext("2d");
+function drawArt(){
+ ctx.fillStyle="#090b20";ctx.fillRect(0,0,art.width,art.height);
+ const colors=Array.from({length:6},randomColor);
+ for(let i=0;i<55;i++){
+  const x=Math.random()*art.width,y=Math.random()*art.height;
+  const size=10+Math.random()*95;
+  ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+  ctx.globalAlpha=.25+Math.random()*.6;
+  ctx.beginPath();
+  const shape=Math.floor(Math.random()*3);
+  if(shape===0)ctx.arc(x,y,size/2,0,Math.PI*2);
+  else if(shape===1)ctx.rect(x-size/2,y-size/2,size,size);
+  else{
+   ctx.moveTo(x,y-size/2);
+   ctx.lineTo(x+size/2,y+size/2);
+   ctx.lineTo(x-size/2,y+size/2);
+   ctx.closePath();
+  }
+  ctx.fill();
  }
+ ctx.globalAlpha=1;
 }
-
-// DIGITAL CANVAS
-const canvas=document.getElementById("drawingCanvas");
-const ctx=canvas.getContext("2d");
-let drawing=false;
-
-function resizeCanvas(){
- const old=document.createElement("canvas");
- old.width=canvas.width;
- old.height=canvas.height;
- old.getContext("2d").drawImage(canvas,0,0);
- const rect=canvas.getBoundingClientRect();
- const ratio=window.devicePixelRatio||1;
- canvas.width=rect.width*ratio;
- canvas.height=230*ratio;
- ctx.setTransform(ratio,0,0,ratio,0,0);
- ctx.lineCap="round";
- ctx.lineJoin="round";
- if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,230);
-}
-function position(e){
- const rect=canvas.getBoundingClientRect();
- return {x:e.clientX-rect.left,y:e.clientY-rect.top};
-}
-canvas.addEventListener("pointerdown",e=>{
- drawing=true;
- canvas.setPointerCapture(e.pointerId);
- const p=position(e);
- ctx.beginPath();
- ctx.moveTo(p.x,p.y);
-});
-canvas.addEventListener("pointermove",e=>{
- if(!drawing)return;
- const p=position(e);
- ctx.strokeStyle=document.getElementById("brushColor").value;
- ctx.lineWidth=Number(document.getElementById("brushSize").value);
- ctx.lineTo(p.x,p.y);
- ctx.stroke();
-});
-canvas.addEventListener("pointerup",()=>drawing=false);
-canvas.addEventListener("pointercancel",()=>drawing=false);
-
-function clearCanvas(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
-}
-function downloadDrawing(){
+document.getElementById("generateArt").onclick=drawArt;
+document.getElementById("downloadArt").onclick=()=>{
  const link=document.createElement("a");
  link.download="mindscope-art.png";
- link.href=canvas.toDataURL("image/png");
+ link.href=art.toDataURL("image/png");
  link.click();
-}
+};
+drawArt();
 
-resizeCanvas();
-generatePalette();
+// IDENTITY FORGE
+const first=["Aether","Nyx","Astral","Velora","Echo","Obsidian","Luma","Nova","Vesper"];
+const last=["Realm","Horizon","Sanctum","Eclipse","Archive","Nexus","Mirage","Dimension"];
+document.getElementById("generateName").onclick=()=>{
+ const name=first[Math.floor(Math.random()*first.length)]+" "+last[Math.floor(Math.random()*last.length)];
+ document.getElementById("identityOutput").textContent=
+ name+" | A fictional universe waiting to be explored.";
+};
+
+// STORY FRAGMENT
+const openings=[
+ "At the edge of a forgotten universe, a door appeared where no door had existed before.",
+ "Every star disappeared from the sky except one, and it began moving closer.",
+ "The archive contained a memory that belonged to nobody.",
+ "An unfamiliar city appeared on every map, but nobody remembered building it.",
+ "At midnight, every reflection showed the same unfamiliar place."
+];
+const twists=[
+ "Then the oldest clock in the city began counting backwards.",
+ "A message arrived from a version of the world that no longer existed.",
+ "The only clue was a symbol hidden inside a forgotten photograph.",
+ "Someone had already written the ending, but the final page was missing."
+];
+document.getElementById("generateStory").onclick=()=>{
+ document.getElementById("storyOutput").textContent=
+ openings[Math.floor(Math.random()*openings.length)]+" "+
+ twists[Math.floor(Math.random()*twists.length)];
+};
+
+// PATTERN LAB
+document.getElementById("generatePattern").onclick=()=>{
+ const colors=Array.from({length:4},randomColor);
+ let html='<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px">';
+ for(let i=0;i<64;i++){
+  const color=colors[Math.floor(Math.random()*4)];
+  const radius=Math.random()>.5?"50%":"5px";
+  html+=`<div style="aspect-ratio:1;background:${color};border-radius:${radius};opacity:${.45+Math.random()*.55}"></div>`;
+ }
+ html+="</div>";
+ document.getElementById("patternOutput").innerHTML=html;
+};
+
+// DIGITAL SKETCHBOOK
+const sketch=document.getElementById("sketchCanvas");
+const sctx=sketch.getContext("2d");
+sctx.fillStyle="#111";
+sctx.fillRect(0,0,sketch.width,sketch.height);
+let drawing=false;
+function position(event){
+ const rect=sketch.getBoundingClientRect();
+ return {
+  x:(event.clientX-rect.left)*sketch.width/rect.width,
+  y:(event.clientY-rect.top)*sketch.height/rect.height
+ };
+}
+sketch.addEventListener("pointerdown",event=>{
+ drawing=true;
+ sketch.setPointerCapture(event.pointerId);
+ const p=position(event);
+ sctx.beginPath();
+ sctx.moveTo(p.x,p.y);
+});
+sketch.addEventListener("pointermove",event=>{
+ if(!drawing)return;
+ const p=position(event);
+ sctx.strokeStyle=document.getElementById("brushColor").value;
+ sctx.lineWidth=Number(document.getElementById("brushSize").value);
+ sctx.lineCap="round";
+ sctx.lineTo(p.x,p.y);
+ sctx.stroke();
+});
+function stopDrawing(){drawing=false}
+sketch.addEventListener("pointerup",stopDrawing);
+sketch.addEventListener("pointercancel",stopDrawing);
+document.getElementById("clearCanvas").onclick=()=>{
+ sctx.clearRect(0,0,sketch.width,sketch.height);
+ sctx.fillStyle="#111";
+ sctx.fillRect(0,0,sketch.width,sketch.height);
+};
+document.getElementById("saveSketch").onclick=()=>{
+ const link=document.createElement("a");
+ link.download="mindscope-sketch.png";
+ link.href=sketch.toDataURL("image/png");
+ link.click();
+};
+
+// IDEA GENERATOR
+const ideas=[
+ "Design a city that changes its architecture according to the weather.",
+ "Imagine a museum containing objects from futures that never happened.",
+ "Create a planet where colours are the primary language.",
+ "Invent a machine that turns forgotten dreams into landscapes.",
+ "Design a library where every book describes a different universe.",
+ "Imagine a civilisation that measures time using the movement of stars.",
+ "Create an island that appears only during certain seasons.",
+ "Design a world where buildings are grown rather than constructed."
+];
+document.getElementById("generateIdea").onclick=()=>{
+ document.getElementById("ideaOutput").textContent=
+ ideas[Math.floor(Math.random()*ideas.length)];
+};
 </script>
- <script src="script.js"></script>
 </body>
 </html>
