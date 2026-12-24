@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impossible World | MindScope</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b19;color:#f5f5ff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 15% 20%,#075c8c99,transparent 40%),radial-gradient(ellipse at 80% 65%,#6433a899,transparent 42%),radial-gradient(ellipse at 50% 100%,#125c6b77,transparent 45%),#070b19;animation:sky 17s infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:75px 75px;animation:stars 35s linear infinite;opacity:.5}
+@keyframes sky{to{transform:translate(4%,3%) scale(1.12)}}
+@keyframes stars{to{background-position:150px 225px}}
+header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff25}
+a{color:#c4dfff;text-decoration:none}
+main{max-width:900px;margin:auto;padding:55px 6% 90px}
+.tag{color:#8edaff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,8vw,75px);margin:18px 0}
+p{color:#d1d8e9;line-height:1.8}
+.panel{margin-top:28px;padding:25px;border:1px solid #ffffff35;border-radius:18px;background:#101b2dbb;backdrop-filter:blur(12px)}
+h2{font-size:23px;margin-bottom:14px}
+.world{margin:25px 0;padding:25px;border:1px solid #ffffff28;border-radius:15px;background:#ffffff09}
+.world h3{font-size:22px;margin-bottom:10px}
+.choice{display:block;width:100%;text-align:left;padding:17px;margin-top:12px;border-radius:12px;border:1px solid #ffffff35;background:#ffffff0b;color:white;font-size:16px;cursor:pointer;transition:.2s}
+.choice:hover{background:#ffffff20;transform:translateX(4px)}
+.choice:disabled{opacity:.7;cursor:default}
+#feedback{margin-top:16px;min-height:28px;color:#a9e9ff}
+button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:4px}
+#next{display:none}
+.action{padding:13px 23px;margin-top:20px;border:0;border-radius:25px;background:#8bdcff;color:#071321;font-weight:bold;cursor:pointer}
+#complete{display:none}
+@media(max-width:550px){main{padding-top:40px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header><strong>MINDSCOPE</strong><a href="playground.html">← Back to Playground</a></header>
+<main>
+<div class="tag">PLAYGROUND / WORLD 002</div>
+<h1>Impossible World<span style="color:#8bdcff">.</span></h1>
+<p>Welcome to a place where normal rules do not work. Rivers flow into the sky. Islands float without support. Your task is to understand this world's strange rules and find a way forward.</p>
+
+<section class="panel">
+<h2>Your journey</h2>
+<p>There are three locations to explore. At each location, study the clues and choose the answer that makes the most sense.</p>
+<p id="progress" style="margin-top:15px;color:#9ce3ff">Location 1 of 3</p>
+</section>
+
+<section class="panel" id="game">
+<div class="world">
+<div style="font-size:38px;margin-bottom:15px">🌊</div>
+<h3 id="place">The Sky River</h3>
+<p id="story">A river flows upwards from the ground and disappears into a cloud. Every drop of water moves in the same direction. A stone thrown into the river also moves upwards.</p>
+</div>
+<h2 id="question">What is the strongest explanation?</h2>
+<div id="choices"></div>
+<div id="feedback" aria-live="polite">Think about the clues before choosing.</div>
+<button class="action" id="next">Continue journey →</button>
+</section>
+
+<section class="panel" id="complete">
+<h2>World understood ✦</h2>
+<p>You explored all three locations and discovered the rules of this impossible world. The journey is complete!</p>
+<button class="action" onclick="location.href='playground.html'">Return to Playground</button>
+</section>
+</main>
+<script>
+const levels=[
+{
+place:"The Sky River",symbol:"🌊",
+story:"A river flows upwards from the ground and disappears into a cloud. Every drop of water moves in the same direction. A stone thrown into the river also moves upwards.",
+question:"What is the strongest explanation?",
+choices:["The river is moving through a hidden upward force.","The water is secretly falling down.","The stone is made of clouds."],
+correct:0,
+why:"Correct! The stone also moves upwards, so the effect is not limited to water. A force is affecting objects in this area."
+},
+{
+place:"The Floating Island",symbol:"🏝️",
+story:"Three islands float in the sky. A heavy metal ball falls towards the ground on the first island, floats in the air on the second, and moves sideways on the third.",
+question:"What should you investigate first?",
+choices:["The colour of each island.","Whether each island has a different gravity direction.","How many trees grow there."],
+correct:1,
+why:"Exactly! The ball behaves differently in each location. Gravity or another force may work differently on each island."
+},
+{
+place:"The Endless Door",symbol:"🚪",
+story:"You enter a room through a door. You walk straight ahead for ten minutes, turn around, and see the same door in front of you. The room has no visible mirrors.",
+question:"Which test would give you the best clue?",
+choices:["Leave a mark on the floor and check if you return to it.","Close your eyes and keep walking.","Count the lights on the ceiling."],
+correct:0,
+why:"Well reasoned! A floor mark helps you test whether the room repeats, changes direction, or brings you back to the same place."
+}
+];
+let current=0,answered=false;
+const place=document.getElementById("place");
+const story=document.getElementById("story");
+const question=document.getElementById("question");
+const choices=document.getElementById("choices");
+const feedback=document.getElementById("feedback");
+const next=document.getElementById("next");
+function load(){
+ const level=levels[current];
+ place.textContent=level.symbol+" "+level.place;
+ story.textContent=level.story;
+ question.textContent=level.question;
+ document.getElementById("progress").textContent="Location "+(current+1)+" of 3";
+ feedback.textContent="Think about the clues before choosing.";
+ choices.innerHTML="";
+ answered=false;
+ next.style.display="none";
+ level.choices.forEach((choice,i)=>{
+  const button=document.createElement("button");
+  button.className="choice";
+  button.textContent=String.fromCharCode(65+i)+". "+choice;
+  button.addEventListener("click",()=>{
+   if(answered)return;
+   answered=true;
+   [...choices.children].forEach(b=>b.disabled=true);
+   if(i===level.correct){
+    feedback.textContent=level.why;
+    button.style.borderColor="#72e8bd";
+    next.style.display="inline-block";
+   }else{
+    feedback.textContent="Not quite. Read the clues again and try another answer.";
+    button.style.borderColor="#ff8b8b";
+    answered=false;
+    [...choices.children].forEach(b=>b.disabled=false);
+   }
+  });
+  choices.appendChild(button);
+ });
+}
+next.addEventListener("click",()=>{
+ current++;
+ if(current<levels.length)load();
+ else{
+  document.getElementById("game").style.display="none";
+  document.getElementById("complete").style.display="block";
+  document.getElementById("progress").textContent="All 3 locations explored";
+ }
+});
+load();
+</script>
+</body>
+</html>
