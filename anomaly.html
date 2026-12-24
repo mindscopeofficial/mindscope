@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern Anomaly | MindScope</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080a18;color:#f5f2ff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(ellipse at 15% 20%,#294e9b88,transparent 40%),radial-gradient(ellipse at 85% 60%,#7437a999,transparent 42%),radial-gradient(ellipse at 50% 100%,#146c7a66,transparent 45%),#080a18;animation:drift 18s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:70px 70px;animation:stars 35s linear infinite;opacity:.4}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.1)}}
+@keyframes stars{to{background-position:140px 210px}}
+header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #ffffff25}
+a{color:#a9dfff;text-decoration:none}
+main{max-width:850px;margin:auto;padding:55px 6% 90px}
+.tag{color:#9ddcff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(42px,8vw,76px);margin:18px 0}
+p{color:#d2d9e9;line-height:1.8}
+.panel{margin-top:28px;padding:25px;border:1px solid #ffffff30;border-radius:18px;background:#101b2dbb;backdrop-filter:blur(12px)}
+h2{font-size:23px;margin-bottom:14px}
+.progress{height:7px;background:#293c50;border-radius:20px;margin:18px 0}
+#bar{height:100%;width:0;background:#83d7ff;border-radius:20px;transition:.3s}
+#stage{color:#a9dfff;font-size:13px;letter-spacing:2px}
+.puzzle{margin:23px 0;padding:25px;border-radius:15px;background:#080f21;text-align:center;border:1px solid #ffffff18}
+#symbol{font-size:45px;margin-bottom:16px}
+#pattern{font-size:clamp(22px,5vw,35px);letter-spacing:4px;color:#b9e9ff;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.choice{padding:17px;border:1px solid #ffffff35;border-radius:12px;background:#ffffff0b;color:white;font-size:17px;cursor:pointer}
+.choice:hover{background:#ffffff20}
+.choice:disabled{opacity:.7;cursor:default}
+#feedback{margin-top:18px;min-height:45px;color:#a9dfff;line-height:1.6}
+.action{padding:13px 22px;margin-top:15px;border:0;border-radius:25px;background:#83d7ff;color:#071321;font-weight:bold;cursor:pointer}
+#hint{background:#ffffff0b;border:1px solid #ffffff30;color:#d7eaff}
+#finish{display:none}
+input{width:100%;padding:14px;margin-top:15px;border-radius:10px;border:1px solid #ffffff55;background:#080a20;color:white;font-size:17px}
+@media(max-width:550px){main{padding-top:40px}.panel{padding:18px}#choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>MINDSCOPE</strong><a href="playground.html">← Back to Playground</a></header>
+<main>
+<div class="tag">PLAYGROUND / EXPERIENCE 005</div>
+<h1>Pattern Anomaly<span style="color:#83d7ff">.</span></h1>
+<p>Something is hidden inside these patterns. Numbers, symbols and strange sequences are waiting to be understood. Find the rule and reveal the secret.</p>
+
+<section class="panel">
+<h2>Your mission</h2>
+<p>Complete three puzzle stages. Each one reveals a piece of the final secret code.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="stage">STAGE 1 OF 3</p>
+</section>
+
+<section class="panel" id="game">
+<h2 id="title"></h2>
+<p id="instructions"></p>
+<div class="puzzle">
+<div id="symbol"></div>
+<div id="pattern"></div>
+</div>
+<div id="choices"></div>
+<div id="feedback" aria-live="polite">Study the pattern before choosing.</div>
+<button class="action" id="hint">Show a hint</button>
+<button class="action" id="next" style="display:none">Next stage →</button>
+</section>
+
+<section class="panel" id="finish">
+<h2>Pattern decoded ✦</h2>
+<p>You solved every stage. Now put your three recovered pieces together.</p>
+<p style="font-size:25px;letter-spacing:8px;color:#a9dfff;margin:20px 0">3 · 1 · 4</p>
+<p>Enter the three digits in order to open the final archive.</p>
+<input id="finalAnswer" placeholder="Enter the secret code" inputmode="numeric" maxlength="3">
+<button class="action" id="checkFinal">Unlock archive</button>
+<p id="finalFeedback" aria-live="polite" style="margin-top:15px"></p>
+<div id="success" style="display:none;margin-top:20px">
+<h2>ARCHIVE UNLOCKED</h2>
+<p>You found the hidden pattern. The answer was 314. Your observation skills have opened the final archive.</p>
+<button class="action" onclick="location.reload()">Play again</button>
+<button class="action" onclick="location.href='playground.html'">Back to Playground</button>
+</div>
+</section>
+</main>
+
+<script>
+const puzzles=[
+{
+title:"The Growing Gap",
+instructions:"Find the missing number. Look at the difference between each pair.",
+symbol:"⌁",
+pattern:"3 · 7 · 13 · 21 · 31 · ?",
+choices:["39","41","43","45"],
+answer:2,
+hint:"Check the gaps: they increase by 2 each time.",
+explain:"Correct! The gaps are +4, +6, +8, +10, then +12. So 31 + 12 = 43."
+},
+{
+title:"The Symbol Language",
+instructions:"Each symbol has a value. Find the value of the final group.",
+symbol:"◇",
+pattern:"◆ = 2     ● = 4     ▲ = 6\n\n◆ + ● × ▲ = ?",
+choices:["36","26","18","14"],
+answer:1,
+hint:"Remember: multiplication happens before addition.",
+explain:"Correct! First multiply 4 × 6 = 24. Then add 2. The answer is 26."
+},
+{
+title:"The Missing Tile",
+instructions:"The grid follows a simple rule. Which number belongs in the empty space?",
+symbol:"▦",
+pattern:"2   4   8\n3   6   12\n5   10   ?",
+choices:["15","18","20","25"],
+answer:2,
+hint:"Look at each row. What happens to the number as you move right?",
+explain:"Correct! Each number doubles as you move right. So 5, 10, 20 is the correct row."
+}
+];
+
+let current=0;
+let locked=false;
+
+const title=document.getElementById("title");
+const instructions=document.getElementById("instructions");
+const pattern=document.getElementById("pattern");
+const choices=document.getElementById("choices");
+const feedback=document.getElementById("feedback");
+const next=document.getElementById("next");
+
+function load(){
+ const p=puzzles[current];
+ title.textContent=p.title;
+ instructions.textContent=p.instructions;
+ document.getElementById("symbol").textContent=p.symbol;
+ pattern.textContent=p.pattern;
+ document.getElementById("stage").textContent=`STAGE ${current+1} OF 3`;
+ document.getElementById("bar").style.width=(current/3*100)+"%";
+ choices.innerHTML="";
+ feedback.textContent="Study the pattern before choosing.";
+ next.style.display="none";
+ locked=false;
+
+ p.choices.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  b.textContent=String.fromCharCode(65+i)+". "+answer;
+
+  b.addEventListener("click",()=>{
+   if(locked)return;
+
+   if(i===p.answer){
+    locked=true;
+    feedback.textContent=p.explain;
+    b.style.borderColor="#7ce5b9";
+    [...choices.children].forEach(x=>x.disabled=true);
+    next.style.display="inline-block";
+   }else{
+    feedback.textContent="Not quite. Think about the rule and try again.";
+    b.style.borderColor="#ff8585";
+    b.disabled=true;
+   }
+  });
+
+  choices.appendChild(b);
+ });
+}
+
+document.getElementById("hint").addEventListener("click",()=>{
+ feedback.textContent="HINT: "+puzzles[current].hint;
+});
+
+next.addEventListener("click",()=>{
+ current++;
+
+ if(current<puzzles.length){
+  load();
+ }else{
+  document.getElementById("game").style.display="none";
+  document.getElementById("finish").style.display="block";
+  document.getElementById("bar").style.width="100%";
+ }
+});
+
+document.getElementById("checkFinal").addEventListener("click",()=>{
+ const answer=document.getElementById("finalAnswer").value.trim();
+ const msg=document.getElementById("finalFeedback");
+
+ if(answer==="314"){
+  msg.textContent="The code is correct!";
+  document.getElementById("success").style.display="block";
+ }else{
+  msg.textContent="Not yet. Remember the three digits: 3, 1 and 4.";
+ }
+});
+
+load();
+</script>
+</body>
+</html>
