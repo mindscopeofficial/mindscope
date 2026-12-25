@@ -4,395 +4,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d20">
 <title>Playground | MindScope</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --white:#f5f4ff;
-  --muted:#aaa9c8;
-  --cyan:#76f5ff;
-  --pink:#ff85cf;
-  --purple:#a78bfa;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  --ink:#f8f8ff;
+  --muted:#c3c7df;
+  --glass:rgba(15,20,46,.48);
+  --line:rgba(255,255,255,.17);
+  --accent:#b9a3ff;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:#080817;
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#080d20;color:var(--ink);
+  font-family:'DM Sans',sans-serif;overflow-x:hidden;
 }
-button {font:inherit;cursor:pointer}
-.topbar {
-  position:fixed;top:0;left:0;width:100%;z-index:20;
-  padding:17px 5vw;display:flex;justify-content:space-between;
-  align-items:center;background:linear-gradient(#080817dd,transparent);
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+#topbar{
+  position:fixed;z-index:50;top:0;left:0;width:100%;
+  padding:15px 5%;display:flex;align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(180deg,rgba(5,8,25,.8),transparent);
+  backdrop-filter:blur(9px);
 }
-.logo {font:700 19px 'Space Grotesk';letter-spacing:2px}
-.logo span {color:var(--cyan)}
-.topbar a {color:white;text-decoration:none;font-size:13px}
-.progress {
-  position:fixed;top:0;left:0;height:3px;width:0;
-  background:linear-gradient(90deg,var(--cyan),var(--pink));
-  z-index:30;
+.logo{font:700 23px Outfit;letter-spacing:1px}
+.logo span{color:#b9a3ff}
+.top-actions{display:flex;gap:10px;align-items:center}
+.pill{
+  border:1px solid var(--line);background:rgba(255,255,255,.09);
+  border-radius:30px;padding:10px 15px;color:white;
+  transition:.25s;
 }
-.scene {
+.pill:hover,.action:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.progress{height:3px;position:fixed;top:0;left:0;width:0;background:#c7a7ff;z-index:100}
+.world{
   min-height:100vh;position:relative;overflow:hidden;
-  display:flex;align-items:center;padding:110px 9vw;
+  display:flex;align-items:center;padding:115px 8% 80px;
   isolation:isolate;
 }
-.scene:before {
+.world:before{
+  content:"";position:absolute;inset:0;z-index:-3;
+  background:var(--scene);
+}
+.world:after{
   content:"";position:absolute;inset:0;z-index:-2;
-  background:radial-gradient(ellipse at 75% 40%,#39316d 0%,transparent 48%),
-  linear-gradient(135deg,#10142c,#090817 75%);
+  background:linear-gradient(90deg,rgba(6,10,31,.52),rgba(6,10,31,.08)),
+  linear-gradient(0deg,rgba(5,8,25,.5),transparent 60%);
 }
-.scene:after {
-  content:"";position:absolute;inset:0;z-index:-1;opacity:.35;
-  background-image:radial-gradient(white 1px,transparent 1px);
-  background-size:65px 65px;
-  pointer-events:none;
+#realm{
+ --scene:radial-gradient(ellipse at 70% 25%,#b5d7ff 0%,transparent 30%),
+ linear-gradient(160deg,#7cb9e9,#b7d9f0 43%,#f2c5cf 75%,#6f91bd);
 }
-.content {width:min(540px,100%);position:relative;z-index:3}
-.eyebrow {
-  color:var(--cyan);font-size:11px;letter-spacing:4px;
-  text-transform:uppercase;font-weight:700;
+#reality{
+ --scene:radial-gradient(ellipse at 75% 20%,#e9b7ff 0%,transparent 27%),
+ radial-gradient(ellipse at 20% 80%,#347fbb 0%,transparent 45%),
+ linear-gradient(140deg,#172d69,#563f92 50%,#1c214d);
 }
-h1,h2 {font-family:'Space Grotesk';line-height:1.02;margin:20px 0}
-h1 {font-size:clamp(48px,8vw,100px);letter-spacing:-5px}
-h2 {font-size:clamp(40px,6vw,72px);letter-spacing:-3px}
-p {color:var(--muted);line-height:1.8;font-size:15px;max-width:440px}
-.hero {min-height:100svh}
-.hero h1 span {color:var(--cyan)}
-.hero p {font-size:17px}
-.cta {
-  border:1px solid #ffffff55;color:white;background:#ffffff10;
-  padding:14px 23px;border-radius:40px;margin-top:18px;
-  transition:.3s;
+#worlds{
+ --scene:linear-gradient(180deg,#304b79,#477f9c 45%,#173c59 100%);
 }
-.cta:hover {background:var(--cyan);color:#080817;transform:translateY(-3px)}
-.scene-number {
-  position:absolute;right:8vw;top:16vh;
-  font:700 100px 'Space Grotesk';color:#ffffff0c;
+.world-inner{width:min(650px,100%);position:relative;z-index:3}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:4px;font-size:11px;
+  font-weight:700;color:#e1d8ff;margin-bottom:20px;
 }
-.hint {font-size:11px;color:#aaa9c8;letter-spacing:2px;margin-top:25px}
-.visual {
-  position:absolute;right:7%;top:50%;transform:translateY(-50%);
-  width:min(42vw,510px);height:min(42vw,510px);
-  min-width:280px;min-height:280px;
-  border-radius:50%;display:grid;place-items:center;
-  pointer-events:none;
+h1,h2,h3{font-family:Outfit,sans-serif}
+.world h1{font-size:clamp(48px,8vw,96px);line-height:.99;margin:0 0 24px;letter-spacing:-3px}
+.world p{font-size:17px;line-height:1.8;color:#f0f1ff;max-width:550px}
+.world-number{font:500 12px Outfit;letter-spacing:3px;color:#dedbff;margin-bottom:12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.action{
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.13);backdrop-filter:blur(12px);
+  padding:14px 21px;border-radius:30px;transition:.25s;
 }
-.orb-core {
-  width:34%;height:34%;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#76f5ff 22%,#6c55db 60%,#191333);
-  box-shadow:0 0 40px #76f5ff99,0 0 110px #9a68ff77;
-  animation:float 5s ease-in-out infinite;
+.action.primary{background:#f5eaff;color:#262044;border-color:transparent;font-weight:700}
+.action.small{padding:10px 15px;font-size:13px}
+.scroll-note{
+  position:absolute;bottom:30px;left:8%;font-size:11px;
+  letter-spacing:3px;color:#fff9;z-index:4;
 }
-.orbit {
-  position:absolute;width:72%;height:72%;border:1px solid #b7a9ff55;
-  border-radius:50%;transform:rotate(-30deg);
+.scroll-note span{display:inline-block;animation:bob 1.5s infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.stars,.orbs{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.star{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:white;box-shadow:0 0 12px 3px #fff8;
+  animation:twinkle 3s infinite alternate;
 }
-.orbit.two {width:100%;height:42%;transform:rotate(35deg)}
-@keyframes float {50%{transform:translateY(-20px) scale(1.06)}}
-#garden {
-  background:radial-gradient(ellipse at 75% 50%,#203e65 0%,#10132c 42%,#090817 85%);
+@keyframes twinkle{to{opacity:.18;transform:scale(.5)}}
+.orb{
+  position:absolute;width:var(--size);height:var(--size);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,white,var(--orb) 35%,transparent 75%);
+  filter:drop-shadow(0 0 15px var(--orb));opacity:.8;
+  animation:float 7s ease-in-out infinite;
 }
-.garden-orb {
-  position:absolute;width:15px;height:15px;border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,white,#75eaff 45%,#7964ff);
-  box-shadow:0 0 20px #76f5ff,0 0 50px #76f5ff88;
-  animation:rise 7s ease-in-out infinite alternate;
-  pointer-events:none;
+@keyframes float{50%{transform:translate(18px,-25px)}}
+.island-scene{
+  position:absolute;z-index:-1;width:min(580px,65vw);height:380px;
+  right:2%;top:25%;animation:islandfloat 7s ease-in-out infinite;
 }
-@keyframes rise {to{transform:translateY(-100px) scale(1.7)}}
-#garden .visual {pointer-events:auto;cursor:crosshair}
-#garden .visual:before {
-  content:"";position:absolute;width:85%;height:85%;border-radius:50%;
-  border:1px solid #76f5ff33;box-shadow:0 0 100px #448aff22;
+@keyframes islandfloat{50%{transform:translateY(-18px)}}
+.island-scene svg{width:100%;height:100%;overflow:visible}
+.realm-glow{
+  position:absolute;right:12%;top:18%;width:360px;height:360px;
+  border-radius:50%;background:#fff7;filter:blur(85px);z-index:-1;
 }
-#garden .visual:after {
-  content:"";position:absolute;width:55%;height:55%;border-radius:50%;
-  border:1px dashed #76f5ff66;animation:spin 35s linear infinite;
+.reality-art{
+  position:absolute;right:8%;top:20%;width:min(42vw,460px);
+  aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from 20deg,#a6f4ff,#c7a4ff,#ffb9e7,#7de3dd,#a6f4ff);
+  filter:blur(.5px);opacity:.72;animation:spin 30s linear infinite;
+  box-shadow:0 0 100px #9b8aff66;
 }
-@keyframes spin {to{transform:rotate(360deg)}}
-#garden .orb-core {position:relative;z-index:2}
-#reality {
-  background:radial-gradient(ellipse at 75% 50%,#63306d 0%,#1a1235 45%,#090817 90%);
+.reality-art:before,.reality-art:after{
+  content:"";position:absolute;border:1px solid #fff9;
+  border-radius:50%;inset:13%;transform:rotateX(65deg) rotate(25deg);
 }
-.mixer {
-  position:absolute;right:9%;top:50%;transform:translateY(-50%);
-  width:min(40vw,470px);padding:35px;border-radius:28px;
-  background:#ffffff0b;border:1px solid #ffffff25;
-  backdrop-filter:blur(16px);z-index:3;
+.reality-art:after{inset:25%;transform:rotateY(65deg) rotate(-35deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.control-panel{
+  margin-top:35px;max-width:520px;padding:22px;
+  border:1px solid var(--line);border-radius:22px;
+  background:rgba(12,17,47,.38);backdrop-filter:blur(16px);
 }
-.mixer h3 {font:600 20px 'Space Grotesk'}
-.control {margin:25px 0}
-.control label {display:flex;justify-content:space-between;font-size:12px;color:#ddd}
-input[type=range] {width:100%;accent-color:var(--cyan);margin-top:15px}
-#portal {
-  background:radial-gradient(ellipse at 75% 50%,#174c55 0%,#102436 43%,#080817 90%);
+.control-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px 0}
+.control-row label{font-size:13px;color:#e5e5fa}
+input[type=range]{width:58%;accent-color:#d5bdff}
+.destinations{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;margin-top:30px;max-width:580px;
 }
-.portal-ring {
-  position:absolute;right:12%;top:50%;transform:translateY(-50%);
-  width:min(36vw,430px);aspect-ratio:1;border-radius:50%;
-  border:5px solid #76f5ff;
-  box-shadow:0 0 20px #76f5ff,0 0 80px #76f5ff88,inset 0 0 60px #76f5ff66;
-  display:grid;place-items:center;cursor:pointer;z-index:3;
-  transition:.5s;
+.destination{
+  min-height:125px;padding:18px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.12);
+  text-align:left;backdrop-filter:blur(10px);transition:.25s;
 }
-.portal-ring:before,.portal-ring:after {
-  content:"";position:absolute;inset:12%;border:2px solid #ff85cf;
-  border-radius:50%;filter:drop-shadow(0 0 10px #ff85cf);
-  animation:spin 15s linear infinite;
+.destination:hover,.destination.active{
+  transform:translateY(-4px);background:rgba(255,255,255,.24);
+  border-color:#fff9;
 }
-.portal-ring:after {inset:24%;border-color:#a78bfa;animation-direction:reverse}
-.portal-ring:hover {transform:translateY(-50%) scale(1.07)}
-.portal-center {font:700 18px 'Space Grotesk';text-shadow:0 0 15px white}
-#echo {
-  background:radial-gradient(ellipse at 75% 50%,#45306c 0%,#201433 45%,#080817 90%);
+.destination b{display:block;font:600 18px Outfit;margin-bottom:8px}
+.destination span{font-size:12px;color:#e5e9ff}
+#ocean{
+ --scene:linear-gradient(180deg,#243f71 0%,#4386a2 48%,#153f59 100%);
 }
-#echoCanvas {
-  position:absolute;right:5%;top:50%;transform:translateY(-50%);
-  width:min(45vw,540px);height:min(45vw,540px);
-  border:1px solid #ffffff22;border-radius:50%;
-  background:#ffffff05;touch-action:none;z-index:3;
-  cursor:crosshair;
+#ocean.forest{
+ --scene:linear-gradient(180deg,#172c43,#32644f 60%,#142f30);
 }
-.footer {
-  min-height:35vh;padding:65px 8vw;text-align:center;
-  background:#060611;border-top:1px solid #ffffff12;
+#ocean.aurora{
+ --scene:radial-gradient(ellipse at 65% 20%,#8be9d566,transparent 40%),
+ linear-gradient(180deg,#152b56,#43517e 55%,#192d47);
 }
-.footer h2 {font-size:35px;letter-spacing:-1px}
-.footer a {color:var(--cyan);text-decoration:none}
-.reveal {opacity:0;transform:translateY(45px);transition:1s}
-.reveal.show {opacity:1;transform:translateY(0)}
-@media(max-width:760px) {
-  .scene {padding:115px 8vw 70px;min-height:100svh;align-items:flex-start}
-  .content {width:100%}
-  h1 {font-size:56px;letter-spacing:-3px}
-  h2 {font-size:45px}
-  .visual,.mixer,.portal-ring,#echoCanvas {
-    position:relative;right:auto;top:auto;transform:none;
-    width:78vw;height:78vw;min-width:0;min-height:0;
-    margin:35px auto 0;
-  }
-  .scene {display:flex;flex-direction:column}
-  .mixer {width:100%;height:auto;transform:none}
-  .portal-ring {width:70vw;height:70vw}
-  #echoCanvas {width:78vw;height:78vw;transform:none}
-  .scene-number {font-size:55px;top:90px}
-  .hero {justify-content:center}
+#ocean.shore{
+ --scene:linear-gradient(180deg,#22284d,#735a82 50%,#293a57);
+}
+.destination-view{
+  position:absolute;inset:0;z-index:-1;overflow:hidden;
+}
+.wave{
+  position:absolute;width:160%;height:180px;left:-30%;bottom:-55px;
+  border-radius:48%;background:#8ed7e4;
+  opacity:.15;animation:wave 9s linear infinite;
+}
+.wave:nth-child(2){bottom:-90px;opacity:.13;animation-duration:13s}
+.wave:nth-child(3){bottom:-120px;opacity:.12;animation-duration:17s}
+@keyframes wave{to{transform:rotate(360deg)}}
+.scene-hint{font-size:12px!important;color:#ffffffa8!important}
+#sceneToast{
+  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+  background:#151a36;color:white;border:1px solid var(--line);
+  padding:12px 20px;border-radius:30px;opacity:0;
+  pointer-events:none;transition:.3s;z-index:90;
+}
+#sceneToast.show{opacity:1}
+footer{
+  padding:55px 8%;text-align:center;background:#080d20;
+  color:#9da4c7;font-size:13px;
+}
+footer b{color:#fff;font:600 20px Outfit}
+@media(max-width:700px){
+ #topbar{padding:13px 5%}
+ .logo{font-size:19px}
+ .world{padding:110px 7% 90px;min-height:100svh}
+ .world h1{font-size:55px}
+ .world p{font-size:15px}
+ .island-scene{width:95vw;right:-20%;top:18%;opacity:.72}
+ .reality-art{width:70vw;right:-20%;top:15%;opacity:.45}
+ .destinations{grid-template-columns:1fr 1fr}
+ .destination{min-height:115px;padding:13px}
+ .destination b{font-size:15px}
+ .scroll-note{left:7%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header class="topbar">
-  <div class="logo">MIND<span>SCOPE</span></div>
-  <a href="universes.html">← Exit Playground</a>
+
+<header id="topbar">
+ <a class="logo" href="universes.html">MIND<span>SCOPE</span></a>
+ <div class="top-actions">
+  <button class="pill" id="soundBtn" aria-pressed="false">♫ Sound off</button>
+  <a class="pill" href="universes.html">← Worlds</a>
+ </div>
 </header>
 
-<section class="scene hero">
-  <div class="content reveal">
-    <div class="eyebrow">A world beyond ordinary</div>
-    <h1>Enter the<br><span>Playground.</span></h1>
-    <p>Forget the rules. Touch the strange. Change the impossible. This world is waiting for you to experiment.</p>
-    <button class="cta" onclick="document.getElementById('garden').scrollIntoView({behavior:'smooth'})">Explore the world ↓</button>
-    <div class="hint">FOUR EXPERIENCES · ONE UNIVERSE</div>
+<main>
+<section class="world" id="realm">
+ <div class="stars" id="stars1"></div>
+ <div class="orbs" id="orbs1"></div>
+ <div class="realm-glow"></div>
+ <div class="island-scene">
+  <svg viewBox="0 0 600 390" role="img" aria-label="A floating island with trees and a waterfall">
+   <defs>
+    <linearGradient id="land" x2="0" y2="1"><stop stop-color="#77c78f"/><stop offset="1" stop-color="#315b70"/></linearGradient>
+    <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#8496b8"/><stop offset="1" stop-color="#35416b"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#d9faff"/><stop offset="1" stop-color="#70d9ed" stop-opacity=".1"/></linearGradient>
+   </defs>
+   <ellipse cx="300" cy="332" rx="200" ry="20" fill="#fff" opacity=".2"/>
+   <path d="M90 180 Q300 85 510 180 L400 300 Q300 360 200 300Z" fill="url(#rock)"/>
+   <path d="M90 180 Q300 85 510 180 Q390 238 210 225Z" fill="url(#land)"/>
+   <path d="M375 210 Q365 280 400 360 L420 360 Q390 280 400 215Z" fill="url(#water)" opacity=".9"/>
+   <path d="M390 220 Q405 290 390 350" stroke="#fff" stroke-width="5" opacity=".6" fill="none"/>
+   <g fill="#295d50">
+    <path d="M165 172 Q145 125 170 95 Q195 125 180 172Z"/>
+    <path d="M190 165 Q185 105 220 78 Q238 125 210 170Z"/>
+    <path d="M420 175 Q400 115 430 90 Q455 128 440 175Z"/>
+    <path d="M450 178 Q455 130 480 115 Q495 153 465 180Z"/>
+   </g>
+   <g fill="#b5e8ac">
+    <circle cx="170" cy="110" r="18"/><circle cx="218" cy="95" r="22"/>
+    <circle cx="431" cy="106" r="23"/><circle cx="477" cy="130" r="17"/>
+   </g>
+   <path d="M235 190 Q300 140 365 190" fill="none" stroke="#f6edc6" stroke-width="4" opacity=".8"/>
+   <g fill="#ffe5ad"><circle cx="260" cy="160" r="5"/><circle cx="340" cy="153" r="4"/></g>
+  </svg>
+ </div>
+ <div class="world-inner">
+  <div class="world-number">WORLD 01 / THE SKY KINGDOM</div>
+  <div class="eyebrow">A place above ordinary</div>
+  <h1>Floating<br>Realm.</h1>
+  <p>Somewhere between the clouds and the stars, entire worlds float beyond the reach of gravity. Find hidden islands, discover secret gardens, and shape the sky around you.</p>
+  <div class="actions">
+   <button class="action primary" id="islandBtn">Discover an island ↗</button>
+   <button class="action" id="orbBtn">Change the magic</button>
   </div>
-  <div class="visual">
-    <div class="orbit"></div><div class="orbit two"></div><div class="orb-core"></div>
+  <div class="control-panel">
+   <div class="control-row"><label for="skyLight">Sky brightness</label><input id="skyLight" type="range" min="50" max="150" value="100"></div>
+   <div class="control-row"><label for="skyGlow">Magical glow</label><input id="skyGlow" type="range" min="0" max="100" value="65"></div>
+   <p class="scene-hint" id="islandName">Island discovered: The Cloud Garden</p>
   </div>
+ </div>
+ <div class="scroll-note">SCROLL TO EXPLORE &nbsp; <span>↓</span></div>
 </section>
 
-<section class="scene" id="garden">
-  <span class="scene-number">01</span>
-  <div class="content reveal">
-    <div class="eyebrow">Experience 01 · Living world</div>
-    <h2>Gravity<br>Garden.</h2>
-    <p>A quiet planet full of sleeping energy. Every touch creates a new light. Fill this empty world with your own little stars.</p>
-    <p id="gardenCount">Energy seeds created: 0</p>
-    <div class="hint">TAP OR CLICK INSIDE THE ORB TO PLANT LIGHT</div>
+<section class="world" id="reality">
+ <div class="stars" id="stars2"></div>
+ <div class="orbs" id="orbs2"></div>
+ <div class="reality-art"></div>
+ <div class="world-inner">
+  <div class="world-number">WORLD 02 / THE IMPOSSIBLE</div>
+  <div class="eyebrow">Reality is only one possibility</div>
+  <h1>Beyond<br>Reality.</h1>
+  <p>Step through the familiar. Bend the colours of a dimension, change its energy, and watch an impossible universe respond to your imagination.</p>
+  <div class="control-panel">
+   <div class="control-row"><label for="hue">Dimension colour</label><input id="hue" type="range" min="0" max="360" value="260"></div>
+   <div class="control-row"><label for="energy">Dimension energy</label><input id="energy" type="range" min="20" max="100" value="65"></div>
+   <div class="control-row"><label for="orbit">Orbital movement</label><input id="orbit" type="range" min="5" max="60" value="30"></div>
+   <button class="action primary small" id="dimensionBtn">Open another dimension ↗</button>
+   <p class="scene-hint" id="dimensionName">Current dimension: The Violet Expanse</p>
   </div>
-  <div class="visual" id="gardenArea">
-    <div class="orbit"></div><div class="orb-core"></div>
-  </div>
+ </div>
+ <div class="scroll-note">THE NEXT WORLD AWAITS &nbsp; <span>↓</span></div>
 </section>
 
-<section class="scene" id="reality">
-  <span class="scene-number">02</span>
-  <div class="content reveal">
-    <div class="eyebrow">Experience 02 · Reality experiment</div>
-    <h2>Reality<br>Mixer.</h2>
-    <p>What if you could change the rules of your world? Adjust its energy and watch the atmosphere transform.</p>
-    <div class="hint">MOVE THE CONTROLS AND WATCH THE WORLD</div>
+<section class="world" id="worlds">
+ <div class="destination-view">
+  <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+ </div>
+ <div class="stars" id="stars3"></div>
+ <div class="world-inner">
+  <div class="world-number">WORLD 03 / DESTINATION UNKNOWN</div>
+  <div class="eyebrow">Choose where you want to disappear</div>
+  <h1>Where Worlds<br>Meet.</h1>
+  <p>Every destination has a different atmosphere. Choose a world, watch its scenery change, and let its quiet details unfold.</p>
+  <div class="destinations">
+   <button class="destination active" data-scene="ocean">
+    <b>🌊 Quiet Ocean</b><span>Endless blue and moving tides</span>
+   </button>
+   <button class="destination" data-scene="forest">
+    <b>🌲 Whispering Forest</b><span>Deep green and hidden paths</span>
+   </button>
+   <button class="destination" data-scene="aurora">
+    <b>🌌 Aurora Valley</b><span>Colours dancing in the night</span>
+   </button>
+   <button class="destination" data-scene="shore">
+    <b>🌙 Moonlit Shore</b><span>A peaceful world after sunset</span>
+   </button>
   </div>
-  <div class="mixer">
-    <h3>WORLD CONTROL</h3>
-    <div class="control">
-      <label>Atmosphere <span id="colorValue">50%</span></label>
-      <input id="colorSlider" type="range" min="0" max="100" value="50">
-    </div>
-    <div class="control">
-      <label>Gravity <span id="gravityValue">50%</span></label>
-      <input id="gravitySlider" type="range" min="0" max="100" value="50">
-    </div>
-    <div class="control">
-      <label>Energy <span id="energyValue">50%</span></label>
-      <input id="energySlider" type="range" min="0" max="100" value="50">
-    </div>
-    <p id="worldMessage">Your world is stable. Try changing it.</p>
-    <button class="cta" onclick="resetReality()">Reset world ↺</button>
+  <div class="actions">
+   <button class="action primary" id="exploreBtn">Enter this destination ↗</button>
+   <button class="action" id="randomBtn">Surprise me ✦</button>
   </div>
+  <p class="scene-hint" id="destinationName">Selected: Quiet Ocean</p>
+ </div>
+ <div class="scroll-note">MORE WORLDS ARE COMING &nbsp; ✦</div>
 </section>
+</main>
 
-<section class="scene" id="portal">
-  <span class="scene-number">03</span>
-  <div class="content reveal">
-    <div class="eyebrow">Experience 03 · Hidden dimensions</div>
-    <h2>Portal<br>Drift.</h2>
-    <p>Three signals are hidden inside this portal. Activate them one by one and see what waits beyond the threshold.</p>
-    <p id="portalMessage">The portal is sleeping.</p>
-    <div class="hint">CLICK THE PORTAL TO AWAKEN IT</div>
-  </div>
-  <div class="portal-ring" id="portalRing">
-    <div class="portal-center" id="portalText">TOUCH<br>TO AWAKEN</div>
-  </div>
-</section>
-
-<section class="scene" id="echo">
-  <span class="scene-number">04</span>
-  <div class="content reveal">
-    <div class="eyebrow">Experience 04 · Creative energy</div>
-    <h2>Echo<br>Lab.</h2>
-    <p>Your movement leaves a trace. Draw in the air and turn simple gestures into glowing patterns.</p>
-    <div class="hint">DRAG YOUR FINGER OR MOUSE ON THE CIRCLE</div>
-    <button class="cta" onclick="clearCanvas()">Clear canvas ↺</button>
-  </div>
-  <canvas id="echoCanvas"></canvas>
-</section>
-
-<footer class="footer">
-  <div class="eyebrow">End of this dimension</div>
-  <h2>The world is bigger than this.</h2>
-  <p style="margin:0 auto 25px">There are more universes waiting to be explored.</p>
-  <a href="universes.html">Return to all universes →</a>
+<footer>
+ <b>MindScope</b>
+ <p>A universe made for curiosity.</p>
+ <a href="universes.html">Return to all universes ↑</a>
 </footer>
+<div id="sceneToast" role="status" aria-live="polite"></div>
 
 <script>
-const progress = document.getElementById('progress');
+const $ = id => document.getElementById(id);
+const toast = message => {
+ const el=$('sceneToast');el.textContent=message;el.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove('show'),2300);
+};
+
+let seed=0;
+function makeStars(id,count){
+ const parent=$(id);
+ for(let i=0;i<count;i++){
+  const s=document.createElement('i');s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*4+'s';
+  s.style.opacity=.3+Math.random()*.7;
+  parent.appendChild(s);
+ }
+}
+function makeOrbs(id){
+ const parent=$(id);
+ const colors=['#fff1ae','#a8f3ff','#ffc5f4','#b6b4ff','#c3ffcf'];
+ for(let i=0;i<13;i++){
+  const o=document.createElement('i');o.className='orb';
+  o.style.setProperty('--size',(9+Math.random()*24)+'px');
+  o.style.setProperty('--orb',colors[i%colors.length]);
+  o.style.left=Math.random()*100+'%';
+  o.style.top=Math.random()*100+'%';
+  o.style.animationDelay=Math.random()*7+'s';
+  parent.appendChild(o);
+ }
+}
+makeStars('stars1',55);makeStars('stars2',65);makeStars('stars3',45);
+makeOrbs('orbs1');makeOrbs('orbs2');
+
 window.addEventListener('scroll',()=>{
-  const max=document.documentElement.scrollHeight-innerHeight;
-  progress.style.width=(max>0?scrollY/max*100:0)+'%';
-});
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting)entry.target.classList.add('show');
-  });
-},{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $('progress').style.width=(max>0?scrollY/max*100:0)+'%';
+},{passive:true});
 
-let seeds=0;
-const garden=document.getElementById('gardenArea');
-garden.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button'))return;
-  const rect=garden.getBoundingClientRect();
-  const orb=document.createElement('div');
-  orb.className='garden-orb';
-  const x=e.clientX-rect.left;
-  const y=e.clientY-rect.top;
-  orb.style.left=x+'px';
-  orb.style.top=y+'px';
-  orb.style.animationDelay=(Math.random()*2)+'s';
-  const size=8+Math.random()*18;
-  orb.style.width=size+'px';
-  orb.style.height=size+'px';
-  garden.appendChild(orb);
-  seeds++;
-  document.getElementById('gardenCount').textContent='Energy seeds created: '+seeds;
-});
+// Floating Realm
+const islands=['The Cloud Garden','The Crystal Falls','The Star Meadow','The Forgotten Sky Temple','The Floating Orchard','The Silver Bridge'];
+$('islandBtn').onclick=()=>{
+ seed=(seed+1)%islands.length;
+ $('islandName').textContent='Island discovered: '+islands[seed];
+ toast('A new island has appeared ✨');
+};
+let orbMode=0;
+$('orbBtn').onclick=()=>{
+ orbMode++;
+ const palettes=[
+ ['#fff1ae','#a8f3ff','#ffc5f4','#b6b4ff'],
+ ['#ffadad','#ffdc8a','#c7ffb0','#9df1ff'],
+ ['#d7b7ff','#ffb5dd','#a6c8ff','#b7ffe7']
+ ];
+ document.querySelectorAll('#orbs1 .orb').forEach((o,i)=>o.style.setProperty('--orb',palettes[orbMode%3][i%4]));
+ toast('The magic has changed ✦');
+};
+$('skyLight').oninput=e=>{
+ $('realm').style.filter='brightness('+e.target.value/100+')';
+};
+$('skyGlow').oninput=e=>{
+ $('realm').querySelector('.realm-glow').style.opacity=e.target.value/100;
+};
 
-const reality=document.getElementById('reality');
-const colorSlider=document.getElementById('colorSlider');
-const gravitySlider=document.getElementById('gravitySlider');
-const energySlider=document.getElementById('energySlider');
-function updateReality(){
-  const c=Number(colorSlider.value);
-  const g=Number(gravitySlider.value);
-  const en=Number(energySlider.value);
-  document.getElementById('colorValue').textContent=c+'%';
-  document.getElementById('gravityValue').textContent=g+'%';
-  document.getElementById('energyValue').textContent=en+'%';
-  const hue=190+c*1.3;
-  reality.style.background=`radial-gradient(ellipse at 75% 50%,hsl(${hue} 65% 35%),#11122c 48%,#090817 90%)`;
-  const core=document.querySelector('#garden .orb-core');
-  core.style.animationDuration=(10-g*.08)+'s';
-  document.querySelector('#reality .mixer').style.boxShadow=`0 0 ${en}px hsla(${hue},90%,65%,.35)`;
-  let message='Your world is stable.';
-  if(g<25)message='Gravity is almost gone. Everything feels weightless.';
-  else if(g>75)message='Gravity is pulling everything inward.';
-  if(en<25)message='Energy levels are fading. A quiet world.';
-  else if(en>75)message='Maximum energy! Your world is glowing.';
-  document.getElementById('worldMessage').textContent=message;
-}
-[colorSlider,gravitySlider,energySlider].forEach(el=>el.addEventListener('input',updateReality));
-function resetReality(){
-  colorSlider.value=50;gravitySlider.value=50;energySlider.value=50;updateReality();
-}
-updateReality();
+// Beyond Reality
+$('hue').oninput=e=>{
+ document.querySelector('#reality .reality-art').style.filter='hue-rotate('+e.target.value+'deg)';
+};
+$('energy').oninput=e=>{
+ document.querySelector('#reality .reality-art').style.opacity=e.target.value/100;
+};
+$('orbit').oninput=e=>{
+ document.querySelector('#reality .reality-art').style.animationDuration=(65-e.target.value)+'s';
+};
+const dimensions=['The Violet Expanse','The Liquid Sky','The Emerald Paradox','The Rose Nebula','The Blue Infinity','The Golden Elsewhere'];
+let dimension=0;
+$('dimensionBtn').onclick=()=>{
+ dimension=(dimension+1)%dimensions.length;
+ $('dimensionName').textContent='Current dimension: '+dimensions[dimension];
+ $('hue').value=(dimension*59+260)%360;
+ $('hue').dispatchEvent(new Event('input'));
+ toast('Dimension shifted. Look around ✨');
+};
 
-let portalStage=0;
-const portalMessages=[
-  'The first signal is awake. Something noticed you.',
-  'Second signal connected. The portal is opening.',
-  'All signals connected. You discovered a new dimension.'
-];
-document.getElementById('portalRing').addEventListener('click',()=>{
-  portalStage++;
-  const ring=document.getElementById('portalRing');
-  if(portalStage>3)portalStage=1;
-  document.getElementById('portalMessage').textContent=portalMessages[portalStage-1];
-  document.getElementById('portalText').innerHTML=
-    portalStage===3?'DIMENSION<br>UNLOCKED':'SIGNAL<br>'+portalStage+'/3';
-  ring.style.filter=`hue-rotate(${portalStage*75}deg) brightness(${1+portalStage*.25})`;
-  ring.style.transform=`translateY(-50%) scale(${1+portalStage*.06})`;
+// Destination explorer
+let selected='ocean';
+const destinationNames={
+ ocean:'Quiet Ocean',forest:'Whispering Forest',
+ aurora:'Aurora Valley',shore:'Moonlit Shore'
+};
+function selectScene(scene){
+ selected=scene;
+ $('worlds').className='world '+(scene==='ocean'?'':'') ;
+ if(scene!=='ocean')$('worlds').classList.add(scene);
+ document.querySelectorAll('.destination').forEach(b=>b.classList.toggle('active',b.dataset.scene===scene));
+ $('destinationName').textContent='Selected: '+destinationNames[scene];
+}
+document.querySelectorAll('.destination').forEach(b=>{
+ b.onclick=()=>selectScene(b.dataset.scene);
 });
+$('randomBtn').onclick=()=>{
+ const choices=Object.keys(destinationNames);
+ let next=choices[Math.floor(Math.random()*choices.length)];
+ if(next===selected)next=choices[(choices.indexOf(next)+1)%choices.length];
+ selectScene(next);toast('A new destination is waiting 🌌');
+};
+$('exploreBtn').onclick=()=>{
+ toast('You are exploring '+destinationNames[selected]+' ✨');
+ $('worlds').scrollIntoView({behavior:'smooth'});
+};
 
-const canvas=document.getElementById('echoCanvas');
-const ctx=canvas.getContext('2d');
-let drawing=false,last=null;
-function resizeCanvas(){
-  const rect=canvas.getBoundingClientRect();
-  const ratio=window.devicePixelRatio||1;
-  canvas.width=rect.width*ratio;
-  canvas.height=rect.height*ratio;
-  ctx.setTransform(ratio,0,0,ratio,0,0);
+// Optional sound: generated ambient tones, only after visitor opts in.
+let audio=null, soundOn=false;
+function startSound(){
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext)return;
+ audio=new AudioContext();
+ const master=audio.createGain();master.gain.value=.035;master.connect(audio.destination);
+ const notes=[110,164.81,220];
+ notes.forEach((freq,i)=>{
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+  const filter=audio.createBiquadFilter();
+  osc.type='sine';osc.frequency.value=freq;
+  gain.gain.value=i===0?.45:.2;
+  filter.type='lowpass';filter.frequency.value=450;
+  osc.connect(filter);filter.connect(gain);gain.connect(master);
+  osc.start();
+ });
+ soundOn=true;
+ $('soundBtn').textContent='♫ Sound on';
+ $('soundBtn').setAttribute('aria-pressed','true');
 }
-resizeCanvas();
-window.addEventListener('resize',resizeCanvas);
-function point(e){
-  const r=canvas.getBoundingClientRect();
-  return {x:e.clientX-r.left,y:e.clientY-r.top};
+function stopSound(){
+ if(audio){audio.close();audio=null}
+ soundOn=false;
+ $('soundBtn').textContent='♫ Sound off';
+ $('soundBtn').setAttribute('aria-pressed','false');
 }
-canvas.addEventListener('pointerdown',e=>{
-  drawing=true;last=point(e);canvas.setPointerCapture(e.pointerId);
+$('soundBtn').onclick=()=>{
+ if(soundOn)stopSound();
+ else startSound();
+};
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&soundOn)stopSound();
 });
-canvas.addEventListener('pointermove',e=>{
-  if(!drawing)return;
-  const p=point(e);
-  ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);
-  ctx.strokeStyle=`hsl(${(Date.now()/12)%360},100%,72%)`;
-  ctx.lineWidth=3;ctx.shadowBlur=18;ctx.shadowColor=ctx.strokeStyle;
-  ctx.lineCap='round';ctx.stroke();
-  ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);
-  ctx.fillStyle='#ffffff';ctx.fill();
-  last=p;
-});
-function stopDrawing(){drawing=false;last=null}
-canvas.addEventListener('pointerup',stopDrawing);
-canvas.addEventListener('pointercancel',stopDrawing);
-function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height)}
 </script>
 </body>
 </html>
