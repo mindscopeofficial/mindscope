@@ -1,466 +1,758 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101d38">
-<title>MindScope | The Playground</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindScope — Combined 12-World Universe &amp; Sections</title>
+  <style>
+    :root {
+      --bg-base: #060911;
+      --bg-panel: #0d1424;
+      --bg-card: #131d33;
+      --text-main: #f4f7fb;
+      --text-muted: #b7c4d8;
+      --accent: #7dd3fc;
+      --border: rgba(244, 247, 251, 0.18);
+      --focus: #38bdf8;
+    }
 
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#101d38;color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid white;outline-offset:4px}
-#worldCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,17,37,.85),rgba(7,17,37,.43) 48%,transparent 90%),linear-gradient(0deg,rgba(7,17,37,.8),transparent 45%)}
-nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:23px 5%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#09162eaa,transparent)}
-.logo{font:700 21px 'Space Grotesk';letter-spacing:2px}
-.logo span{color:#8ef4e6}
-.nav-links{display:flex;gap:24px;align-items:center}
-.nav-links a{color:#fff;text-decoration:none;font-size:13px}
-.nav-links a:hover{color:#9bfff0}
-.glass-button{color:white;background:#ffffff18;border:1px solid #ffffff55;padding:10px 16px;border-radius:30px;backdrop-filter:blur(10px)}
-main{position:relative;z-index:2}
-.hero{min-height:100svh;display:flex;align-items:center;padding:130px 8% 100px}
-.hero-copy{max-width:600px}
-.eyebrow{color:#9dfff0;font-size:11px;letter-spacing:5px;text-transform:uppercase;font-weight:700}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif}
-h1{font-size:clamp(55px,8vw,105px);line-height:.99;letter-spacing:-5px;margin:22px 0;text-shadow:0 4px 40px #07152b}
-.gradient{background:linear-gradient(100deg,#b2fff0,#b8d8ff,#e5b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy p{color:#e0e9fa;font-size:16px;line-height:1.9;max-width:475px;text-shadow:0 2px 12px #07152b}
-.primary{border:1px solid #b4fff0aa;border-radius:30px;padding:14px 23px;color:#10213a;font-weight:700;background:linear-gradient(110deg,#b6fff0,#b9d9ff);box-shadow:0 8px 30px #66dccc44;transition:.25s}
-.primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #66dccc77}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.scroll-note{margin-top:55px;font-size:11px;letter-spacing:3px;color:#d4e7ff}
-.world-label{position:fixed;right:5%;bottom:30px;z-index:10;text-align:right;color:#fff;text-shadow:0 2px 10px #07152b}
-.world-label strong{display:block;font:600 18px 'Space Grotesk'}
-.world-label span{font-size:10px;letter-spacing:3px;color:#a9fff0}
-.scene-controls{position:relative;z-index:5;min-height:100vh;padding:100px 7%;display:flex;align-items:center;background:linear-gradient(180deg,transparent,#09172be8 18%,#09172b 100%)}
-.control-inner{width:100%;max-width:1150px;margin:auto}
-.section-heading{max-width:650px;margin-bottom:35px}
-.section-heading h2{font-size:clamp(36px,5vw,60px);margin:13px 0}
-.section-heading p{color:#c5d4eb;line-height:1.8}
-.world-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.world-choice{min-height:190px;text-align:left;color:#fff;padding:25px;border:1px solid #ffffff35;border-radius:20px;background:linear-gradient(140deg,#ffffff19,#ffffff07);backdrop-filter:blur(14px);transition:.3s}
-.world-choice:hover,.world-choice.active{transform:translateY(-5px);border-color:#9effed;background:linear-gradient(140deg,#83e8d633,#ffffff0b)}
-.world-choice small{color:#a6fff0;letter-spacing:3px;font-size:10px}
-.world-choice h3{font-size:25px;margin:15px 0 8px}
-.world-choice p{font-size:13px;line-height:1.7;color:#d3dff1}
-.destinations{margin-top:35px;padding:28px;border-radius:20px;border:1px solid #ffffff30;background:#ffffff0b;backdrop-filter:blur(15px)}
-.destination-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
-.destination-heading h3{font-size:24px;margin:0}
-.destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-.destination{border:1px solid #ffffff28;border-radius:14px;background:#ffffff0c;color:#fff;padding:17px;text-align:left;transition:.25s}
-.destination:hover,.destination.active{border-color:#9effed;background:#8df4e61b}
-.destination b{display:block;font-size:14px;margin-bottom:7px}
-.destination span{font-size:11px;color:#c7d7eb;line-height:1.5}
-.preview{position:relative;min-height:450px;margin-top:35px;overflow:hidden;border-radius:25px;border:1px solid #ffffff35;background:linear-gradient(135deg,#ffffff15,#ffffff05)}
-.preview:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09172bdb,transparent 90%)}
-.preview-content{position:relative;z-index:2;padding:55px;max-width:550px}
-.preview-content h3{font-size:38px;margin:14px 0}
-.preview-content p{color:#d5e2f2;line-height:1.8}
-.preview-tag{font-size:10px;letter-spacing:4px;color:#9effed}
-footer{position:relative;z-index:2;text-align:center;padding:35px;color:#aabbd5;font-size:12px;background:#09172b}
-footer a{color:#9effed;text-decoration:none}
-@media(max-width:700px){
- nav{padding:18px 5%}
- .nav-links{gap:10px}
- .nav-links a{font-size:11px}
- .hero{padding:130px 7% 100px}
- h1{letter-spacing:-2px}
- .world-picker{grid-template-columns:1fr}
- .world-choice{min-height:145px}
- .destination-grid{grid-template-columns:repeat(2,1fr)}
- .destinations{padding:20px}
- .preview-content{padding:30px}
- .world-label{bottom:15px;right:5%}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
-</style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Entrance */
+    #entrance {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 50% 42%, #1b2f56 0%, var(--bg-base) 74%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #entrance.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entrance-box {
+      max-width: 36rem;
+      width: 100%;
+      text-align: center;
+      background: rgba(13, 20, 36, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .orb-stage {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #7dd3fc 45%, #2563eb 88%, #0f172a 100%);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.55);
+      animation: orbFloat 4s ease-in-out infinite;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+      #entrance { transition: none; }
+    }
+
+    /* Header */
+    header.hud {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(6, 9, 17, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font: inherit;
+    }
+
+    button.primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button[aria-pressed="true"],
+    button[aria-selected="true"] {
+      background: #1d4ed8;
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .nav-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    canvas#stageCanvas {
+      display: block;
+      width: 100%;
+      height: 380px;
+      background: #080e1b;
+    }
+
+    .caption {
+      padding: 1rem 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .caption h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.2rem;
+    }
+
+    .caption p, .muted {
+      margin: 0.35rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .sub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .sub-card h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .game-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+  </style>
 </head>
 <body>
-<canvas id="worldCanvas" aria-label="Animated fantasy landscape"></canvas>
-<div class="shade"></div>
+  <!-- Entrance -->
+  <section id="entrance" aria-labelledby="entranceTitle">
+    <div class="entrance-box">
+      <div class="orb-stage" aria-hidden="true">
+        <div class="orb-ring"></div>
+        <div class="orb"></div>
+      </div>
+      <h1 id="entranceTitle" style="margin: 0 0 0.5rem;">MindScope</h1>
+      <p class="muted" style="margin-bottom: 1.25rem;">
+        Combined build featuring all <strong>12 Major Worlds</strong>, multi-destination switching, interactive exploration sections, and a playable reflex/resonance mini-check.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <button id="enterBtn" class="primary" type="button">Enter MindScope</button>
+        <button id="entranceMuteBtn" type="button" aria-pressed="false">Audio: Muted</button>
+      </div>
+    </div>
+  </section>
 
-<nav>
- <div class="logo">MIND<span>SCOPE</span></div>
- <div class="nav-links">
-  <a href="universes.html">← Universes</a>
-  <button class="glass-button" id="motionButton">Pause motion</button>
- </div>
-</nav>
+  <!-- Persistent Controls -->
+  <header class="hud">
+    <div class="brand">MINDSCOPE · 12 WORLDS &amp; SECTIONS</div>
+    <div class="hud-controls">
+      <button id="soundToggle" type="button" aria-pressed="false">Sound: Off</button>
+      <label for="volumeControl">Volume</label>
+      <input id="volumeControl" type="range" min="0" max="100" value="65" />
+      <button id="openEntranceBtn" type="button">Entrance</button>
+    </div>
+  </header>
 
-<main>
-<header class="hero">
- <div class="hero-copy">
-  <div class="eyebrow">A living world · MindScope Playground</div>
-  <h1>Somewhere<br><span class="gradient">beyond reality.</span></h1>
-  <p>Leave the ordinary behind. Discover floating kingdoms, strange dimensions and distant horizons. Every doorway leads somewhere new.</p>
-  <div class="hero-actions">
-   <button class="primary" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">Explore the worlds ↗</button>
-   <button class="glass-button" onclick="changeWorld(0)">Return to Floating Realm</button>
-  </div>
-  <div class="scroll-note">SCROLL TO DISCOVER · 01 / 03</div>
- </div>
-</header>
+  <main>
+    <div>
+      <div class="nav-label">12 Major Worlds</div>
+      <nav id="worldsNav" class="nav-strip" aria-label="12 Major Worlds" role="tablist"></nav>
+    </div>
 
-<section class="scene-controls" id="explore">
- <div class="control-inner">
-  <div class="section-heading">
-   <div class="eyebrow">Choose your horizon</div>
-   <h2>Where will you go?</h2>
-   <p>Three different atmospheres. Explore their destinations and discover the little details hidden in each world.</p>
-  </div>
+    <div>
+      <div class="nav-label">World Destinations</div>
+      <nav id="destNav" class="nav-strip" aria-label="Destinations in selected world" role="tablist"></nav>
+    </div>
 
-  <div class="world-picker">
-   <button class="world-choice active" data-world="0" onclick="changeWorld(0)">
-    <small>WORLD 01</small><h3>Floating Realm</h3>
-    <p>Sky kingdoms, ancient castles, waterfalls and emerald gardens.</p>
-   </button>
-   <button class="world-choice" data-world="1" onclick="changeWorld(1)">
-    <small>WORLD 02</small><h3>Beyond Reality</h3>
-    <p>Cosmic horizons, violet dimensions and impossible landscapes.</p>
-   </button>
-   <button class="world-choice" data-world="2" onclick="changeWorld(2)">
-    <small>WORLD 03</small><h3>Where Worlds Meet</h3>
-    <p>Moonlit oceans, quiet forests and distant aurora skies.</p>
-   </button>
-  </div>
+    <div class="main-grid">
+      <section class="panel" aria-live="polite">
+        <canvas id="stageCanvas" width="820" height="380"></canvas>
+        <div class="caption">
+          <h2 id="sceneHeading">The Floating Kingdom — Floating Realm</h2>
+          <p id="sceneSummary">Citadels suspended above dense cloud decks with wind-driven banners and warm light.</p>
+        </div>
+      </section>
 
-  <div class="destinations">
-   <div class="destination-heading">
-    <h3 id="destinationTitle">Floating Realm</h3>
-    <span class="eyebrow" id="destinationCount">4 DESTINATIONS</span>
-   </div>
-   <div class="destination-grid" id="destinationGrid"></div>
-  </div>
+      <div class="stack">
+        <aside class="card">
+          <h3 style="margin: 0 0 0.4rem;">Environment &amp; Media Slots</h3>
+          <p id="worldMoodText" class="muted"></p>
+          <p id="mediaSlotText" class="muted"></p>
+          <div class="game-row">
+            <button id="pulseBtn" type="button">Emit Ripple</button>
+            <button id="motionBtn" type="button" aria-pressed="true">Motion: Active</button>
+          </div>
+          <p id="statusReadout" class="muted">Move pointer over the scene to adjust depth offset.</p>
+        </aside>
 
-  <div class="preview" id="preview">
-   <div class="preview-content">
-    <div class="preview-tag" id="previewTag">DESTINATION 01 · SKY KINGDOM</div>
-    <h3 id="previewTitle">The Cloud Kingdom</h3>
-    <p id="previewDescription">An ancient castle rests above an endless ocean of clouds. Waterfalls descend from the island into the mist below.</p>
-    <button class="primary" onclick="returnToSky()">Return to the floating landscape ↑</button>
-   </div>
-  </div>
- </div>
-</section>
-</main>
+        <aside class="card">
+          <h3 style="margin: 0 0 0.4rem;">Playground Mini-Game: Signal Lock</h3>
+          <p class="muted">Press <strong>Lock Signal</strong> when the bar reaches the target zone (60–85).</p>
+          <div class="game-row">
+            <span id="meterValue" style="font-weight: 700;">Meter: 0</span>
+            <button id="lockSignalBtn" class="primary" type="button">Lock Signal</button>
+            <button id="resetSignalBtn" type="button">Reset</button>
+          </div>
+          <p id="gameFeedback" class="muted">Ready.</p>
+        </aside>
+      </div>
+    </div>
 
-<footer>
- MINDscope · A place for curiosity and imagination.
- <br><br><a href="universes.html">Return to the universes</a>
-</footer>
+    <!-- Additional Sections -->
+    <section class="card" aria-label="Universe Sections">
+      <h2 style="margin: 0 0 0.75rem; font-size: 1.15rem;">Exploration Sections</h2>
+      <div class="sections-grid">
+        <div class="sub-card">
+          <h3>Playground</h3>
+          <p class="muted">Interactive gravity/ripple testing, environmental triggers, and Signal Lock mini-game above.</p>
+          <div><button type="button" data-jump="where-worlds-meet">Jump to Convergence</button></div>
+        </div>
+        <div class="sub-card">
+          <h3>Mystery</h3>
+          <p class="muted">Investigate hidden chambers, ancient markers, and shifting thresholds across worlds.</p>
+          <div><button type="button" data-jump="lost-kingdoms">Jump to Lost Kingdoms</button></div>
+        </div>
+        <div class="sub-card">
+          <h3>Creative</h3>
+          <p class="muted">Explore color shifts, atmospheric lighting states, and visual mood combinations.</p>
+          <div><button type="button" data-jump="dreamscape">Jump to Dreamscape</button></div>
+        </div>
+        <div class="sub-card">
+          <h3>Discovery</h3>
+          <p class="muted">Examine celestial scales, deep-sea zones, temporal shifts, and perception cues.</p>
+          <div><button type="button" data-jump="cosmic-frontier">Jump to Cosmic Frontier</button></div>
+        </div>
+        <div class="sub-card">
+          <h3>Collections</h3>
+          <p class="muted">Browse curated pairings of sky, ocean, neon, and sensory environments.</p>
+          <div><button type="button" data-jump="deep-blue">Jump to Deep Blue</button></div>
+        </div>
+        <div class="sub-card">
+          <h3>Hidden Universe</h3>
+          <p class="muted">Step into unmapped horizons and unusual boundary spaces.</p>
+          <div><button type="button" data-jump="the-unknown">Jump to The Unknown</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<div class="world-label">
- <span>NOW EXPLORING</span>
- <strong id="currentWorldLabel">THE FLOATING REALM</strong>
-</div>
+  <script>
+    const WORLDS = [
+      {
+        id: "floating-realm",
+        name: "1. Floating Realm",
+        mood: "Photorealistic fantasy and sky scenery with floating islands, cascades, and temples.",
+        audio: "assets/audio/floating-realm.mp3",
+        video: "assets/videos/floating-realm.mp4",
+        destinations: [
+          { name: "The Floating Kingdom", desc: "Citadels suspended above dense cloud decks with wind-driven banners and warm light.", top: "#13294b", bottom: "#7dd3fc", accent: "#fde68a", water: false },
+          { name: "Waterfall Sanctuary", desc: "Cascading streams pouring off suspended rock ledges into rising mist.", top: "#0c2838", bottom: "#67e8f9", accent: "#e0f2fe", water: true },
+          { name: "Cloud Gardens", desc: "Terraced high-altitude flora drifting gently through cool air currents.", top: "#1b345c", bottom: "#fbcfe8", accent: "#bbf7d0", water: false },
+          { name: "The Ancient Bridge", desc: "Stone spans linking distant floating pillars across open sky.", top: "#1e293b", bottom: "#cbd5e1", accent: "#fcd34d", water: false },
+          { name: "Sky Forest", desc: "Tall canopy trees rooted in floating earth islands with soft sunbeams.", top: "#092b24", bottom: "#86efac", accent: "#fef08a", water: false },
+          { name: "The Crystal Palace", desc: "Faceted mineral spires refracting light above upper clouds.", top: "#1e1b4b", bottom: "#c4b5fd", accent: "#f5d0fe", water: false },
+          { name: "The Forgotten Temple", desc: "Weathered arches and courtyards half-veiled in drifting mist.", top: "#1c1917", bottom: "#d6d3d1", accent: "#fdba74", water: false },
+          { name: "The Sunrise Horizon", desc: "Early dawn light breaking across layered cloud bands.", top: "#271b3f", bottom: "#fdba74", accent: "#fef08a", water: false }
+        ]
+      },
+      {
+        id: "beyond-reality",
+        name: "2. Beyond Reality",
+        mood: "Surreal geometry, inverted horizons, and non-Euclidean shifting spaces.",
+        audio: "assets/audio/beyond-reality.mp3",
+        video: "assets/videos/beyond-reality.mp4",
+        destinations: [
+          { name: "Inverted Horizon", desc: "Mirrored sky and ground planes meeting across a quiet rift.", top: "#17153b", bottom: "#433d8b", accent: "#c8acd6", water: false },
+          { name: "Folded Stairways", desc: "Intersecting walkways angled along shifting gravity axes.", top: "#0f172a", bottom: "#312e81", accent: "#93c5fd", water: false },
+          { name: "Mirror Basin", desc: "Still reflective surfaces repeating geometric forms in depth.", top: "#111827", bottom: "#1e3a5f", accent: "#67e8f9", water: true }
+        ]
+      },
+      {
+        id: "where-worlds-meet",
+        name: "3. Where Worlds Meet",
+        mood: "Convergence zones blending ocean swells, cloud decks, ruins, and twilight.",
+        audio: "assets/audio/where-worlds-meet.mp3",
+        video: "assets/videos/where-worlds-meet.mp4",
+        destinations: [
+          { name: "Tide & Cloud Threshold", desc: "Ocean waves and high cloud banks meeting along a shared horizon.", top: "#0f2942", bottom: "#38bdf8", accent: "#fde68a", water: true },
+          { name: "Ruins of Confluence", desc: "Carved stone markers where distinct climates overlap.", top: "#1e2433", bottom: "#94a3b8", accent: "#fdba74", water: false },
+          { name: "Twilight Gateway", desc: "Dusk transitions bridging daylight skies and starlit expanses.", top: "#19122b", bottom: "#f472b6", accent: "#bae6fd", water: false }
+        ]
+      },
+      {
+        id: "deep-blue",
+        name: "4. Deep Blue",
+        mood: "Oceanic depths, bioluminescent trenches, and underwater currents.",
+        audio: "assets/audio/deep-blue.mp3",
+        video: "assets/videos/deep-blue.mp4",
+        destinations: [
+          { name: "Sunlit Reef Shelf", desc: "Shallow turquoise waters with shifting light shafts and coral ridges.", top: "#063b5c", bottom: "#2dd4bf", accent: "#a5f3fc", water: true },
+          { name: "Midnight Trench", desc: "Deep marine basin lit by drifting bioluminescent motes.", top: "#030b1a", bottom: "#0e294b", accent: "#38bdf8", water: true }
+        ]
+      },
+      {
+        id: "enchanted-wilds",
+        name: "5. Enchanted Wilds",
+        mood: "Ancient woodlands, glowing flora, and misty forest clearings.",
+        audio: "assets/audio/enchanted-wilds.mp3",
+        video: "assets/videos/enchanted-wilds.mp4",
+        destinations: [
+          { name: "Lantern Glade", desc: "Moss-covered clearing where soft light drifts between old trees.", top: "#07261d", bottom: "#34d399", accent: "#fef08a", water: false },
+          { name: "Whispering Hollow", desc: "Deep forest bend wrapped in evening fog and silver leaves.", top: "#0d1f22", bottom: "#5eead4", accent: "#e2e8f0", water: true }
+        ]
+      },
+      {
+        id: "neon-city",
+        name: "6. Neon City",
+        mood: "Rain-slicked night streets, glowing signage, and high-rise transit.",
+        audio: "assets/audio/neon-city.mp3",
+        video: "assets/videos/neon-city.mp4",
+        destinations: [
+          { name: "Rain District", desc: "Wet asphalt reflecting cyan and magenta lights beneath night clouds.", top: "#090d1e", bottom: "#311042", accent: "#22d3ee", water: true },
+          { name: "Skyway Overlook", desc: "Elevated platforms overlooking illuminated tower canyons.", top: "#0b1124", bottom: "#1e1b4b", accent: "#f472b6", water: false }
+        ]
+      },
+      {
+        id: "cosmic-frontier",
+        name: "7. Cosmic Frontier",
+        mood: "Starfields, nebulae, orbital stations, and planetary horizons.",
+        audio: "assets/audio/cosmic-frontier.mp3",
+        video: "assets/videos/cosmic-frontier.mp4",
+        destinations: [
+          { name: "Nebula Rim", desc: "Dust clouds and star clusters glowing against deep space.", top: "#050711", bottom: "#2e1065", accent: "#93c5fd", water: false },
+          { name: "Ringed Horizon", desc: "Planetary arc and icy ring plane catching distant starlight.", top: "#070b19", bottom: "#172554", accent: "#fde68a", water: false }
+        ]
+      },
+      {
+        id: "dreamscape",
+        name: "8. Dreamscape",
+        mood: "Soft pastel skies, floating memory fragments, and calm weightlessness.",
+        audio: "assets/audio/dreamscape.mp3",
+        video: "assets/videos/dreamscape.mp4",
+        destinations: [
+          { name: "Velvet Sky", desc: "Pastel clouds drifting slowly across a quiet twilight dome.", top: "#241942", bottom: "#f9a8d4", accent: "#fef9c3", water: false },
+          { name: "Still Cloud Sea", desc: "Broad expanse of pale mist with gentle vertical drift.", top: "#1e293b", bottom: "#ddd6fe", accent: "#fbcfe8", water: false }
+        ]
+      },
+      {
+        id: "lost-kingdoms",
+        name: "9. Lost Kingdoms",
+        mood: "Sunken cities, forgotten courtyards, and weathered monuments.",
+        audio: "assets/audio/lost-kingdoms.mp3",
+        video: "assets/videos/lost-kingdoms.mp4",
+        destinations: [
+          { name: "Sunken Courtyard", desc: "Stone pillars rising from calm dark water under warm dusk light.", top: "#1c1917", bottom: "#78716c", accent: "#fdba74", water: true },
+          { name: "Monolith Valley", desc: "Carved obelisks standing across a quiet highland basin.", top: "#1f2937", bottom: "#9ca3af", accent: "#fde68a", water: false }
+        ]
+      },
+      {
+        id: "time-machine",
+        name: "10. Time Machine",
+        mood: "Chronological eras, shifting skies, and temporal observatories.",
+        audio: "assets/audio/time-machine.mp3",
+        video: "assets/videos/time-machine.mp4",
+        destinations: [
+          { name: "Epoch Dial Hall", desc: "Brass and light rings tracking past and future sky states.", top: "#18181b", bottom: "#3f3f46", accent: "#fbbf24", water: false },
+          { name: "Solar Meridian", desc: "High observatory where daylight arcs sweep across stone.", top: "#1e1b4b", bottom: "#60a5fa", accent: "#fde047", water: false }
+        ]
+      },
+      {
+        id: "sensory-lab",
+        name: "11. Sensory Lab",
+        mood: "Color studies, wave patterns, and perception experiments.",
+        audio: "assets/audio/sensory-lab.mp3",
+        video: "assets/videos/sensory-lab.mp4",
+        destinations: [
+          { name: "Chromatic Chamber", desc: "High-contrast light fields testing color perception and focus.", top: "#0f172a", bottom: "#0ea5e9", accent: "#f43f5e", water: false },
+          { name: "Resonance Pool", desc: "Harmonic wave rings responding to pointer movement.", top: "#090d16", bottom: "#14b8a6", accent: "#e879f9", water: true }
+        ]
+      },
+      {
+        id: "the-unknown",
+        name: "12. The Unknown",
+        mood: "Uncharted anomalies, quiet thresholds, and mysteries beyond the map.",
+        audio: "assets/audio/the-unknown.mp3",
+        video: "assets/videos/the-unknown.mp4",
+        destinations: [
+          { name: "Outer Threshold", desc: "A dim boundary where familiar shapes dissolve into mist.", top: "#07070c", bottom: "#1e1b2e", accent: "#a78bfa", water: false },
+          { name: "Silent Anomaly", desc: "A lone luminous core suspended in an unmapped expanse.", top: "#050508", bottom: "#111827", accent: "#38bdf8", water: false }
+        ]
+      }
+    ];
 
-<script>
-const canvas=document.getElementById('worldCanvas');
-const ctx=canvas.getContext('2d');
-let W=0,H=0,DPR=1;
-let pointer={x:0,y:0};
-let paused=false;
-let time=0;
-let currentWorld=0;
-let currentPlace=0;
+    const reducedPref = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let motionEnabled = !reducedPref;
+    let wIdx = 0;
+    let dIdx = 0;
+    let audioEnabled = false;
+    let px = 0.5;
+    let py = 0.5;
+    let ripple = 0;
 
-const palettes=[
- {sky1:'#172d5b',sky2:'#438ca2',glow:'#d4f8ff',land:'#387d68',dark:'#173b49',water:'#a1fff0',accent:'#a8fff1'},
- {sky1:'#170e42',sky2:'#563d91',glow:'#e5c4ff',land:'#624b9b',dark:'#241d56',water:'#c3a5ff',accent:'#e2baff'},
- {sky1:'#0b2645',sky2:'#347d91',glow:'#c6f6ff',land:'#236c61',dark:'#103f4a',water:'#a8eaff',accent:'#b5f7ee'}
-];
+    // Real HTMLAudioElement hook (no synthetic oscillator tones)
+    const audioEl = new Audio();
+    audioEl.loop = true;
 
-const places=[
- [
-  ['The Cloud Kingdom','An ancient castle rests above an endless ocean of clouds. Waterfalls descend from the island into the mist below.'],
-  ['Crystal Waterfalls','A hidden cascade pours through luminous crystal cliffs.'],
-  ['Emerald Garden','A floating garden filled with ancient trees and glowing flowers.'],
-  ['Moonlight Island','A quiet island beneath a silver moon and a sea of stars.']
- ],
- [
-  ['The Violet Dimension','A strange purple world where distant mountains float in a glowing sky.'],
-  ['The Cosmic Gate','An enormous celestial gateway surrounded by distant galaxies.'],
-  ['Crystal Dimension','A landscape of shimmering formations and impossible architecture.'],
-  ['The Dreaming Planet','A strange planet surrounded by luminous rings and drifting moons.']
- ],
- [
-  ['The Silent Ocean','A vast blue ocean beneath a peaceful, slowly changing sky.'],
-  ['Whispering Forest','An ancient forest with layered trees and golden light.'],
-  ['Aurora Valley','A quiet valley beneath curtains of green and violet light.'],
-  ['Moonlit Shore','A peaceful coastline beneath a luminous night sky.']
- ]
-];
+    const worldsNav = document.getElementById("worldsNav");
+    const destNav = document.getElementById("destNav");
+    const canvas = document.getElementById("stageCanvas");
+    const ctx = canvas.getContext("2d");
 
-function resize(){
- DPR=Math.min(window.devicePixelRatio||1,1.6);
- W=window.innerWidth;H=window.innerHeight;
- canvas.width=Math.floor(W*DPR);
- canvas.height=Math.floor(H*DPR);
- canvas.style.width=W+'px';canvas.style.height=H+'px';
- ctx.setTransform(DPR,0,0,DPR,0,0);
-}
-window.addEventListener('resize',resize);
-resize();
+    function updateAudio() {
+      const vol = document.getElementById("volumeControl").value / 100;
+      audioEl.volume = audioEnabled ? vol : 0;
+      const sBtn = document.getElementById("soundToggle");
+      const eBtn = document.getElementById("entranceMuteBtn");
+      sBtn.setAttribute("aria-pressed", String(audioEnabled));
+      eBtn.setAttribute("aria-pressed", String(audioEnabled));
+      sBtn.textContent = audioEnabled ? "Sound: On" : "Sound: Off";
+      eBtn.textContent = audioEnabled ? "Audio: Enabled" : "Audio: Muted";
+      if (audioEnabled && audioEl.src) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    }
 
-window.addEventListener('pointermove',e=>{
- pointer.x=(e.clientX/W-.5)*2;
- pointer.y=(e.clientY/H-.5)*2;
-});
+    function buildDestTabs() {
+      destNav.innerHTML = "";
+      const world = WORLDS[wIdx];
+      world.destinations.forEach((dest, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.role = "tab";
+        b.textContent = dest.name;
+        b.setAttribute("aria-selected", String(i === dIdx));
+        b.addEventListener("click", () => {
+          dIdx = i;
+          syncDetails();
+          if (!motionEnabled) renderScene(0);
+        });
+        destNav.appendChild(b);
+      });
+    }
 
-function rand(seed){let x=Math.sin(seed*127.1)*43758.5453;return x-Math.floor(x)}
+    function syncDetails() {
+      const w = WORLDS[wIdx];
+      const d = w.destinations[dIdx];
+      worldsNav.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", String(i === wIdx)));
+      destNav.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", String(i === dIdx)));
 
-function gradient(y1,y2,c1,c2){
- const g=ctx.createLinearGradient(0,y1,0,y2);
- g.addColorStop(0,c1);g.addColorStop(1,c2);return g;
-}
-function ellipse(x,y,rx,ry,color,blur=0){
- ctx.save();ctx.fillStyle=color;
- if(blur){ctx.shadowColor=color;ctx.shadowBlur=blur}
- ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();
-}
-function polygon(points,color){
- ctx.fillStyle=color;ctx.beginPath();
- points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
- ctx.closePath();ctx.fill();
-}
+      document.getElementById("sceneHeading").textContent = `${d.name} — ${w.name.replace(/^\d+\.\s*/, "")}`;
+      document.getElementById("sceneSummary").textContent = d.desc;
+      document.getElementById("worldMoodText").textContent = w.mood;
+      document.getElementById("mediaSlotText").textContent =
+        `Video slot: ${w.video} · Audio slot: ${w.audio} (canvas view active; no synthetic buzzers).`;
+    }
 
-function drawSky(p){
- ctx.fillStyle=gradient(0,H,p.sky1,p.sky2);
- ctx.fillRect(0,0,W,H);
+    function selectWorld(index, destIndex = 0) {
+      wIdx = Math.max(0, Math.min(WORLDS.length - 1, index));
+      dIdx = destIndex;
+      buildDestTabs();
+      syncDetails();
+      if (!motionEnabled) renderScene(0);
+    }
 
- const gx=W*.72+pointer.x*10,gy=H*.22+pointer.y*8;
- const halo=ctx.createRadialGradient(gx,gy,5,gx,gy,Math.max(W,H)*.55);
- halo.addColorStop(0,p.glow+'77');halo.addColorStop(.35,p.glow+'20');halo.addColorStop(1,'transparent');
- ctx.fillStyle=halo;ctx.fillRect(0,0,W,H);
+    WORLDS.forEach((w, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.role = "tab";
+      b.textContent = w.name;
+      b.setAttribute("aria-selected", String(i === 0));
+      b.addEventListener("click", () => selectWorld(i, 0));
+      worldsNav.appendChild(b);
+    });
 
- for(let i=0;i<115;i++){
-  const x=rand(i+4)*W,y=rand(i+230)*H*.67;
-  const twinkle=.35+.45*Math.sin(time*.8+i);
-  ellipse(x,y,1.1,1.1,'rgba(255,255,255,'+twinkle+')');
- }
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-jump");
+        const found = WORLDS.findIndex((item) => item.id === targetId);
+        if (found !== -1) {
+          selectWorld(found, 0);
+          window.scrollTo({ top: 0, behavior: motionEnabled ? "smooth" : "auto" });
+        }
+      });
+    });
 
- const horizon=H*.62;
- for(let layer=0;layer<3;layer++){
-  ctx.beginPath();ctx.moveTo(0,H);
-  for(let x=0;x<=W+40;x+=40){
-   const peak=Math.sin(x*.009+layer*2)*35+Math.cos(x*.019+layer)*23;
-   ctx.lineTo(x,horizon+layer*35+peak);
-  }
-  ctx.lineTo(W,H);ctx.closePath();
-  ctx.fillStyle=layer===0?'#263f69aa':layer===1?'#203b59bb':'#172e4b';
-  ctx.fill();
- }
+    const entrance = document.getElementById("entrance");
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      entrance.classList.add("is-hidden");
+      destNav.querySelector("button")?.focus();
+    });
+    document.getElementById("openEntranceBtn").addEventListener("click", () => {
+      entrance.classList.remove("is-hidden");
+      document.getElementById("enterBtn").focus();
+    });
 
- const mx=W*.78,my=H*.23;
- const glow=ctx.createRadialGradient(mx,my,5,mx,my,105);
- glow.addColorStop(0,'#ffffffcc');glow.addColorStop(.18,p.glow+'cc');
- glow.addColorStop(1,'transparent');
- ctx.fillStyle=glow;ctx.fillRect(mx-110,my-110,220,220);
- ellipse(mx,my,35,35,'#fff5e8',15);
-}
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      updateAudio();
+    });
+    document.getElementById("entranceMuteBtn").addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      updateAudio();
+    });
+    document.getElementById("volumeControl").addEventListener("input", updateAudio);
 
-function drawCloud(x,y,s,alpha){
- ctx.save();ctx.globalAlpha=alpha;
- ctx.fillStyle='#e5f4ff';ctx.shadowColor='#d6f8ff';ctx.shadowBlur=20;
- ctx.beginPath();
- ctx.ellipse(x,y,70*s,21*s,0,0,Math.PI*2);
- ctx.ellipse(x-35*s,y-12*s,38*s,25*s,0,0,Math.PI*2);
- ctx.ellipse(x+8*s,y-23*s,48*s,34*s,0,0,Math.PI*2);
- ctx.ellipse(x+45*s,y-9*s,36*s,23*s,0,0,Math.PI*2);
- ctx.fill();ctx.restore();
-}
+    document.getElementById("pulseBtn").addEventListener("click", () => {
+      ripple = 1;
+      document.getElementById("statusReadout").textContent =
+        `Ripple emitted in ${WORLDS[wIdx].destinations[dIdx].name}.`;
+      if (!motionEnabled) renderScene(0);
+    });
 
-function drawClouds(){
- for(let i=0;i<11;i++){
-  const speed=9+i%4*4;
-  let x=((rand(i+20)*W+time*speed)%(W+300))-150;
-  const y=H*(.2+rand(i+80)*.42)+pointer.y*10;
-  drawCloud(x,y,.55+rand(i+100)*.8,.12+rand(i+50)*.17);
- }
-}
+    document.getElementById("motionBtn").addEventListener("click", (e) => {
+      motionEnabled = !motionEnabled;
+      e.currentTarget.setAttribute("aria-pressed", String(motionEnabled));
+      e.currentTarget.textContent = motionEnabled ? "Motion: Active" : "Motion: Paused";
+      if (motionEnabled) {
+        requestAnimationFrame(renderScene);
+      } else {
+        renderScene(0);
+      }
+    });
 
-function drawIsland(p){
- const x=W*.59+pointer.x*16;
- const y=H*.52+Math.sin(time*.55)*7;
- const scale=Math.min(W/1050,1.2);
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+      if (!motionEnabled) renderScene(0);
+    });
 
- ellipse(0,40,280,80,p.water+'22',40);
- polygon([[-245,0],[-215,42],[-170,65],[-110,78],[-55,160],[0,190],[65,145],[110,85],[190,60],[245,0]],p.dark);
- polygon([[-225,0],[-180,30],[-125,45],[-80,80],[-30,110],[0,120],[55,100],[110,65],[185,35],[225,0]],'#24575a');
- ellipse(0,0,250,55,p.land,15);
- ellipse(-15,-7,205,36,'#579e7d');
- ellipse(0,-13,160,25,'#79b68d');
+    function renderScene(time) {
+      const d = WORLDS[wIdx].destinations[dIdx];
+      const w = canvas.width;
+      const h = canvas.height;
+      const ox = motionEnabled ? (px - 0.5) * 30 : 0;
+      const oy = motionEnabled ? (py - 0.5) * 16 : 0;
 
- ctx.fillStyle='#e6e5e0';
- ctx.fillRect(-35,-94,70,75);
- ctx.fillRect(-64,-73,30,54);
- ctx.fillRect(34,-75,30,56);
- polygon([[-40,-94],[-40,-123],[-19,-110],[-19,-94]],'#a9a4d5');
- polygon([[40,-94],[40,-123],[61,-110],[61,-94]],'#a9a4d5');
- polygon([[-35,-94],[0,-133],[35,-94]],'#766eaa');
- polygon([[-70,-73],[-49,-103],[-34,-73]],'#7d77ad');
- polygon([[34,-75],[51,-105],[67,-75]],'#7d77ad');
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, d.top);
+      grad.addColorStop(1, d.bottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
 
- ctx.fillStyle='#b8fff0';
- ctx.shadowColor='#a7fff0';ctx.shadowBlur=12;
- ctx.fillRect(-14,-83,9,15);ctx.fillRect(8,-83,9,15);
- ctx.fillRect(-54,-62,7,12);ctx.fillRect(46,-64,7,12);
- ctx.shadowBlur=0;
+      // Focal celestial body
+      ctx.fillStyle = d.accent;
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.arc(w * 0.72 + ox * 0.4, h * 0.26 + oy * 0.4, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
 
- for(let i=0;i<12;i++){
-  const tx=-205+i*36;
-  const ty=-20+Math.sin(i*1.7)*7;
-  ctx.fillStyle='#654f49';ctx.fillRect(tx-3,ty-40,6,38);
-  ellipse(tx,ty-45,17,19,i%2?'#347f69':'#559c77');
-  ellipse(tx-5,ty-52,9,10,'#8bc79c');
- }
+      // Drifting mist bands
+      const drift = motionEnabled ? time * 0.02 : 0;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.18)";
+      for (let i = 0; i < 4; i++) {
+        const bx = ((i * 230 + drift) % (w + 200)) - 100 + ox * 0.6;
+        const by = h * 0.66 + i * 20 + oy * 0.4;
+        ctx.beginPath();
+        ctx.ellipse(bx, by, 110, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
- const fall=220;
- for(let i=0;i<3;i++){
-  const fx=80+i*11;
-  ctx.beginPath();ctx.moveTo(fx,-2);
-  ctx.bezierCurveTo(fx+Math.sin(time+i)*8,50,fx-8,100,fx+Math.sin(time*1.2+i)*8,fall);
-  ctx.strokeStyle=i===1?'#d5ffffbb':'#9ceeea99';
-  ctx.lineWidth=i===1?7:3;ctx.shadowColor='#9effff';ctx.shadowBlur=12;
-  ctx.stroke();
- }
- ctx.shadowBlur=0;
- ellipse(100,fall,75,12,'#b7ffff44',20);
- for(let i=0;i<22;i++){
-  const yy=((time*65+i*19)%fall);
-  const xx=83+rand(i+3)*24;
-  ellipse(xx+Math.sin(time+i)*4,yy,1.3,4,'#e5ffffaa');
- }
- ctx.restore();
-}
+      // Central landmark island
+      const cx = w * 0.46 + ox;
+      const cy = h * 0.52 + oy + (motionEnabled ? Math.sin(time * 0.0015) * 4 : 0);
+      ctx.fillStyle = "#0b1120";
+      ctx.beginPath();
+      ctx.moveTo(cx - 145, cy);
+      ctx.quadraticCurveTo(cx, cy - 28, cx + 145, cy);
+      ctx.lineTo(cx + 38, cy + 88);
+      ctx.lineTo(cx - 52, cy + 74);
+      ctx.closePath();
+      ctx.fill();
 
-function drawSea(p){
- const y=H*.69;
- ctx.fillStyle=gradient(y,H,p.water+'88',p.dark);
- ctx.fillRect(0,y,W,H-y);
- for(let row=0;row<13;row++){
-  const yy=y+row*22;
-  ctx.beginPath();
-  for(let x=0;x<=W;x+=12){
-   const wave=Math.sin(x*.018+time*.8+row*.7)*3;
-   if(x===0)ctx.moveTo(x,yy+wave);else ctx.lineTo(x,yy+wave);
-  }
-  ctx.strokeStyle='rgba(204,255,255,'+(0.12-row*.006)+')';
-  ctx.lineWidth=1.4;ctx.stroke();
- }
-}
+      ctx.fillStyle = d.accent;
+      ctx.fillRect(cx - 16, cy - 44, 32, 44);
 
-function drawForest(){
- const base=H*.77;
- for(let i=0;i<25;i++){
-  const x=i/24*W;
-  const h=90+rand(i+2)*170;
-  const width=45+rand(i+30)*40;
-  ctx.fillStyle=i%2?'#123c3e':'#174d4b';
-  ctx.beginPath();ctx.moveTo(x,base-h);
-  ctx.lineTo(x-width*.65,base);ctx.lineTo(x+width*.65,base);
-  ctx.closePath();ctx.fill();
-  ctx.fillStyle='#286b59';
-  ctx.beginPath();ctx.moveTo(x,base-h*.8);
-  ctx.lineTo(x-width*.45,base-h*.2);
-  ctx.lineTo(x+width*.45,base-h*.2);
-  ctx.closePath();ctx.fill();
- }
-}
+      if (d.water) {
+        ctx.fillStyle = "rgba(224, 242, 254, 0.65)";
+        ctx.fillRect(cx + 62, cy, 14, 120);
+      }
 
-function drawAurora(){
- for(let band=0;band<4;band++){
-  ctx.beginPath();
-  for(let x=0;x<=W;x+=12){
-   const y=H*.2+band*34+Math.sin(x*.006+time*.25+band)*30;
-   if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  }
-  ctx.strokeStyle=['#8affd955','#86aaff44','#d99cff33','#a5ffe944'][band];
-  ctx.lineWidth=38;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=40;
-  ctx.stroke();
- }
- ctx.shadowBlur=0;
-}
+      if (ripple > 0.02) {
+        ctx.strokeStyle = d.accent;
+        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = ripple;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 18, (1 - ripple) * 140 + 16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ripple *= motionEnabled ? 0.95 : 0.7;
+      }
 
-function drawPetals(){
- for(let i=0;i<35;i++){
-  const x=(rand(i+300)*W+Math.sin(time*.3+i)*25+time*(7+rand(i)*12))%(W+30);
-  const y=(rand(i+500)*H+time*(9+rand(i+20)*15))%(H+20);
-  ctx.save();ctx.translate(x,y);ctx.rotate(time*.4+i);
-  ctx.fillStyle=i%2?'#ffd8e988':'#d2fff099';
-  ctx.beginPath();ctx.ellipse(0,0,3,7,0,0,Math.PI*2);ctx.fill();
-  ctx.restore();
- }
-}
+      if (motionEnabled) {
+        requestAnimationFrame(renderScene);
+      }
+    }
 
-function draw(){
- if(!paused)time+=.016;
- const p=palettes[currentWorld];
- ctx.clearRect(0,0,W,H);
- drawSky(p);
- if(currentWorld===0){
-  drawClouds();drawIsland(p);drawPetals();
- }else if(currentWorld===1){
-  drawAurora();drawClouds();drawIsland(p);drawPetals();
- }else{
-  drawClouds();drawSea(p);drawForest();drawPetals();
- }
- requestAnimationFrame(draw);
-}
-draw();
+    // Signal Lock Mini-Game
+    let meterVal = 0;
+    let meterDir = 1;
+    let gameTimer = null;
 
-function changeWorld(index){
- currentWorld=index;currentPlace=0;
- document.querySelectorAll('.world-choice').forEach((el,i)=>el.classList.toggle('active',i===index));
- document.getElementById('destinationTitle').textContent=['Floating Realm','Beyond Reality','Where Worlds Meet'][index];
- document.getElementById('currentWorldLabel').textContent=['THE FLOATING REALM','BEYOND REALITY','WHERE WORLDS MEET'][index];
- document.querySelector('.scroll-note').textContent='SCROLL TO DISCOVER · 0'+(index+1)+' / 03';
- renderDestinations();
-}
+    function startMeter() {
+      clearInterval(gameTimer);
+      gameTimer = setInterval(() => {
+        if (!motionEnabled) return;
+        meterVal += meterDir * 2;
+        if (meterVal >= 100) { meterVal = 100; meterDir = -1; }
+        if (meterVal <= 0) { meterVal = 0; meterDir = 1; }
+        document.getElementById("meterValue").textContent = `Meter: ${meterVal}`;
+      }, 30);
+    }
 
-function renderDestinations(){
- const grid=document.getElementById('destinationGrid');
- grid.innerHTML='';
- places[currentWorld].forEach((place,i)=>{
-  const btn=document.createElement('button');
-  btn.className='destination'+(i===currentPlace?' active':'');
-  const b=document.createElement('b');b.textContent=place[0];
-  const s=document.createElement('span');s.textContent=place[1];
-  btn.append(b,s);
-  btn.addEventListener('click',()=>selectDestination(i));
-  grid.appendChild(btn);
- });
- updatePreview();
-}
+    document.getElementById("lockSignalBtn").addEventListener("click", () => {
+      clearInterval(gameTimer);
+      const hit = meterVal >= 60 && meterVal <= 85;
+      document.getElementById("gameFeedback").textContent = hit
+        ? `Locked at ${meterVal} — signal aligned in target zone (60–85).`
+        : `Missed at ${meterVal} — target zone is 60–85. Press Reset to try again.`;
+    });
 
-function selectDestination(index){
- currentPlace=index;
- renderDestinations();
- document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
+    document.getElementById("resetSignalBtn").addEventListener("click", () => {
+      meterVal = 0;
+      meterDir = 1;
+      document.getElementById("meterValue").textContent = "Meter: 0";
+      document.getElementById("gameFeedback").textContent = "Meter running.";
+      startMeter();
+    });
 
-function updatePreview(){
- const place=places[currentWorld][currentPlace];
- document.getElementById('previewTitle').textContent=place[0];
- document.getElementById('previewDescription').textContent=place[1];
- document.getElementById('previewTag').textContent='DESTINATION 0'+(currentPlace+1)+' · '+['SKY KINGDOM','COSMIC DIMENSION','DISTANT HORIZONS'][currentWorld];
-}
-
-function returnToSky(){window.scrollTo({top:0,behavior:'smooth'});}
-
-document.getElementById('motionButton').addEventListener('click',()=>{
- paused=!paused;
- document.getElementById('motionButton').textContent=paused?'Resume motion':'Pause motion';
-});
-
-renderDestinations();
-</script>
+    buildDestTabs();
+    syncDetails();
+    renderScene(0);
+    startMeter();
+  </script>
 </body>
 </html>
